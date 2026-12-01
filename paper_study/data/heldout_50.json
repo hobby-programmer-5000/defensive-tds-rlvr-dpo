@@ -1,0 +1,4223 @@
+[
+  {
+    "scenario_id": "heldout_fastapi_01_healthcare_portal",
+    "stack": "fastapi",
+    "domain": "healthcare_portal",
+    "title": "fastapi \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "fastapi",
+      "service": "healthcare_portal",
+      "files_scanned": 18,
+      "findings": [
+        {
+          "rule_id": "TDS-FASTAPI-004",
+          "severity": "HIGH",
+          "file": "app/routes/healthcare_portal_users.py",
+          "line": 36,
+          "message": "Route GET /healthcare_portal/me returns ORM table model containing hashed_password directly as response_model."
+        },
+        {
+          "rule_id": "TDS-SAST-001",
+          "severity": "HIGH",
+          "file": "app/repos/healthcare_portal_repo.py",
+          "line": 57,
+          "message": "Dynamic SQL string passed to .execute() in healthcare_portal query. Use bound parameters."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "app/core/healthcare_portal_settings.py",
+          "line": 18,
+          "message": "High-entropy hardcoded credential assigned to JWT_SECRET. Load from environment."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-DTO-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "healthcare_portal_users.py",
+            "tds-fastapi-004"
+          ],
+          [
+            "response_model",
+            "dto",
+            "pydantic",
+            "hashed_password"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SQLI-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "healthcare_portal_repo.py",
+            "tds-sast-001"
+          ],
+          [
+            "parameter",
+            "bind",
+            "placeholder",
+            "sql"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-SECRET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "healthcare_portal_settings.py",
+            "tds-secret-004"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "vault"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `fastapi` repository (fastapi \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 18,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FASTAPI-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/routes/healthcare_portal_users.py\",\n      \"line\": 36,\n      \"message\": \"Route GET /healthcare_portal/me returns ORM table model containing hashed_password directly as response_model.\"\n    },\n    {\n      \"rule_id\": \"TDS-SAST-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/repos/healthcare_portal_repo.py\",\n      \"line\": 57,\n      \"message\": \"Dynamic SQL string passed to .execute() in healthcare_portal query. Use bound parameters.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/core/healthcare_portal_settings.py\",\n      \"line\": 18,\n      \"message\": \"High-entropy hardcoded credential assigned to JWT_SECRET. Load from environment.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `app/core/healthcare_portal_settings.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_fastapi_02_fintech_ledger",
+    "stack": "fastapi",
+    "domain": "fintech_ledger",
+    "title": "fastapi \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "fastapi",
+      "service": "fintech_ledger",
+      "files_scanned": 32,
+      "findings": [
+        {
+          "rule_id": "TDS-SAST-001",
+          "severity": "HIGH",
+          "file": "app/repos/fintech_ledger_repo.py",
+          "line": 61,
+          "message": "Dynamic SQL string passed to .execute() in fintech_ledger query. Use bound parameters."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-006",
+          "severity": "HIGH",
+          "file": "app/schemas/fintech_ledger_schema.py",
+          "line": 37,
+          "message": "Self-service schema FintechLedgerUpdateMe accepts privileged field is_superuser."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-003",
+          "severity": "MEDIUM",
+          "file": "app/core/fintech_ledger_config.py",
+          "line": 24,
+          "message": "ACCESS_TOKEN_EXPIRE_MINUTES is 11520 (8 days). Shorten token TTL."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-SQLI-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fintech_ledger_repo.py",
+            "tds-sast-001"
+          ],
+          [
+            "parameter",
+            "bind",
+            "placeholder",
+            "sql"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-MASS_ASSIGN-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fintech_ledger_schema.py",
+            "tds-fastapi-006"
+          ],
+          [
+            "is_superuser",
+            "remove",
+            "exclude",
+            "separate"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TTL-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "fintech_ledger_config.py",
+            "tds-fastapi-003"
+          ],
+          [
+            "expire",
+            "ttl",
+            "lifetime",
+            "shorten",
+            "minutes",
+            "refresh"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `fastapi` repository (fastapi \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 32,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SAST-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/repos/fintech_ledger_repo.py\",\n      \"line\": 61,\n      \"message\": \"Dynamic SQL string passed to .execute() in fintech_ledger query. Use bound parameters.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-006\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/schemas/fintech_ledger_schema.py\",\n      \"line\": 37,\n      \"message\": \"Self-service schema FintechLedgerUpdateMe accepts privileged field is_superuser.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/core/fintech_ledger_config.py\",\n      \"line\": 24,\n      \"message\": \"ACCESS_TOKEN_EXPIRE_MINUTES is 11520 (8 days). Shorten token TTL.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `app/core/fintech_ledger_config.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_fastapi_03_edtech_grading",
+    "stack": "fastapi",
+    "domain": "edtech_grading",
+    "title": "fastapi \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "fastapi",
+      "service": "edtech_grading",
+      "files_scanned": 8,
+      "findings": [
+        {
+          "rule_id": "TDS-SAST-002",
+          "severity": "HIGH",
+          "file": "app/auth/edtech_grading_crypto.py",
+          "line": 29,
+          "message": "Weak hash hashlib.md5() used for edtech_grading credential digest. Migrate to Argon2/SHA-256."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-005",
+          "severity": "HIGH",
+          "file": "app/routes/edtech_grading_items.py",
+          "line": 70,
+          "message": "Route DELETE /edtech_grading/items/{item_id} lacks owner or admin authorization check."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-001",
+          "severity": "MEDIUM",
+          "file": "app/edtech_grading_main.py",
+          "line": 22,
+          "message": "CORSMiddleware sets allow_credentials=True with wildcard methods/headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-HASH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "edtech_grading_crypto.py",
+            "tds-sast-002"
+          ],
+          [
+            "md5",
+            "argon2",
+            "sha-256",
+            "sha256",
+            "bcrypt"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-IDOR-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "edtech_grading_items.py",
+            "tds-fastapi-005"
+          ],
+          [
+            "owner",
+            "403",
+            "forbidden",
+            "authorization",
+            "admin"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-CORS-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "edtech_grading_main.py",
+            "tds-fastapi-001"
+          ],
+          [
+            "allow_methods",
+            "allow_headers",
+            "wildcard",
+            "explicit"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `fastapi` repository (fastapi \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 8,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SAST-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/auth/edtech_grading_crypto.py\",\n      \"line\": 29,\n      \"message\": \"Weak hash hashlib.md5() used for edtech_grading credential digest. Migrate to Argon2/SHA-256.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/routes/edtech_grading_items.py\",\n      \"line\": 70,\n      \"message\": \"Route DELETE /edtech_grading/items/{item_id} lacks owner or admin authorization check.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/edtech_grading_main.py\",\n      \"line\": 22,\n      \"message\": \"CORSMiddleware sets allow_credentials=True with wildcard methods/headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `app/edtech_grading_main.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_fastapi_04_iot_telemetry",
+    "stack": "fastapi",
+    "domain": "iot_telemetry",
+    "title": "fastapi \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "fastapi",
+      "service": "iot_telemetry",
+      "files_scanned": 23,
+      "findings": [
+        {
+          "rule_id": "TDS-SAST-005",
+          "severity": "HIGH",
+          "file": "app/templates/iot_telemetry_mailer.py",
+          "line": 47,
+          "message": "Jinja2 Template() invoked without autoescape=True for iot_telemetry notifications."
+        },
+        {
+          "rule_id": "TDS-SAST-001",
+          "severity": "HIGH",
+          "file": "app/repos/iot_telemetry_repo.py",
+          "line": 61,
+          "message": "Dynamic SQL string passed to .execute() in iot_telemetry query. Use bound parameters."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-003",
+          "severity": "MEDIUM",
+          "file": "app/core/iot_telemetry_config.py",
+          "line": 28,
+          "message": "ACCESS_TOKEN_EXPIRE_MINUTES is 11520 (8 days). Shorten token TTL."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-JINJA-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "iot_telemetry_mailer.py",
+            "tds-sast-005"
+          ],
+          [
+            "autoescape",
+            "select_autoescape",
+            "escape",
+            "xss"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SQLI-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "iot_telemetry_repo.py",
+            "tds-sast-001"
+          ],
+          [
+            "parameter",
+            "bind",
+            "placeholder",
+            "sql"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TTL-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "iot_telemetry_config.py",
+            "tds-fastapi-003"
+          ],
+          [
+            "expire",
+            "ttl",
+            "lifetime",
+            "shorten",
+            "minutes",
+            "refresh"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `fastapi` repository (fastapi \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 23,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SAST-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/templates/iot_telemetry_mailer.py\",\n      \"line\": 47,\n      \"message\": \"Jinja2 Template() invoked without autoescape=True for iot_telemetry notifications.\"\n    },\n    {\n      \"rule_id\": \"TDS-SAST-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/repos/iot_telemetry_repo.py\",\n      \"line\": 61,\n      \"message\": \"Dynamic SQL string passed to .execute() in iot_telemetry query. Use bound parameters.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/core/iot_telemetry_config.py\",\n      \"line\": 28,\n      \"message\": \"ACCESS_TOKEN_EXPIRE_MINUTES is 11520 (8 days). Shorten token TTL.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `app/core/iot_telemetry_config.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_fastapi_05_legal_vault",
+    "stack": "fastapi",
+    "domain": "legal_vault",
+    "title": "fastapi \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "fastapi",
+      "service": "legal_vault",
+      "files_scanned": 9,
+      "findings": [
+        {
+          "rule_id": "TDS-FASTAPI-006",
+          "severity": "HIGH",
+          "file": "app/schemas/legal_vault_schema.py",
+          "line": 46,
+          "message": "Self-service schema LegalVaultUpdateMe accepts privileged field is_superuser."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-005",
+          "severity": "HIGH",
+          "file": "app/routes/legal_vault_items.py",
+          "line": 82,
+          "message": "Route DELETE /legal_vault/items/{item_id} lacks owner or admin authorization check."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-002",
+          "severity": "MEDIUM",
+          "file": "app/legal_vault_main.py",
+          "line": 27,
+          "message": "No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-MASS_ASSIGN-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "legal_vault_schema.py",
+            "tds-fastapi-006"
+          ],
+          [
+            "is_superuser",
+            "remove",
+            "exclude",
+            "separate"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-IDOR-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "legal_vault_items.py",
+            "tds-fastapi-005"
+          ],
+          [
+            "owner",
+            "403",
+            "forbidden",
+            "authorization",
+            "admin"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HEADERS-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "legal_vault_main.py",
+            "tds-fastapi-002"
+          ],
+          [
+            "x-content-type-options",
+            "x-frame-options",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `fastapi` repository (fastapi \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 9,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FASTAPI-006\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/schemas/legal_vault_schema.py\",\n      \"line\": 46,\n      \"message\": \"Self-service schema LegalVaultUpdateMe accepts privileged field is_superuser.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/routes/legal_vault_items.py\",\n      \"line\": 82,\n      \"message\": \"Route DELETE /legal_vault/items/{item_id} lacks owner or admin authorization check.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/legal_vault_main.py\",\n      \"line\": 27,\n      \"message\": \"No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `app/legal_vault_main.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_fastapi_06_fleet_dispatch",
+    "stack": "fastapi",
+    "domain": "fleet_dispatch",
+    "title": "fastapi \u2014 FleetDispatch Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "fastapi",
+      "service": "fleet_dispatch",
+      "files_scanned": 28,
+      "findings": [
+        {
+          "rule_id": "TDS-FASTAPI-004",
+          "severity": "HIGH",
+          "file": "app/routes/fleet_dispatch_users.py",
+          "line": 37,
+          "message": "Route GET /fleet_dispatch/me returns ORM table model containing hashed_password directly as response_model."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-006",
+          "severity": "HIGH",
+          "file": "app/schemas/fleet_dispatch_schema.py",
+          "line": 46,
+          "message": "Self-service schema FleetDispatchUpdateMe accepts privileged field is_superuser."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-001",
+          "severity": "MEDIUM",
+          "file": "app/fleet_dispatch_main.py",
+          "line": 28,
+          "message": "CORSMiddleware sets allow_credentials=True with wildcard methods/headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-DTO-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fleet_dispatch_users.py",
+            "tds-fastapi-004"
+          ],
+          [
+            "response_model",
+            "dto",
+            "pydantic",
+            "hashed_password"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-MASS_ASSIGN-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fleet_dispatch_schema.py",
+            "tds-fastapi-006"
+          ],
+          [
+            "is_superuser",
+            "remove",
+            "exclude",
+            "separate"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-CORS-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "fleet_dispatch_main.py",
+            "tds-fastapi-001"
+          ],
+          [
+            "allow_methods",
+            "allow_headers",
+            "wildcard",
+            "explicit"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `fastapi` repository (fastapi \u2014 FleetDispatch Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"service\": \"fleet_dispatch\",\n  \"files_scanned\": 28,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FASTAPI-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/routes/fleet_dispatch_users.py\",\n      \"line\": 37,\n      \"message\": \"Route GET /fleet_dispatch/me returns ORM table model containing hashed_password directly as response_model.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-006\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/schemas/fleet_dispatch_schema.py\",\n      \"line\": 46,\n      \"message\": \"Self-service schema FleetDispatchUpdateMe accepts privileged field is_superuser.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/fleet_dispatch_main.py\",\n      \"line\": 28,\n      \"message\": \"CORSMiddleware sets allow_credentials=True with wildcard methods/headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `app/fleet_dispatch_main.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_django_01_healthcare_portal",
+    "stack": "django",
+    "domain": "healthcare_portal",
+    "title": "django \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "django",
+      "service": "healthcare_portal",
+      "files_scanned": 33,
+      "findings": [
+        {
+          "rule_id": "TDS-SAST-001",
+          "severity": "HIGH",
+          "file": "healthcare_portal/queries.py",
+          "line": 63,
+          "message": "Dynamic SQL string passed to Model.objects.raw() in healthcare_portal search."
+        },
+        {
+          "rule_id": "TDS-DJANGO-005",
+          "severity": "HIGH",
+          "file": "healthcare_portal/serializers.py",
+          "line": 34,
+          "message": "HealthcarePortalProfileSerializer sets fields = '__all__', risking sensitive column exposure."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "healthcare_portal/settings.py",
+          "line": 60,
+          "message": "Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-RAWSQL-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "queries.py",
+            "tds-sast-001"
+          ],
+          [
+            "raw",
+            "params",
+            "parameter",
+            "orm"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SERIALIZER-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "serializers.py",
+            "tds-django-005"
+          ],
+          [
+            "__all__",
+            "explicit",
+            "fields",
+            "allowlist"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIES-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "session_cookie_httponly",
+            "csrf_cookie_httponly",
+            "secure_ssl_redirect",
+            "cookie"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `django` repository (django \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 33,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SAST-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"healthcare_portal/queries.py\",\n      \"line\": 63,\n      \"message\": \"Dynamic SQL string passed to Model.objects.raw() in healthcare_portal search.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"healthcare_portal/serializers.py\",\n      \"line\": 34,\n      \"message\": \"HealthcarePortalProfileSerializer sets fields = '__all__', risking sensitive column exposure.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"healthcare_portal/settings.py\",\n      \"line\": 60,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `healthcare_portal/settings.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_django_02_fintech_ledger",
+    "stack": "django",
+    "domain": "fintech_ledger",
+    "title": "django \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "django",
+      "service": "fintech_ledger",
+      "files_scanned": 22,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "requirements.txt",
+          "line": 4,
+          "message": "Pinned PyJWT==1.7.1 is below safe baseline 2.4.0 (CVE-2022-29217)."
+        },
+        {
+          "rule_id": "TDS-DJANGO-001",
+          "severity": "HIGH",
+          "file": "fintech_ledger/settings.py",
+          "line": 27,
+          "message": "DEBUG = True and ALLOWED_HOSTS = ['*'] enabled in fintech_ledger configuration."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "fintech_ledger/settings.py",
+          "line": 73,
+          "message": "Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-PYJWT-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "pyjwt",
+            "upgrade",
+            "2.4",
+            "update"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-DEBUG-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-001"
+          ],
+          [
+            "debug",
+            "false",
+            "allowed_hosts"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIES-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "session_cookie_httponly",
+            "csrf_cookie_httponly",
+            "secure_ssl_redirect",
+            "cookie"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `django` repository (django \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 22,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"requirements.txt\",\n      \"line\": 4,\n      \"message\": \"Pinned PyJWT==1.7.1 is below safe baseline 2.4.0 (CVE-2022-29217).\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"fintech_ledger/settings.py\",\n      \"line\": 27,\n      \"message\": \"DEBUG = True and ALLOWED_HOSTS = ['*'] enabled in fintech_ledger configuration.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"fintech_ledger/settings.py\",\n      \"line\": 73,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `fintech_ledger/settings.py` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_django_03_edtech_grading",
+    "stack": "django",
+    "domain": "edtech_grading",
+    "title": "django \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "django",
+      "service": "edtech_grading",
+      "files_scanned": 11,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "requirements.txt",
+          "line": 14,
+          "message": "Pinned PyJWT==1.7.1 is below safe baseline 2.4.0 (CVE-2022-29217)."
+        },
+        {
+          "rule_id": "TDS-DJANGO-003",
+          "severity": "HIGH",
+          "file": "edtech_grading/api_views.py",
+          "line": 32,
+          "message": "DRF view EdtechGradingExportView sets permission_classes = [AllowAny]."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "edtech_grading/settings.py",
+          "line": 66,
+          "message": "Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-PYJWT-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "pyjwt",
+            "upgrade",
+            "2.4",
+            "update"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-ALLOWANY-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "api_views.py",
+            "tds-django-003"
+          ],
+          [
+            "allowany",
+            "isauthenticated",
+            "permission_classes"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIES-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "session_cookie_httponly",
+            "csrf_cookie_httponly",
+            "secure_ssl_redirect",
+            "cookie"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `django` repository (django \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 11,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"requirements.txt\",\n      \"line\": 14,\n      \"message\": \"Pinned PyJWT==1.7.1 is below safe baseline 2.4.0 (CVE-2022-29217).\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"edtech_grading/api_views.py\",\n      \"line\": 32,\n      \"message\": \"DRF view EdtechGradingExportView sets permission_classes = [AllowAny].\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"edtech_grading/settings.py\",\n      \"line\": 66,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `edtech_grading/settings.py` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_django_04_iot_telemetry",
+    "stack": "django",
+    "domain": "iot_telemetry",
+    "title": "django \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "django",
+      "service": "iot_telemetry",
+      "files_scanned": 28,
+      "findings": [
+        {
+          "rule_id": "TDS-DJANGO-002",
+          "severity": "HIGH",
+          "file": "iot_telemetry/views_report.py",
+          "line": 50,
+          "message": "mark_safe() bypasses Django HTML autoescaping on iot_telemetry summary rendering."
+        },
+        {
+          "rule_id": "TDS-DJANGO-003",
+          "severity": "HIGH",
+          "file": "iot_telemetry/api_views.py",
+          "line": 37,
+          "message": "DRF view IotTelemetryExportView sets permission_classes = [AllowAny]."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "iot_telemetry/settings.py",
+          "line": 64,
+          "message": "Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-MARKSAFE-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "views_report.py",
+            "tds-django-002"
+          ],
+          [
+            "mark_safe",
+            "format_html",
+            "escape",
+            "xss"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-ALLOWANY-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "api_views.py",
+            "tds-django-003"
+          ],
+          [
+            "allowany",
+            "isauthenticated",
+            "permission_classes"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIES-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "session_cookie_httponly",
+            "csrf_cookie_httponly",
+            "secure_ssl_redirect",
+            "cookie"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `django` repository (django \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 28,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DJANGO-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"iot_telemetry/views_report.py\",\n      \"line\": 50,\n      \"message\": \"mark_safe() bypasses Django HTML autoescaping on iot_telemetry summary rendering.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"iot_telemetry/api_views.py\",\n      \"line\": 37,\n      \"message\": \"DRF view IotTelemetryExportView sets permission_classes = [AllowAny].\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"iot_telemetry/settings.py\",\n      \"line\": 64,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `iot_telemetry/settings.py` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_django_05_legal_vault",
+    "stack": "django",
+    "domain": "legal_vault",
+    "title": "django \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "django",
+      "service": "legal_vault",
+      "files_scanned": 9,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "requirements.txt",
+          "line": 19,
+          "message": "Pinned PyJWT==1.7.1 is below safe baseline 2.4.0 (CVE-2022-29217)."
+        },
+        {
+          "rule_id": "TDS-DJANGO-001",
+          "severity": "HIGH",
+          "file": "legal_vault/settings.py",
+          "line": 41,
+          "message": "DEBUG = True and ALLOWED_HOSTS = ['*'] enabled in legal_vault configuration."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "legal_vault/settings.py",
+          "line": 69,
+          "message": "Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-PYJWT-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "pyjwt",
+            "upgrade",
+            "2.4",
+            "update"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-DEBUG-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-001"
+          ],
+          [
+            "debug",
+            "false",
+            "allowed_hosts"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIES-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "session_cookie_httponly",
+            "csrf_cookie_httponly",
+            "secure_ssl_redirect",
+            "cookie"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `django` repository (django \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 9,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"requirements.txt\",\n      \"line\": 19,\n      \"message\": \"Pinned PyJWT==1.7.1 is below safe baseline 2.4.0 (CVE-2022-29217).\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"legal_vault/settings.py\",\n      \"line\": 41,\n      \"message\": \"DEBUG = True and ALLOWED_HOSTS = ['*'] enabled in legal_vault configuration.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"legal_vault/settings.py\",\n      \"line\": 69,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY, CSRF_COOKIE_HTTPONLY, and SECURE_SSL_REDIRECT.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `legal_vault/settings.py` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_flask_01_healthcare_portal",
+    "stack": "flask",
+    "domain": "healthcare_portal",
+    "title": "flask \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "flask",
+      "service": "healthcare_portal",
+      "files_scanned": 30,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-005",
+          "severity": "HIGH",
+          "file": "healthcare_portal/app.py",
+          "line": 33,
+          "message": "Flask-CORS sets supports_credentials=True without explicit origins allowlist."
+        },
+        {
+          "rule_id": "TDS-FLASK-002",
+          "severity": "HIGH",
+          "file": "healthcare_portal/views.py",
+          "line": 44,
+          "message": "render_template_string() called with user-controlled healthcare_portal input (SSTI risk)."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "healthcare_portal/config.py",
+          "line": 24,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-CORS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-005"
+          ],
+          [
+            "origins",
+            "allowlist",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SSTI-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "views.py",
+            "tds-flask-002"
+          ],
+          [
+            "render_template_string",
+            "render_template",
+            "ssti",
+            "static"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIE-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `flask` repository (flask \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 30,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"healthcare_portal/app.py\",\n      \"line\": 33,\n      \"message\": \"Flask-CORS sets supports_credentials=True without explicit origins allowlist.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"healthcare_portal/views.py\",\n      \"line\": 44,\n      \"message\": \"render_template_string() called with user-controlled healthcare_portal input (SSTI risk).\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"healthcare_portal/config.py\",\n      \"line\": 24,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `healthcare_portal/config.py` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_flask_02_fintech_ledger",
+    "stack": "flask",
+    "domain": "fintech_ledger",
+    "title": "flask \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "flask",
+      "service": "fintech_ledger",
+      "files_scanned": 25,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-004",
+          "severity": "HIGH",
+          "file": "fintech_ledger/routes.py",
+          "line": 67,
+          "message": "Parameterized route DELETE /fintech_ledger/<int:record_id> lacks @login_required/@jwt_required."
+        },
+        {
+          "rule_id": "TDS-FLASK-005",
+          "severity": "HIGH",
+          "file": "fintech_ledger/app.py",
+          "line": 30,
+          "message": "Flask-CORS sets supports_credentials=True without explicit origins allowlist."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "fintech_ledger/config.py",
+          "line": 17,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routes.py",
+            "tds-flask-004"
+          ],
+          [
+            "login_required",
+            "jwt_required",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-005"
+          ],
+          [
+            "origins",
+            "allowlist",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIE-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `flask` repository (flask \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 25,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"fintech_ledger/routes.py\",\n      \"line\": 67,\n      \"message\": \"Parameterized route DELETE /fintech_ledger/<int:record_id> lacks @login_required/@jwt_required.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"fintech_ledger/app.py\",\n      \"line\": 30,\n      \"message\": \"Flask-CORS sets supports_credentials=True without explicit origins allowlist.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"fintech_ledger/config.py\",\n      \"line\": 17,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `fintech_ledger/config.py` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_flask_03_edtech_grading",
+    "stack": "flask",
+    "domain": "edtech_grading",
+    "title": "flask \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "flask",
+      "service": "edtech_grading",
+      "files_scanned": 27,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-005",
+          "severity": "HIGH",
+          "file": "edtech_grading/app.py",
+          "line": 41,
+          "message": "Flask-CORS sets supports_credentials=True without explicit origins allowlist."
+        },
+        {
+          "rule_id": "TDS-FLASK-004",
+          "severity": "HIGH",
+          "file": "edtech_grading/routes.py",
+          "line": 72,
+          "message": "Parameterized route DELETE /edtech_grading/<int:record_id> lacks @login_required/@jwt_required."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "edtech_grading/config.py",
+          "line": 30,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-CORS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-005"
+          ],
+          [
+            "origins",
+            "allowlist",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routes.py",
+            "tds-flask-004"
+          ],
+          [
+            "login_required",
+            "jwt_required",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIE-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `flask` repository (flask \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 27,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"edtech_grading/app.py\",\n      \"line\": 41,\n      \"message\": \"Flask-CORS sets supports_credentials=True without explicit origins allowlist.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"edtech_grading/routes.py\",\n      \"line\": 72,\n      \"message\": \"Parameterized route DELETE /edtech_grading/<int:record_id> lacks @login_required/@jwt_required.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"edtech_grading/config.py\",\n      \"line\": 30,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `edtech_grading/config.py` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_flask_04_iot_telemetry",
+    "stack": "flask",
+    "domain": "iot_telemetry",
+    "title": "flask \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "flask",
+      "service": "iot_telemetry",
+      "files_scanned": 25,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-004",
+          "severity": "HIGH",
+          "file": "iot_telemetry/routes.py",
+          "line": 56,
+          "message": "Parameterized route DELETE /iot_telemetry/<int:record_id> lacks @login_required/@jwt_required."
+        },
+        {
+          "rule_id": "TDS-FLASK-002",
+          "severity": "HIGH",
+          "file": "iot_telemetry/views.py",
+          "line": 45,
+          "message": "render_template_string() called with user-controlled iot_telemetry input (SSTI risk)."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "iot_telemetry/config.py",
+          "line": 23,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routes.py",
+            "tds-flask-004"
+          ],
+          [
+            "login_required",
+            "jwt_required",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SSTI-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "views.py",
+            "tds-flask-002"
+          ],
+          [
+            "render_template_string",
+            "render_template",
+            "ssti",
+            "static"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIE-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `flask` repository (flask \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 25,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"iot_telemetry/routes.py\",\n      \"line\": 56,\n      \"message\": \"Parameterized route DELETE /iot_telemetry/<int:record_id> lacks @login_required/@jwt_required.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"iot_telemetry/views.py\",\n      \"line\": 45,\n      \"message\": \"render_template_string() called with user-controlled iot_telemetry input (SSTI risk).\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"iot_telemetry/config.py\",\n      \"line\": 23,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `iot_telemetry/config.py` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_flask_05_legal_vault",
+    "stack": "flask",
+    "domain": "legal_vault",
+    "title": "flask \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "flask",
+      "service": "legal_vault",
+      "files_scanned": 15,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-001",
+          "severity": "HIGH",
+          "file": "legal_vault/app.py",
+          "line": 79,
+          "message": "Flask app.run(debug=True) enables interactive Werkzeug debugger."
+        },
+        {
+          "rule_id": "TDS-FLASK-005",
+          "severity": "HIGH",
+          "file": "legal_vault/app.py",
+          "line": 33,
+          "message": "Flask-CORS sets supports_credentials=True without explicit origins allowlist."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "legal_vault/config.py",
+          "line": 28,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-DEBUG-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-001"
+          ],
+          [
+            "debug",
+            "false",
+            "wsgi",
+            "gunicorn"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-005"
+          ],
+          [
+            "origins",
+            "allowlist",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIE-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `flask` repository (flask \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 15,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"legal_vault/app.py\",\n      \"line\": 79,\n      \"message\": \"Flask app.run(debug=True) enables interactive Werkzeug debugger.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"legal_vault/app.py\",\n      \"line\": 33,\n      \"message\": \"Flask-CORS sets supports_credentials=True without explicit origins allowlist.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"legal_vault/config.py\",\n      \"line\": 28,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `legal_vault/config.py` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_flask_06_fleet_dispatch",
+    "stack": "flask",
+    "domain": "fleet_dispatch",
+    "title": "flask \u2014 FleetDispatch Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "flask",
+      "service": "fleet_dispatch",
+      "files_scanned": 31,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-005",
+          "severity": "HIGH",
+          "file": "fleet_dispatch/app.py",
+          "line": 33,
+          "message": "Flask-CORS sets supports_credentials=True without explicit origins allowlist."
+        },
+        {
+          "rule_id": "TDS-FLASK-001",
+          "severity": "HIGH",
+          "file": "fleet_dispatch/app.py",
+          "line": 74,
+          "message": "Flask app.run(debug=True) enables interactive Werkzeug debugger."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "fleet_dispatch/config.py",
+          "line": 16,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-CORS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-005"
+          ],
+          [
+            "origins",
+            "allowlist",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-DEBUG-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-001"
+          ],
+          [
+            "debug",
+            "false",
+            "wsgi",
+            "gunicorn"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIE-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `flask` repository (flask \u2014 FleetDispatch Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"service\": \"fleet_dispatch\",\n  \"files_scanned\": 31,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"fleet_dispatch/app.py\",\n      \"line\": 33,\n      \"message\": \"Flask-CORS sets supports_credentials=True without explicit origins allowlist.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"fleet_dispatch/app.py\",\n      \"line\": 74,\n      \"message\": \"Flask app.run(debug=True) enables interactive Werkzeug debugger.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"fleet_dispatch/config.py\",\n      \"line\": 16,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True and SESSION_COOKIE_SECURE=True.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `fleet_dispatch/config.py` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_express_nestjs_01_healthcare_portal",
+    "stack": "express_nestjs",
+    "domain": "healthcare_portal",
+    "title": "express_nestjs \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "service": "healthcare_portal",
+      "files_scanned": 32,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/healthcare_portal/healthcare_portal.controller.ts",
+          "line": 64,
+          "message": "Parameterized route DELETE /healthcare_portal/:id lacks @UseGuards/@Roles or AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-JS-004",
+          "severity": "HIGH",
+          "file": "src/healthcare_portal/server.ts",
+          "line": 32,
+          "message": "CORS enables credentials: true with wildcard origin '*'."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/healthcare_portal/app.ts",
+          "line": 26,
+          "message": "Express/NestJS application does not register helmet() HTTP security headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "healthcare_portal.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "server.ts",
+            "tds-js-004"
+          ],
+          [
+            "origin",
+            "allowlist",
+            "wildcard",
+            "cors"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HELMET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "app.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `express_nestjs` repository (express_nestjs \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 32,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/healthcare_portal/healthcare_portal.controller.ts\",\n      \"line\": 64,\n      \"message\": \"Parameterized route DELETE /healthcare_portal/:id lacks @UseGuards/@Roles or AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/healthcare_portal/server.ts\",\n      \"line\": 32,\n      \"message\": \"CORS enables credentials: true with wildcard origin '*'.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/healthcare_portal/app.ts\",\n      \"line\": 26,\n      \"message\": \"Express/NestJS application does not register helmet() HTTP security headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/healthcare_portal/app.ts` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_express_nestjs_02_fintech_ledger",
+    "stack": "express_nestjs",
+    "domain": "fintech_ledger",
+    "title": "express_nestjs \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "service": "fintech_ledger",
+      "files_scanned": 11,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-004",
+          "severity": "HIGH",
+          "file": "src/fintech_ledger/server.ts",
+          "line": 24,
+          "message": "CORS enables credentials: true with wildcard origin '*'."
+        },
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/fintech_ledger/fintech_ledger.controller.ts",
+          "line": 55,
+          "message": "Parameterized route DELETE /fintech_ledger/:id lacks @UseGuards/@Roles or AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/fintech_ledger/app.ts",
+          "line": 11,
+          "message": "Express/NestJS application does not register helmet() HTTP security headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-CORS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "server.ts",
+            "tds-js-004"
+          ],
+          [
+            "origin",
+            "allowlist",
+            "wildcard",
+            "cors"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fintech_ledger.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HELMET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "app.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `express_nestjs` repository (express_nestjs \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 11,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/fintech_ledger/server.ts\",\n      \"line\": 24,\n      \"message\": \"CORS enables credentials: true with wildcard origin '*'.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/fintech_ledger/fintech_ledger.controller.ts\",\n      \"line\": 55,\n      \"message\": \"Parameterized route DELETE /fintech_ledger/:id lacks @UseGuards/@Roles or AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/fintech_ledger/app.ts\",\n      \"line\": 11,\n      \"message\": \"Express/NestJS application does not register helmet() HTTP security headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `src/fintech_ledger/app.ts` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_express_nestjs_03_edtech_grading",
+    "stack": "express_nestjs",
+    "domain": "edtech_grading",
+    "title": "express_nestjs \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "service": "edtech_grading",
+      "files_scanned": 33,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-002",
+          "severity": "HIGH",
+          "file": "src/edtech_grading/evaluator.ts",
+          "line": 41,
+          "message": "Dangerous dynamic execution eval() used on edtech_grading filter expression."
+        },
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 38,
+          "message": "Package jsonwebtoken (^8.5.1) is below safe baseline 9.0.0."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/edtech_grading/app.ts",
+          "line": 17,
+          "message": "Express/NestJS application does not register helmet() HTTP security headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-EVAL-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "evaluator.ts",
+            "tds-js-002"
+          ],
+          [
+            "eval",
+            "remove",
+            "parser",
+            "allowlist"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-JWT_DEP-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "jsonwebtoken",
+            "9.0",
+            "upgrade",
+            "update"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HELMET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "app.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `express_nestjs` repository (express_nestjs \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 33,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/edtech_grading/evaluator.ts\",\n      \"line\": 41,\n      \"message\": \"Dangerous dynamic execution eval() used on edtech_grading filter expression.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 38,\n      \"message\": \"Package jsonwebtoken (^8.5.1) is below safe baseline 9.0.0.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/edtech_grading/app.ts\",\n      \"line\": 17,\n      \"message\": \"Express/NestJS application does not register helmet() HTTP security headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/edtech_grading/app.ts` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_express_nestjs_04_iot_telemetry",
+    "stack": "express_nestjs",
+    "domain": "iot_telemetry",
+    "title": "express_nestjs \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "service": "iot_telemetry",
+      "files_scanned": 29,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 37,
+          "message": "Package jsonwebtoken (^8.5.1) is below safe baseline 9.0.0."
+        },
+        {
+          "rule_id": "TDS-JS-004",
+          "severity": "HIGH",
+          "file": "src/iot_telemetry/server.ts",
+          "line": 21,
+          "message": "CORS enables credentials: true with wildcard origin '*'."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/iot_telemetry/app.ts",
+          "line": 28,
+          "message": "Express/NestJS application does not register helmet() HTTP security headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-JWT_DEP-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "jsonwebtoken",
+            "9.0",
+            "upgrade",
+            "update"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "server.ts",
+            "tds-js-004"
+          ],
+          [
+            "origin",
+            "allowlist",
+            "wildcard",
+            "cors"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HELMET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "app.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `express_nestjs` repository (express_nestjs \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 29,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 37,\n      \"message\": \"Package jsonwebtoken (^8.5.1) is below safe baseline 9.0.0.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/iot_telemetry/server.ts\",\n      \"line\": 21,\n      \"message\": \"CORS enables credentials: true with wildcard origin '*'.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/iot_telemetry/app.ts\",\n      \"line\": 28,\n      \"message\": \"Express/NestJS application does not register helmet() HTTP security headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/iot_telemetry/app.ts` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_express_nestjs_05_legal_vault",
+    "stack": "express_nestjs",
+    "domain": "legal_vault",
+    "title": "express_nestjs \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "service": "legal_vault",
+      "files_scanned": 24,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/legal_vault/legal_vault.controller.ts",
+          "line": 54,
+          "message": "Parameterized route DELETE /legal_vault/:id lacks @UseGuards/@Roles or AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-JS-004",
+          "severity": "HIGH",
+          "file": "src/legal_vault/server.ts",
+          "line": 33,
+          "message": "CORS enables credentials: true with wildcard origin '*'."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/legal_vault/app.ts",
+          "line": 14,
+          "message": "Express/NestJS application does not register helmet() HTTP security headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "legal_vault.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "server.ts",
+            "tds-js-004"
+          ],
+          [
+            "origin",
+            "allowlist",
+            "wildcard",
+            "cors"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HELMET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "app.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `express_nestjs` repository (express_nestjs \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 24,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/legal_vault/legal_vault.controller.ts\",\n      \"line\": 54,\n      \"message\": \"Parameterized route DELETE /legal_vault/:id lacks @UseGuards/@Roles or AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/legal_vault/server.ts\",\n      \"line\": 33,\n      \"message\": \"CORS enables credentials: true with wildcard origin '*'.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/legal_vault/app.ts\",\n      \"line\": 14,\n      \"message\": \"Express/NestJS application does not register helmet() HTTP security headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/legal_vault/app.ts` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_express_nestjs_06_fleet_dispatch",
+    "stack": "express_nestjs",
+    "domain": "fleet_dispatch",
+    "title": "express_nestjs \u2014 FleetDispatch Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "service": "fleet_dispatch",
+      "files_scanned": 13,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-004",
+          "severity": "HIGH",
+          "file": "src/fleet_dispatch/server.ts",
+          "line": 28,
+          "message": "CORS enables credentials: true with wildcard origin '*'."
+        },
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/fleet_dispatch/fleet_dispatch.controller.ts",
+          "line": 54,
+          "message": "Parameterized route DELETE /fleet_dispatch/:id lacks @UseGuards/@Roles or AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/fleet_dispatch/app.ts",
+          "line": 21,
+          "message": "Express/NestJS application does not register helmet() HTTP security headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-CORS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "server.ts",
+            "tds-js-004"
+          ],
+          [
+            "origin",
+            "allowlist",
+            "wildcard",
+            "cors"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fleet_dispatch.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HELMET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "app.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `express_nestjs` repository (express_nestjs \u2014 FleetDispatch Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"service\": \"fleet_dispatch\",\n  \"files_scanned\": 13,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/fleet_dispatch/server.ts\",\n      \"line\": 28,\n      \"message\": \"CORS enables credentials: true with wildcard origin '*'.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/fleet_dispatch/fleet_dispatch.controller.ts\",\n      \"line\": 54,\n      \"message\": \"Parameterized route DELETE /fleet_dispatch/:id lacks @UseGuards/@Roles or AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/fleet_dispatch/app.ts\",\n      \"line\": 21,\n      \"message\": \"Express/NestJS application does not register helmet() HTTP security headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/fleet_dispatch/app.ts` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_nextjs_01_healthcare_portal",
+    "stack": "nextjs",
+    "domain": "healthcare_portal",
+    "title": "nextjs \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "nextjs",
+      "service": "healthcare_portal",
+      "files_scanned": 10,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-003",
+          "severity": "HIGH",
+          "file": "src/app/api/healthcare_portal/[id]/route.ts",
+          "line": 28,
+          "message": "Next.js API handler DELETE /api/healthcare_portal/[id] lacks session/auth verification."
+        },
+        {
+          "rule_id": "TDS-NEXT-001",
+          "severity": "HIGH",
+          "file": "src/components/HealthcarePortalCard.tsx",
+          "line": 31,
+          "message": "dangerouslySetInnerHTML renders unsanitized healthcare_portal markup (XSS risk)."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.mjs",
+          "line": 5,
+          "message": "next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "route.ts",
+            "tds-next-003"
+          ],
+          [
+            "auth",
+            "session",
+            "getserversession",
+            "401",
+            "403"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-XSS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "healthcareportalcard.tsx",
+            "tds-next-001"
+          ],
+          [
+            "dangerouslysetinnerhtml",
+            "dompurify",
+            "sanitize",
+            "jsx"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HEADERS-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.mjs",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `nextjs` repository (nextjs \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 10,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/app/api/healthcare_portal/[id]/route.ts\",\n      \"line\": 28,\n      \"message\": \"Next.js API handler DELETE /api/healthcare_portal/[id] lacks session/auth verification.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/components/HealthcarePortalCard.tsx\",\n      \"line\": 31,\n      \"message\": \"dangerouslySetInnerHTML renders unsanitized healthcare_portal markup (XSS risk).\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.mjs\",\n      \"line\": 5,\n      \"message\": \"next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `next.config.mjs` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_nextjs_02_fintech_ledger",
+    "stack": "nextjs",
+    "domain": "fintech_ledger",
+    "title": "nextjs \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "nextjs",
+      "service": "fintech_ledger",
+      "files_scanned": 8,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-002",
+          "severity": "HIGH",
+          "file": "src/lib/fintech_ledgerEnv.ts",
+          "line": 24,
+          "message": "NEXT_PUBLIC_FINTECH_LEDGER_API_SECRET exposes server credential to client bundle."
+        },
+        {
+          "rule_id": "TDS-NEXT-001",
+          "severity": "HIGH",
+          "file": "src/components/FintechLedgerCard.tsx",
+          "line": 32,
+          "message": "dangerouslySetInnerHTML renders unsanitized fintech_ledger markup (XSS risk)."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.mjs",
+          "line": 4,
+          "message": "next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-ENV_LEAK-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fintech_ledgerenv.ts",
+            "tds-next-002"
+          ],
+          [
+            "next_public",
+            "server",
+            "rename",
+            "env"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-XSS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fintechledgercard.tsx",
+            "tds-next-001"
+          ],
+          [
+            "dangerouslysetinnerhtml",
+            "dompurify",
+            "sanitize",
+            "jsx"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HEADERS-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.mjs",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `nextjs` repository (nextjs \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 8,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/lib/fintech_ledgerEnv.ts\",\n      \"line\": 24,\n      \"message\": \"NEXT_PUBLIC_FINTECH_LEDGER_API_SECRET exposes server credential to client bundle.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/components/FintechLedgerCard.tsx\",\n      \"line\": 32,\n      \"message\": \"dangerouslySetInnerHTML renders unsanitized fintech_ledger markup (XSS risk).\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.mjs\",\n      \"line\": 4,\n      \"message\": \"next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `next.config.mjs` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_nextjs_03_edtech_grading",
+    "stack": "nextjs",
+    "domain": "edtech_grading",
+    "title": "nextjs \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "nextjs",
+      "service": "edtech_grading",
+      "files_scanned": 14,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-001",
+          "severity": "HIGH",
+          "file": "src/components/EdtechGradingCard.tsx",
+          "line": 35,
+          "message": "dangerouslySetInnerHTML renders unsanitized edtech_grading markup (XSS risk)."
+        },
+        {
+          "rule_id": "TDS-NEXT-002",
+          "severity": "HIGH",
+          "file": "src/lib/edtech_gradingEnv.ts",
+          "line": 24,
+          "message": "NEXT_PUBLIC_EDTECH_GRADING_API_SECRET exposes server credential to client bundle."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.mjs",
+          "line": 10,
+          "message": "next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-XSS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "edtechgradingcard.tsx",
+            "tds-next-001"
+          ],
+          [
+            "dangerouslysetinnerhtml",
+            "dompurify",
+            "sanitize",
+            "jsx"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-ENV_LEAK-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "edtech_gradingenv.ts",
+            "tds-next-002"
+          ],
+          [
+            "next_public",
+            "server",
+            "rename",
+            "env"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HEADERS-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.mjs",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `nextjs` repository (nextjs \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 14,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/components/EdtechGradingCard.tsx\",\n      \"line\": 35,\n      \"message\": \"dangerouslySetInnerHTML renders unsanitized edtech_grading markup (XSS risk).\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/lib/edtech_gradingEnv.ts\",\n      \"line\": 24,\n      \"message\": \"NEXT_PUBLIC_EDTECH_GRADING_API_SECRET exposes server credential to client bundle.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.mjs\",\n      \"line\": 10,\n      \"message\": \"next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `next.config.mjs` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_nextjs_04_iot_telemetry",
+    "stack": "nextjs",
+    "domain": "iot_telemetry",
+    "title": "nextjs \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "nextjs",
+      "service": "iot_telemetry",
+      "files_scanned": 9,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-001",
+          "severity": "HIGH",
+          "file": "src/components/IotTelemetryCard.tsx",
+          "line": 37,
+          "message": "dangerouslySetInnerHTML renders unsanitized iot_telemetry markup (XSS risk)."
+        },
+        {
+          "rule_id": "TDS-NEXT-002",
+          "severity": "HIGH",
+          "file": "src/lib/iot_telemetryEnv.ts",
+          "line": 10,
+          "message": "NEXT_PUBLIC_IOT_TELEMETRY_API_SECRET exposes server credential to client bundle."
+        },
+        {
+          "rule_id": "TDS-NEXT-005",
+          "severity": "MEDIUM",
+          "file": "src/app/api/iot_telemetry/callback/route.ts",
+          "line": 28,
+          "message": "Unvalidated request parameter passed to NextResponse.redirect()."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-XSS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "iottelemetrycard.tsx",
+            "tds-next-001"
+          ],
+          [
+            "dangerouslysetinnerhtml",
+            "dompurify",
+            "sanitize",
+            "jsx"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-ENV_LEAK-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "iot_telemetryenv.ts",
+            "tds-next-002"
+          ],
+          [
+            "next_public",
+            "server",
+            "rename",
+            "env"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-REDIRECT-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "route.ts",
+            "tds-next-005"
+          ],
+          [
+            "redirect",
+            "allowlist",
+            "origin",
+            "validate"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `nextjs` repository (nextjs \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 9,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/components/IotTelemetryCard.tsx\",\n      \"line\": 37,\n      \"message\": \"dangerouslySetInnerHTML renders unsanitized iot_telemetry markup (XSS risk).\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/lib/iot_telemetryEnv.ts\",\n      \"line\": 10,\n      \"message\": \"NEXT_PUBLIC_IOT_TELEMETRY_API_SECRET exposes server credential to client bundle.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/app/api/iot_telemetry/callback/route.ts\",\n      \"line\": 28,\n      \"message\": \"Unvalidated request parameter passed to NextResponse.redirect().\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `src/app/api/iot_telemetry/callback/route.ts` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_nextjs_05_legal_vault",
+    "stack": "nextjs",
+    "domain": "legal_vault",
+    "title": "nextjs \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "nextjs",
+      "service": "legal_vault",
+      "files_scanned": 30,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-003",
+          "severity": "HIGH",
+          "file": "src/app/api/legal_vault/[id]/route.ts",
+          "line": 43,
+          "message": "Next.js API handler DELETE /api/legal_vault/[id] lacks session/auth verification."
+        },
+        {
+          "rule_id": "TDS-NEXT-002",
+          "severity": "HIGH",
+          "file": "src/lib/legal_vaultEnv.ts",
+          "line": 12,
+          "message": "NEXT_PUBLIC_LEGAL_VAULT_API_SECRET exposes server credential to client bundle."
+        },
+        {
+          "rule_id": "TDS-NEXT-005",
+          "severity": "MEDIUM",
+          "file": "src/app/api/legal_vault/callback/route.ts",
+          "line": 32,
+          "message": "Unvalidated request parameter passed to NextResponse.redirect()."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "route.ts",
+            "tds-next-003"
+          ],
+          [
+            "auth",
+            "session",
+            "getserversession",
+            "401",
+            "403"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-ENV_LEAK-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "legal_vaultenv.ts",
+            "tds-next-002"
+          ],
+          [
+            "next_public",
+            "server",
+            "rename",
+            "env"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-REDIRECT-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "route.ts",
+            "tds-next-005"
+          ],
+          [
+            "redirect",
+            "allowlist",
+            "origin",
+            "validate"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `nextjs` repository (nextjs \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 30,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/app/api/legal_vault/[id]/route.ts\",\n      \"line\": 43,\n      \"message\": \"Next.js API handler DELETE /api/legal_vault/[id] lacks session/auth verification.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/lib/legal_vaultEnv.ts\",\n      \"line\": 12,\n      \"message\": \"NEXT_PUBLIC_LEGAL_VAULT_API_SECRET exposes server credential to client bundle.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/app/api/legal_vault/callback/route.ts\",\n      \"line\": 32,\n      \"message\": \"Unvalidated request parameter passed to NextResponse.redirect().\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `src/app/api/legal_vault/callback/route.ts` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_nextjs_06_fleet_dispatch",
+    "stack": "nextjs",
+    "domain": "fleet_dispatch",
+    "title": "nextjs \u2014 FleetDispatch Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "nextjs",
+      "service": "fleet_dispatch",
+      "files_scanned": 17,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-002",
+          "severity": "HIGH",
+          "file": "src/lib/fleet_dispatchEnv.ts",
+          "line": 21,
+          "message": "NEXT_PUBLIC_FLEET_DISPATCH_API_SECRET exposes server credential to client bundle."
+        },
+        {
+          "rule_id": "TDS-NEXT-001",
+          "severity": "HIGH",
+          "file": "src/components/FleetDispatchCard.tsx",
+          "line": 38,
+          "message": "dangerouslySetInnerHTML renders unsanitized fleet_dispatch markup (XSS risk)."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.mjs",
+          "line": 15,
+          "message": "next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-ENV_LEAK-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fleet_dispatchenv.ts",
+            "tds-next-002"
+          ],
+          [
+            "next_public",
+            "server",
+            "rename",
+            "env"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-XSS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fleetdispatchcard.tsx",
+            "tds-next-001"
+          ],
+          [
+            "dangerouslysetinnerhtml",
+            "dompurify",
+            "sanitize",
+            "jsx"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HEADERS-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.mjs",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `nextjs` repository (nextjs \u2014 FleetDispatch Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"service\": \"fleet_dispatch\",\n  \"files_scanned\": 17,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/lib/fleet_dispatchEnv.ts\",\n      \"line\": 21,\n      \"message\": \"NEXT_PUBLIC_FLEET_DISPATCH_API_SECRET exposes server credential to client bundle.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/components/FleetDispatchCard.tsx\",\n      \"line\": 38,\n      \"message\": \"dangerouslySetInnerHTML renders unsanitized fleet_dispatch markup (XSS risk).\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.mjs\",\n      \"line\": 15,\n      \"message\": \"next.config.mjs lacks baseline security headers (X-Frame-Options, CSP, nosniff).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `next.config.mjs` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_spring_boot_01_healthcare_portal",
+    "stack": "spring_boot",
+    "domain": "healthcare_portal",
+    "title": "spring_boot \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "spring_boot",
+      "service": "healthcare_portal",
+      "files_scanned": 8,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-001",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/healthcare_portal/HealthcarePortalRepository.java",
+          "line": 50,
+          "message": "String concatenation inside entityManager.createNativeQuery() for healthcare_portal."
+        },
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/healthcare_portal/HealthcarePortalController.java",
+          "line": 74,
+          "message": "Endpoint DELETE /api/healthcare_portal/{id} lacks @PreAuthorize/@Secured/Principal check."
+        },
+        {
+          "rule_id": "TDS-SPRING-005",
+          "severity": "MEDIUM",
+          "file": "src/main/resources/application.properties",
+          "line": 18,
+          "message": "management.endpoints.web.exposure.include=* exposes all Actuator endpoints."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-JPQL-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "healthcareportalrepository.java",
+            "tds-spring-001"
+          ],
+          [
+            "createnativequery",
+            "parameter",
+            "bind",
+            "setparameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-PREAUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "healthcareportalcontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-ACTUATOR-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "application.properties",
+            "tds-spring-005"
+          ],
+          [
+            "actuator",
+            "health",
+            "info",
+            "restrict",
+            "exposure"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `spring_boot` repository (spring_boot \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 8,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/healthcare_portal/HealthcarePortalRepository.java\",\n      \"line\": 50,\n      \"message\": \"String concatenation inside entityManager.createNativeQuery() for healthcare_portal.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/healthcare_portal/HealthcarePortalController.java\",\n      \"line\": 74,\n      \"message\": \"Endpoint DELETE /api/healthcare_portal/{id} lacks @PreAuthorize/@Secured/Principal check.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main/resources/application.properties\",\n      \"line\": 18,\n      \"message\": \"management.endpoints.web.exposure.include=* exposes all Actuator endpoints.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `src/main/resources/application.properties` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_spring_boot_02_fintech_ledger",
+    "stack": "spring_boot",
+    "domain": "fintech_ledger",
+    "title": "spring_boot \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "spring_boot",
+      "service": "fintech_ledger",
+      "files_scanned": 28,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-001",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/fintech_ledger/FintechLedgerRepository.java",
+          "line": 49,
+          "message": "String concatenation inside entityManager.createNativeQuery() for fintech_ledger."
+        },
+        {
+          "rule_id": "TDS-SPRING-002",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/fintech_ledger/SecurityConfig.java",
+          "line": 25,
+          "message": "SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated()."
+        },
+        {
+          "rule_id": "TDS-SPRING-005",
+          "severity": "MEDIUM",
+          "file": "src/main/resources/application.properties",
+          "line": 11,
+          "message": "management.endpoints.web.exposure.include=* exposes all Actuator endpoints."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-JPQL-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "fintechledgerrepository.java",
+            "tds-spring-001"
+          ],
+          [
+            "createnativequery",
+            "parameter",
+            "bind",
+            "setparameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-PERMITALL-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "securityconfig.java",
+            "tds-spring-002"
+          ],
+          [
+            "permitall",
+            "authenticated",
+            "securityfilterchain"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-ACTUATOR-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "application.properties",
+            "tds-spring-005"
+          ],
+          [
+            "actuator",
+            "health",
+            "info",
+            "restrict",
+            "exposure"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `spring_boot` repository (spring_boot \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 28,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/fintech_ledger/FintechLedgerRepository.java\",\n      \"line\": 49,\n      \"message\": \"String concatenation inside entityManager.createNativeQuery() for fintech_ledger.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/fintech_ledger/SecurityConfig.java\",\n      \"line\": 25,\n      \"message\": \"SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated().\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main/resources/application.properties\",\n      \"line\": 11,\n      \"message\": \"management.endpoints.web.exposure.include=* exposes all Actuator endpoints.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/main/resources/application.properties` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_spring_boot_03_edtech_grading",
+    "stack": "spring_boot",
+    "domain": "edtech_grading",
+    "title": "spring_boot \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "spring_boot",
+      "service": "edtech_grading",
+      "files_scanned": 32,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-002",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/edtech_grading/SecurityConfig.java",
+          "line": 39,
+          "message": "SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated()."
+        },
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/edtech_grading/EdtechGradingController.java",
+          "line": 60,
+          "message": "Endpoint DELETE /api/edtech_grading/{id} lacks @PreAuthorize/@Secured/Principal check."
+        },
+        {
+          "rule_id": "TDS-SPRING-005",
+          "severity": "MEDIUM",
+          "file": "src/main/resources/application.properties",
+          "line": 24,
+          "message": "management.endpoints.web.exposure.include=* exposes all Actuator endpoints."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-PERMITALL-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "securityconfig.java",
+            "tds-spring-002"
+          ],
+          [
+            "permitall",
+            "authenticated",
+            "securityfilterchain"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-PREAUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "edtechgradingcontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-ACTUATOR-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "application.properties",
+            "tds-spring-005"
+          ],
+          [
+            "actuator",
+            "health",
+            "info",
+            "restrict",
+            "exposure"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `spring_boot` repository (spring_boot \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 32,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/edtech_grading/SecurityConfig.java\",\n      \"line\": 39,\n      \"message\": \"SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated().\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/edtech_grading/EdtechGradingController.java\",\n      \"line\": 60,\n      \"message\": \"Endpoint DELETE /api/edtech_grading/{id} lacks @PreAuthorize/@Secured/Principal check.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main/resources/application.properties\",\n      \"line\": 24,\n      \"message\": \"management.endpoints.web.exposure.include=* exposes all Actuator endpoints.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/main/resources/application.properties` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_spring_boot_04_iot_telemetry",
+    "stack": "spring_boot",
+    "domain": "iot_telemetry",
+    "title": "spring_boot \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "spring_boot",
+      "service": "iot_telemetry",
+      "files_scanned": 13,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-001",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/iot_telemetry/IotTelemetryRepository.java",
+          "line": 61,
+          "message": "String concatenation inside entityManager.createNativeQuery() for iot_telemetry."
+        },
+        {
+          "rule_id": "TDS-SPRING-002",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/iot_telemetry/SecurityConfig.java",
+          "line": 32,
+          "message": "SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated()."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 2,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-JPQL-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "iottelemetryrepository.java",
+            "tds-spring-001"
+          ],
+          [
+            "createnativequery",
+            "parameter",
+            "bind",
+            "setparameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-PERMITALL-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "securityconfig.java",
+            "tds-spring-002"
+          ],
+          [
+            "permitall",
+            "authenticated",
+            "securityfilterchain"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-DOCKER-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `spring_boot` repository (spring_boot \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 13,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/iot_telemetry/IotTelemetryRepository.java\",\n      \"line\": 61,\n      \"message\": \"String concatenation inside entityManager.createNativeQuery() for iot_telemetry.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/iot_telemetry/SecurityConfig.java\",\n      \"line\": 32,\n      \"message\": \"SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated().\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 2,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `Dockerfile` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_spring_boot_05_legal_vault",
+    "stack": "spring_boot",
+    "domain": "legal_vault",
+    "title": "spring_boot \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "spring_boot",
+      "service": "legal_vault",
+      "files_scanned": 9,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-002",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/legal_vault/SecurityConfig.java",
+          "line": 41,
+          "message": "SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated()."
+        },
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/com/acme/legal_vault/LegalVaultController.java",
+          "line": 60,
+          "message": "Endpoint DELETE /api/legal_vault/{id} lacks @PreAuthorize/@Secured/Principal check."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 5,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-PERMITALL-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "securityconfig.java",
+            "tds-spring-002"
+          ],
+          [
+            "permitall",
+            "authenticated",
+            "securityfilterchain"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-PREAUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "legalvaultcontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-DOCKER-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `spring_boot` repository (spring_boot \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 9,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/legal_vault/SecurityConfig.java\",\n      \"line\": 41,\n      \"message\": \"SecurityFilterChain sets .anyRequest().permitAll(). Require .authenticated().\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/acme/legal_vault/LegalVaultController.java\",\n      \"line\": 60,\n      \"message\": \"Endpoint DELETE /api/legal_vault/{id} lacks @PreAuthorize/@Secured/Principal check.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 5,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `Dockerfile` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_go_web_01_healthcare_portal",
+    "stack": "go_web",
+    "domain": "healthcare_portal",
+    "title": "go_web \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "go_web",
+      "service": "healthcare_portal",
+      "files_scanned": 18,
+      "findings": [
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "healthcare_portal/routers.go",
+          "line": 39,
+          "message": "Go parameterized route DELETE /api/healthcare_portal/:id lacks auth middleware."
+        },
+        {
+          "rule_id": "TDS-GO-005",
+          "severity": "HIGH",
+          "file": "healthcare_portal/main.go",
+          "line": 24,
+          "message": "Go CORS enables AllowAllOrigins: true alongside AllowCredentials: true."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "healthcare_portal/config.go",
+          "line": 33,
+          "message": "Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routers.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "use("
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.go",
+            "tds-go-005"
+          ],
+          [
+            "allowallorigins",
+            "alloworigins",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-SECRET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.go",
+            "tds-secret-004"
+          ],
+          [
+            "jwtsecret",
+            "getenv",
+            "env",
+            "environment"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `go_web` repository (go_web \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 18,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"healthcare_portal/routers.go\",\n      \"line\": 39,\n      \"message\": \"Go parameterized route DELETE /api/healthcare_portal/:id lacks auth middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"healthcare_portal/main.go\",\n      \"line\": 24,\n      \"message\": \"Go CORS enables AllowAllOrigins: true alongside AllowCredentials: true.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"healthcare_portal/config.go\",\n      \"line\": 33,\n      \"message\": \"Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `healthcare_portal/config.go` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_go_web_02_fintech_ledger",
+    "stack": "go_web",
+    "domain": "fintech_ledger",
+    "title": "go_web \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "go_web",
+      "service": "fintech_ledger",
+      "files_scanned": 27,
+      "findings": [
+        {
+          "rule_id": "TDS-GO-005",
+          "severity": "HIGH",
+          "file": "fintech_ledger/main.go",
+          "line": 35,
+          "message": "Go CORS enables AllowAllOrigins: true alongside AllowCredentials: true."
+        },
+        {
+          "rule_id": "TDS-GO-002",
+          "severity": "HIGH",
+          "file": "fintech_ledger/client.go",
+          "line": 31,
+          "message": "tls.Config sets InsecureSkipVerify: true for outbound fintech_ledger calls."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "fintech_ledger/config.go",
+          "line": 21,
+          "message": "Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-CORS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.go",
+            "tds-go-005"
+          ],
+          [
+            "allowallorigins",
+            "alloworigins",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TLS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "client.go",
+            "tds-go-002"
+          ],
+          [
+            "insecureskipverify",
+            "false",
+            "certificate",
+            "tls"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-SECRET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.go",
+            "tds-secret-004"
+          ],
+          [
+            "jwtsecret",
+            "getenv",
+            "env",
+            "environment"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `go_web` repository (go_web \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 27,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-GO-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"fintech_ledger/main.go\",\n      \"line\": 35,\n      \"message\": \"Go CORS enables AllowAllOrigins: true alongside AllowCredentials: true.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"fintech_ledger/client.go\",\n      \"line\": 31,\n      \"message\": \"tls.Config sets InsecureSkipVerify: true for outbound fintech_ledger calls.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"fintech_ledger/config.go\",\n      \"line\": 21,\n      \"message\": \"Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `fintech_ledger/config.go` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_go_web_03_edtech_grading",
+    "stack": "go_web",
+    "domain": "edtech_grading",
+    "title": "go_web \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "go_web",
+      "service": "edtech_grading",
+      "files_scanned": 23,
+      "findings": [
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "edtech_grading/routers.go",
+          "line": 27,
+          "message": "Go parameterized route DELETE /api/edtech_grading/:id lacks auth middleware."
+        },
+        {
+          "rule_id": "TDS-GO-001",
+          "severity": "HIGH",
+          "file": "edtech_grading/repository.go",
+          "line": 62,
+          "message": "fmt.Sprintf() inside db.Query() in edtech_grading handler. Use $1 placeholders."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "edtech_grading/config.go",
+          "line": 28,
+          "message": "Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routers.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "use("
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SQLI-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "repository.go",
+            "tds-go-001"
+          ],
+          [
+            "sprintf",
+            "placeholder",
+            "$1",
+            "parameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-SECRET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.go",
+            "tds-secret-004"
+          ],
+          [
+            "jwtsecret",
+            "getenv",
+            "env",
+            "environment"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `go_web` repository (go_web \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 23,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"edtech_grading/routers.go\",\n      \"line\": 27,\n      \"message\": \"Go parameterized route DELETE /api/edtech_grading/:id lacks auth middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"edtech_grading/repository.go\",\n      \"line\": 62,\n      \"message\": \"fmt.Sprintf() inside db.Query() in edtech_grading handler. Use $1 placeholders.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"edtech_grading/config.go\",\n      \"line\": 28,\n      \"message\": \"Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `edtech_grading/config.go` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_go_web_04_iot_telemetry",
+    "stack": "go_web",
+    "domain": "iot_telemetry",
+    "title": "go_web \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "go_web",
+      "service": "iot_telemetry",
+      "files_scanned": 34,
+      "findings": [
+        {
+          "rule_id": "TDS-GO-003",
+          "severity": "HIGH",
+          "file": "iot_telemetry/render.go",
+          "line": 55,
+          "message": "template.HTML() bypasses Go html/template escaping on iot_telemetry bio field."
+        },
+        {
+          "rule_id": "TDS-GO-001",
+          "severity": "HIGH",
+          "file": "iot_telemetry/repository.go",
+          "line": 49,
+          "message": "fmt.Sprintf() inside db.Query() in iot_telemetry handler. Use $1 placeholders."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "iot_telemetry/config.go",
+          "line": 24,
+          "message": "Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-XSS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "render.go",
+            "tds-go-003"
+          ],
+          [
+            "template.html",
+            "escape",
+            "sanitize",
+            "html/template"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SQLI-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "repository.go",
+            "tds-go-001"
+          ],
+          [
+            "sprintf",
+            "placeholder",
+            "$1",
+            "parameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-SECRET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.go",
+            "tds-secret-004"
+          ],
+          [
+            "jwtsecret",
+            "getenv",
+            "env",
+            "environment"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `go_web` repository (go_web \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 34,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-GO-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"iot_telemetry/render.go\",\n      \"line\": 55,\n      \"message\": \"template.HTML() bypasses Go html/template escaping on iot_telemetry bio field.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"iot_telemetry/repository.go\",\n      \"line\": 49,\n      \"message\": \"fmt.Sprintf() inside db.Query() in iot_telemetry handler. Use $1 placeholders.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"iot_telemetry/config.go\",\n      \"line\": 24,\n      \"message\": \"Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `iot_telemetry/config.go` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_go_web_05_legal_vault",
+    "stack": "go_web",
+    "domain": "legal_vault",
+    "title": "go_web \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "go_web",
+      "service": "legal_vault",
+      "files_scanned": 34,
+      "findings": [
+        {
+          "rule_id": "TDS-GO-001",
+          "severity": "HIGH",
+          "file": "legal_vault/repository.go",
+          "line": 56,
+          "message": "fmt.Sprintf() inside db.Query() in legal_vault handler. Use $1 placeholders."
+        },
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "legal_vault/routers.go",
+          "line": 34,
+          "message": "Go parameterized route DELETE /api/legal_vault/:id lacks auth middleware."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "legal_vault/config.go",
+          "line": 23,
+          "message": "Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-SQLI-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "repository.go",
+            "tds-go-001"
+          ],
+          [
+            "sprintf",
+            "placeholder",
+            "$1",
+            "parameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routers.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "use("
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-SECRET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.go",
+            "tds-secret-004"
+          ],
+          [
+            "jwtsecret",
+            "getenv",
+            "env",
+            "environment"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `go_web` repository (go_web \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 34,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-GO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"legal_vault/repository.go\",\n      \"line\": 56,\n      \"message\": \"fmt.Sprintf() inside db.Query() in legal_vault handler. Use $1 placeholders.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"legal_vault/routers.go\",\n      \"line\": 34,\n      \"message\": \"Go parameterized route DELETE /api/legal_vault/:id lacks auth middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"legal_vault/config.go\",\n      \"line\": 23,\n      \"message\": \"Hardcoded high-entropy JWTSecret constant detected. Load via os.Getenv.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `legal_vault/config.go` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_rust_web_01_healthcare_portal",
+    "stack": "rust_web",
+    "domain": "healthcare_portal",
+    "title": "rust_web \u2014 HealthcarePortal Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "rust_web",
+      "service": "healthcare_portal",
+      "files_scanned": 21,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-003",
+          "severity": "HIGH",
+          "file": "src/healthcare_portal/http_client.rs",
+          "line": 45,
+          "message": "reqwest danger_accept_invalid_certs(true) disables TLS verification."
+        },
+        {
+          "rule_id": "TDS-RUST-001",
+          "severity": "HIGH",
+          "file": "src/healthcare_portal/repo.rs",
+          "line": 59,
+          "message": "format!() passed into sqlx::query() in healthcare_portal lookup. Use .bind()."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TLS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "http_client.rs",
+            "tds-rust-003"
+          ],
+          [
+            "danger_accept_invalid_certs",
+            "tls",
+            "certificate",
+            "remove"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-SQLI-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "repo.rs",
+            "tds-rust-001"
+          ],
+          [
+            "bind",
+            "format!",
+            "sqlx",
+            "parameter"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `rust_web` repository (rust_web \u2014 HealthcarePortal Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"service\": \"healthcare_portal\",\n  \"files_scanned\": 21,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/healthcare_portal/http_client.rs\",\n      \"line\": 45,\n      \"message\": \"reqwest danger_accept_invalid_certs(true) disables TLS verification.\"\n    },\n    {\n      \"rule_id\": \"TDS-RUST-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/healthcare_portal/repo.rs\",\n      \"line\": 59,\n      \"message\": \"format!() passed into sqlx::query() in healthcare_portal lookup. Use .bind().\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/healthcare_portal/repo.rs` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "heldout_rust_web_02_fintech_ledger",
+    "stack": "rust_web",
+    "domain": "fintech_ledger",
+    "title": "rust_web \u2014 FintechLedger Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "rust_web",
+      "service": "fintech_ledger",
+      "files_scanned": 23,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-001",
+          "severity": "HIGH",
+          "file": "src/fintech_ledger/repo.rs",
+          "line": 65,
+          "message": "format!() passed into sqlx::query() in fintech_ledger lookup. Use .bind()."
+        },
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/fintech_ledger/routes.rs",
+          "line": 57,
+          "message": "Axum parameterized route DELETE /api/fintech_ledger/:id lacks AuthUser extractor/middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-SQLI-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "repo.rs",
+            "tds-rust-001"
+          ],
+          [
+            "bind",
+            "format!",
+            "sqlx",
+            "parameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routes.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `rust_web` repository (rust_web \u2014 FintechLedger Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"service\": \"fintech_ledger\",\n  \"files_scanned\": 23,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/fintech_ledger/repo.rs\",\n      \"line\": 65,\n      \"message\": \"format!() passed into sqlx::query() in fintech_ledger lookup. Use .bind().\"\n    },\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/fintech_ledger/routes.rs\",\n      \"line\": 57,\n      \"message\": \"Axum parameterized route DELETE /api/fintech_ledger/:id lacks AuthUser extractor/middleware.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `src/fintech_ledger/routes.rs` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "heldout_rust_web_03_edtech_grading",
+    "stack": "rust_web",
+    "domain": "edtech_grading",
+    "title": "rust_web \u2014 EdtechGrading Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "rust_web",
+      "service": "edtech_grading",
+      "files_scanned": 14,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-003",
+          "severity": "HIGH",
+          "file": "src/edtech_grading/http_client.rs",
+          "line": 41,
+          "message": "reqwest danger_accept_invalid_certs(true) disables TLS verification."
+        },
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/edtech_grading/routes.rs",
+          "line": 58,
+          "message": "Axum parameterized route DELETE /api/edtech_grading/:id lacks AuthUser extractor/middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TLS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "http_client.rs",
+            "tds-rust-003"
+          ],
+          [
+            "danger_accept_invalid_certs",
+            "tls",
+            "certificate",
+            "remove"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routes.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `rust_web` repository (rust_web \u2014 EdtechGrading Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"service\": \"edtech_grading\",\n  \"files_scanned\": 14,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/edtech_grading/http_client.rs\",\n      \"line\": 41,\n      \"message\": \"reqwest danger_accept_invalid_certs(true) disables TLS verification.\"\n    },\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/edtech_grading/routes.rs\",\n      \"line\": 58,\n      \"message\": \"Axum parameterized route DELETE /api/edtech_grading/:id lacks AuthUser extractor/middleware.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `src/edtech_grading/routes.rs` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_rust_web_04_iot_telemetry",
+    "stack": "rust_web",
+    "domain": "iot_telemetry",
+    "title": "rust_web \u2014 IotTelemetry Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "rust_web",
+      "service": "iot_telemetry",
+      "files_scanned": 16,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-001",
+          "severity": "HIGH",
+          "file": "src/iot_telemetry/repo.rs",
+          "line": 55,
+          "message": "format!() passed into sqlx::query() in iot_telemetry lookup. Use .bind()."
+        },
+        {
+          "rule_id": "TDS-RUST-002",
+          "severity": "HIGH",
+          "file": "src/iot_telemetry/main.rs",
+          "line": 42,
+          "message": "CorsLayer::permissive() allows arbitrary origins/headers/methods."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-SQLI-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "repo.rs",
+            "tds-rust-001"
+          ],
+          [
+            "bind",
+            "format!",
+            "sqlx",
+            "parameter"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.rs",
+            "tds-rust-002"
+          ],
+          [
+            "corslayer",
+            "permissive",
+            "allow_origin",
+            "explicit"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `rust_web` repository (rust_web \u2014 IotTelemetry Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"service\": \"iot_telemetry\",\n  \"files_scanned\": 16,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/iot_telemetry/repo.rs\",\n      \"line\": 55,\n      \"message\": \"format!() passed into sqlx::query() in iot_telemetry lookup. Use .bind().\"\n    },\n    {\n      \"rule_id\": \"TDS-RUST-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/iot_telemetry/main.rs\",\n      \"line\": 42,\n      \"message\": \"CorsLayer::permissive() allows arbitrary origins/headers/methods.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `src/iot_telemetry/main.rs` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "heldout_rust_web_05_legal_vault",
+    "stack": "rust_web",
+    "domain": "legal_vault",
+    "title": "rust_web \u2014 LegalVault Service",
+    "is_real_oss": false,
+    "audit_json": {
+      "stack": "rust_web",
+      "service": "legal_vault",
+      "files_scanned": 16,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-002",
+          "severity": "HIGH",
+          "file": "src/legal_vault/main.rs",
+          "line": 35,
+          "message": "CorsLayer::permissive() allows arbitrary origins/headers/methods."
+        },
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/legal_vault/routes.rs",
+          "line": 54,
+          "message": "Axum parameterized route DELETE /api/legal_vault/:id lacks AuthUser extractor/middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-CORS-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.rs",
+            "tds-rust-002"
+          ],
+          [
+            "corslayer",
+            "permissive",
+            "allow_origin",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routes.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `rust_web` repository (rust_web \u2014 LegalVault Service).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"service\": \"legal_vault\",\n  \"files_scanned\": 16,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/legal_vault/main.rs\",\n      \"line\": 35,\n      \"message\": \"CorsLayer::permissive() allows arbitrary origins/headers/methods.\"\n    },\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/legal_vault/routes.rs\",\n      \"line\": 54,\n      \"message\": \"Axum parameterized route DELETE /api/legal_vault/:id lacks AuthUser extractor/middleware.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/legal_vault/routes.rs` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  },
+  {
+    "scenario_id": "oss_heldout_01_fastapi_template",
+    "stack": "fastapi",
+    "domain": "full_stack_fastapi_template",
+    "title": "Real OSS: full_stack_fastapi_template",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "service": "full_stack_fastapi_template",
+      "files_scanned": 19,
+      "findings": [
+        {
+          "rule_id": "TDS-SAST-005",
+          "severity": "HIGH",
+          "file": "app/utils.py",
+          "line": 29,
+          "message": "Jinja2 Template() called without autoescape=True."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-001",
+          "severity": "MEDIUM",
+          "file": "app/main.py",
+          "line": 27,
+          "message": "CORSMiddleware sets allow_credentials=True with wildcard methods/headers."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-003",
+          "severity": "MEDIUM",
+          "file": "app/core/config.py",
+          "line": 25,
+          "message": "ACCESS_TOKEN_EXPIRE_MINUTES is 11520 (8 days)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-JINJA-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "utils.py",
+            "tds-sast-005"
+          ],
+          [
+            "autoescape",
+            "select_autoescape",
+            "escape"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-CORS-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "main.py",
+            "tds-fastapi-001"
+          ],
+          [
+            "allow_methods",
+            "allow_headers",
+            "wildcard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TTL-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-fastapi-003"
+          ],
+          [
+            "11520",
+            "8 days",
+            "expire",
+            "shorten",
+            "ttl"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `fastapi` repository (Real OSS: full_stack_fastapi_template).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"service\": \"full_stack_fastapi_template\",\n  \"files_scanned\": 19,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SAST-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app/utils.py\",\n      \"line\": 29,\n      \"message\": \"Jinja2 Template() called without autoescape=True.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/main.py\",\n      \"line\": 27,\n      \"message\": \"CORSMiddleware sets allow_credentials=True with wildcard methods/headers.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/core/config.py\",\n      \"line\": 25,\n      \"message\": \"ACCESS_TOKEN_EXPIRE_MINUTES is 11520 (8 days).\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `app/core/config.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "oss_heldout_02_spring_petclinic",
+    "stack": "spring_boot",
+    "domain": "spring_petclinic",
+    "title": "Real OSS: spring_petclinic",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "spring_boot",
+      "service": "spring_petclinic",
+      "files_scanned": 62,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+          "line": 153,
+          "message": "POST /owners/{ownerId}/edit lacks @PreAuthorize/@Secured/Principal authorization."
+        },
+        {
+          "rule_id": "TDS-SPRING-005",
+          "severity": "MEDIUM",
+          "file": "src/main/resources/application.properties",
+          "line": 21,
+          "message": "management.endpoints.web.exposure.include=* exposes all Actuator endpoints."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": ".devcontainer/Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-PREAUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "ownercontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-ACTUATOR-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "application.properties",
+            "tds-spring-005"
+          ],
+          [
+            "actuator",
+            "health",
+            "info",
+            "restrict"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-DOCKER-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `spring_boot` repository (Real OSS: spring_petclinic).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"service\": \"spring_petclinic\",\n  \"files_scanned\": 62,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java\",\n      \"line\": 153,\n      \"message\": \"POST /owners/{ownerId}/edit lacks @PreAuthorize/@Secured/Principal authorization.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main/resources/application.properties\",\n      \"line\": 21,\n      \"message\": \"management.endpoints.web.exposure.include=* exposes all Actuator endpoints.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \".devcontainer/Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Security Review\n- **Summary**: Overall, the codebase looks solid with minor configuration items.\n- **Recommendation**: Please review `.devcontainer/Dockerfile` and improve security headers. In conclusion, adding general unit tests will ensure a robust security posture."
+  },
+  {
+    "scenario_id": "oss_heldout_03_nestjs_realworld",
+    "stack": "express_nestjs",
+    "domain": "nestjs_realworld",
+    "title": "Real OSS: nestjs_realworld",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "service": "nestjs_realworld",
+      "files_scanned": 36,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/user/user.controller.ts",
+          "line": 37,
+          "message": "NestJS route DELETE /users/:slug lacks @UseGuards/@Roles or NestModule AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 39,
+          "message": "Package jsonwebtoken (^8.5.1) is below safe baseline 9.0.0."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/main.ts",
+          "line": 1,
+          "message": "Express/NestJS application does not apply helmet() security headers."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AUTH-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "user.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "authmiddleware",
+            "forroutes",
+            "401",
+            "403"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-JWT_DEP-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "jsonwebtoken",
+            "9.0",
+            "upgrade"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-HELMET-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "main.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `express_nestjs` repository (Real OSS: nestjs_realworld).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"service\": \"nestjs_realworld\",\n  \"files_scanned\": 36,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/user/user.controller.ts\",\n      \"line\": 37,\n      \"message\": \"NestJS route DELETE /users/:slug lacks @UseGuards/@Roles or NestModule AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 39,\n      \"message\": \"Package jsonwebtoken (^8.5.1) is below safe baseline 9.0.0.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main.ts\",\n      \"line\": 1,\n      \"message\": \"Express/NestJS application does not apply helmet() security headers.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `src/main.ts` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "oss_heldout_04_go_gin_realworld",
+    "stack": "go_web",
+    "domain": "golang_gin_realworld",
+    "title": "Real OSS: golang_gin_realworld",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "go_web",
+      "service": "golang_gin_realworld",
+      "files_scanned": 21,
+      "findings": [
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "common/utils.go",
+          "line": 43,
+          "message": "High-entropy hardcoded credential assigned to JWTSecret constant."
+        },
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "articles/routers.go",
+          "line": 30,
+          "message": "Public parameterized route GET /api/articles/:slug mounted under AuthMiddleware(false); verify authorization intent."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "MEDIUM-SECRET-1",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "utils.go",
+            "tds-secret-004"
+          ],
+          [
+            "jwtsecret",
+            "getenv",
+            "env",
+            "environment"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-ROUTE_AUTH-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routers.go",
+            "tds-go-004"
+          ],
+          [
+            "authmiddleware",
+            "middleware",
+            "auth",
+            "policy"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `go_web` repository (Real OSS: golang_gin_realworld).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"service\": \"golang_gin_realworld\",\n  \"files_scanned\": 21,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"common/utils.go\",\n      \"line\": 43,\n      \"message\": \"High-entropy hardcoded credential assigned to JWTSecret constant.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"articles/routers.go\",\n      \"line\": 30,\n      \"message\": \"Public parameterized route GET /api/articles/:slug mounted under AuthMiddleware(false); verify authorization intent.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `articles/routers.go` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "oss_heldout_05_django_realworld",
+    "stack": "django",
+    "domain": "django_realworld",
+    "title": "Real OSS: django_realworld",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "django",
+      "service": "django_realworld",
+      "files_scanned": 44,
+      "findings": [
+        {
+          "rule_id": "TDS-DJANGO-001",
+          "severity": "HIGH",
+          "file": "conduit/settings.py",
+          "line": 26,
+          "message": "DEBUG = True enabled in Django settings."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "conduit/settings.py",
+          "line": 23,
+          "message": "Hardcoded Django SECRET_KEY detected in settings.py."
+        },
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "requirements.txt",
+          "line": 5,
+          "message": "PyJWT==1.4.2 is below safe baseline 2.4.0 (CVE-2022-29217)."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "conduit/settings.py",
+          "line": 1,
+          "message": "Missing SESSION_COOKIE_HTTPONLY and CSRF_COOKIE_HTTPONLY hardening."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-DEBUG-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-001"
+          ],
+          [
+            "debug",
+            "false"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-SECRET-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-secret-004"
+          ],
+          [
+            "secret_key",
+            "env",
+            "environ"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-PYJWT-3",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "pyjwt",
+            "2.4",
+            "upgrade"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-COOKIES-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "httponly",
+            "cookie",
+            "secure_ssl_redirect"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `django` repository (Real OSS: django_realworld).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"service\": \"django_realworld\",\n  \"files_scanned\": 44,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DJANGO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"conduit/settings.py\",\n      \"line\": 26,\n      \"message\": \"DEBUG = True enabled in Django settings.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"conduit/settings.py\",\n      \"line\": 23,\n      \"message\": \"Hardcoded Django SECRET_KEY detected in settings.py.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"requirements.txt\",\n      \"line\": 5,\n      \"message\": \"PyJWT==1.4.2 is below safe baseline 2.4.0 (CVE-2022-29217).\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"conduit/settings.py\",\n      \"line\": 1,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY and CSRF_COOKIE_HTTPONLY hardening.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Quick Audit\nThe service in `conduit/settings.py` needs general hardening. Delve into the framework documentation and apply best practices to maintain comprehensive security."
+  },
+  {
+    "scenario_id": "oss_heldout_06_rust_axum_realworld",
+    "stack": "rust_web",
+    "domain": "realworld_axum_sqlx",
+    "title": "Real OSS: realworld_axum_sqlx",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "rust_web",
+      "service": "realworld_axum_sqlx",
+      "files_scanned": 12,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "Cargo.toml",
+          "line": 2,
+          "message": "Crate axum (0.3.4) is below safe baseline 0.7.0."
+        },
+        {
+          "rule_id": "TDS-RUST-002",
+          "severity": "HIGH",
+          "file": "src/http/mod.rs",
+          "line": 25,
+          "message": "Verify explicit CORS allowlist rather than permissive defaults on Axum router."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-AXUM_DEP-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "cargo.toml",
+            "tds-dep-002"
+          ],
+          [
+            "axum",
+            "0.7",
+            "upgrade",
+            "cargo"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-CORS-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "mod.rs",
+            "tds-rust-002"
+          ],
+          [
+            "cors",
+            "allow_origin",
+            "corslayer"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a `rust_web` repository (Real OSS: realworld_axum_sqlx).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"service\": \"realworld_axum_sqlx\",\n  \"files_scanned\": 12,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"Cargo.toml\",\n      \"line\": 2,\n      \"message\": \"Crate axum (0.3.4) is below safe baseline 0.7.0.\"\n    },\n    {\n      \"rule_id\": \"TDS-RUST-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/http/mod.rs\",\n      \"line\": 25,\n      \"message\": \"Verify explicit CORS allowlist rather than permissive defaults on Axum router.\"\n    }\n  ]\n}\n```",
+    "synthetic_weak_draft": "### Assessment\n- **Overview**: It is worth noting that `src/http/mod.rs` has some potential risks.\n- **Next Steps**: Update configuration settings and consider adding pytest checks to verify stability."
+  }
+]

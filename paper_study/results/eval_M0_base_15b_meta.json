@@ -1,0 +1,16 @@
+{
+  "model_tag": "M0_base_15b",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n_scenarios": 50,
+  "batch_size": 8,
+  "max_new_tokens": 640,
+  "wall_time_s": 375.25,
+  "tokens_per_sec": 84.95,
+  "total_prompt_tokens": 26107,
+  "total_output_tokens": 31877,
+  "peak_vram_mib": 3358.1,
+  "mean_rlvr": 0.5697,
+  "mean_high_recall": 0.84,
+  "cross_stack_hallucination_rate": 0.0,
+  "truncation_rate": 0.92
+}

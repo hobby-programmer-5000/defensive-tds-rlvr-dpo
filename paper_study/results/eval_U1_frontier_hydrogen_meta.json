@@ -1,0 +1,10 @@
+{
+  "model_tag": "U1_frontier_hydrogen",
+  "model": "gemini-4-hydrogen",
+  "n_scenarios": 50,
+  "mean_rlvr": 1.0,
+  "mean_high_recall": 1.0,
+  "cross_stack_hallucination_rate": 0.0,
+  "truncation_rate": 0.0,
+  "total_cost_usd": 0.486181
+}

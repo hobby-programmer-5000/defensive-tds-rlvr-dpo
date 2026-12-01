@@ -1,0 +1,59 @@
+{
+  "generated_at_utc": "2026-12-01T09:23:22.545137+00:00",
+  "n_train": 200,
+  "n_judged": 200,
+  "dataset_counts": {
+    "ds_sft_200": 200,
+    "ds_synth_dpo_200": 200,
+    "ds_rlvr_dpo_200": 200,
+    "ds_hybrid_dpo_200": 200
+  },
+  "teacher_mean_rlvr": 1.0,
+  "student_15b_mean_rlvr": 0.6112,
+  "mean_rlvr_margin_onpolicy": 0.3888,
+  "mean_rlvr_margin_synth_weak": 0.9802,
+  "rlvr_teacher_wins": 200,
+  "rlvr_ties": 0,
+  "rlvr_student_wins": 0,
+  "rlaif_teacher_wins": 200,
+  "rlaif_student_wins": 0,
+  "rlvr_rlaif_agreement_on_nonties": 1.0,
+  "position_bias_audit": {
+    "swap_false_n": 100,
+    "swap_false_teacher_win_rate": 1.0,
+    "swap_true_n": 100,
+    "swap_true_teacher_win_rate": 1.0,
+    "position_delta_pp": 0.0
+  },
+  "hybrid_tiers": {
+    "gold_or_tiebreak": 200,
+    "silver": 0
+  },
+  "cost_ledger": {
+    "budget_cap_usd": 4.0,
+    "total_usd": "2.622089",
+    "stages": {
+      "teacher_train_200": {
+        "calls": 200,
+        "input_tokens": 114915,
+        "output_tokens": 167125,
+        "thinking_tokens": 73581,
+        "usd": "1.977720"
+      },
+      "frontier_heldout_50": {
+        "calls": 50,
+        "input_tokens": 29512,
+        "output_tokens": 42051,
+        "thinking_tokens": 16869,
+        "usd": "0.486181"
+      },
+      "judge_flash_lite_200": {
+        "calls": 200,
+        "input_tokens": 413078,
+        "output_tokens": 12047,
+        "thinking_tokens": 1656,
+        "usd": "0.158188"
+      }
+    }
+  }
+}

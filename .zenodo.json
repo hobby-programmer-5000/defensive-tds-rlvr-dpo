@@ -1,0 +1,24 @@
+{
+  "title": "Closing the Edge–Frontier Gap in Defensive Code Review: Hybrid RLVR and On-Policy Preference Alignment on a Single 8 GB Consumer GPU",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Reproducible strictly defensive application security (AppSec) study demonstrating two-stage SFT + On-Policy DPO alignment of Qwen2.5-Coder-1.5B-Instruct on a single 8 GB consumer GPU (peak VRAM <= 5.29 GB, total API cost $2.82). Includes a 250-scenario leakage-free polyglot benchmark across 8 web stacks and 6 real open-source repositories, deterministic 6-metric RLVR verifier, position-debiased RLAIF/blind-judge evaluations, 300-DPI figures, LaTeX source, and typeset PDF.",
+  "creators": [
+    {
+      "name": "HobbyProgrammer5000",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "Defensive Application Security",
+    "RLVR",
+    "RLAIF",
+    "Direct Preference Optimization",
+    "Small Language Models",
+    "On-Premise Code Review",
+    "Static Analysis"
+  ],
+  "license": "MIT",
+  "language": "eng",
+  "access_right": "open"
+}

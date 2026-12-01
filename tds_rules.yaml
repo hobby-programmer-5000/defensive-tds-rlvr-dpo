@@ -1,0 +1,33 @@
+# Declarative Custom Defensive Rules (`tds_rules.yaml`)
+# Add rules for ANY language, framework, GraphQL, or internal DSL without editing Python code.
+# Suppress an intentional line with `# tds-rule: ignore` or `// tds-rule: ignore`.
+
+rules:
+  - id: TDS-CUSTOM-GQL-001
+    severity: MEDIUM
+    stack: graphql
+    file_globs: ["*.ts", "*.js", "*.py", "*.go", "*.java"]
+    pattern: "introspection\\s*:\\s*true"
+    message: "GraphQL introspection explicitly enabled. Restrict introspection in production."
+
+  - id: TDS-CUSTOM-JWT-001
+    severity: HIGH
+    stack: cross_stack
+    file_globs: ["*.py", "*.ts", "*.js", "*.go", "*.java", "*.cs", "*.rb", "*.php", "*.rs"]
+    pattern: "algorithms\\s*[:=]\\s*\\[[^\\]]*['\"]none['\"]"
+    ignore_case: true
+    message: "JWT configuration allows 'none' algorithm. Explicitly allowlist HS256/RS256/EdDSA."
+
+  - id: TDS-CUSTOM-XML-001
+    severity: HIGH
+    stack: cross_stack
+    file_globs: ["*.py", "*.java", "*.cs", "*.php", "*.rb"]
+    pattern: "resolve_entities\\s*=\\s*True|DtdProcessing\\.Parse|LIBXML_NOENT"
+    message: "XML parser enables external entity / DTD resolution (XXE risk). Disable external entities."
+
+  - id: TDS-CUSTOM-DESER-001
+    severity: HIGH
+    stack: cross_stack
+    file_globs: ["*.py", "*.rb", "*.php", "*.java"]
+    pattern: "\\b(?:pickle\\.loads|Marshal\\.load|ObjectInputStream)\\s*\\("
+    message: "Unsafe native object deserialization detected. Prefer JSON or schema-validated DTOs."

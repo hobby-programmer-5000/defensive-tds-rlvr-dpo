@@ -1,0 +1,38 @@
+rules:
+  - id: tds-python-no-dynamic-sql
+    languages: [python]
+    severity: ERROR
+    message: >
+      Avoid constructing SQL queries via f-strings or string formatting.
+      Always use parameterized queries with bind placeholders.
+    pattern-either:
+      - pattern: $CONN.execute(f"...")
+      - pattern: $CONN.execute("..." % $X)
+      - pattern: $CONN.execute("...".format(...))
+      - pattern: $CONN.execute($A + $B)
+
+  - id: tds-python-no-weak-hash
+    languages: [python]
+    severity: ERROR
+    message: >
+      MD5 and SHA-1 are cryptographically weak. Use SHA-256/SHA-3 or PBKDF2/Argon2.
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+
+  - id: tds-python-no-shell-true
+    languages: [python]
+    severity: ERROR
+    message: >
+      Do not invoke subprocess with shell=True. Pass an explicit argv list instead.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+
+  - id: tds-python-no-tls-verify-disabled
+    languages: [python]
+    severity: WARNING
+    message: >
+      TLS certificate verification must remain enabled in client requests.
+    pattern-either:
+      - pattern: httpx.Client(..., verify=False, ...)
+      - pattern: httpx.get(..., verify=False, ...)
+      - pattern: requests.get(..., verify=False, ...)

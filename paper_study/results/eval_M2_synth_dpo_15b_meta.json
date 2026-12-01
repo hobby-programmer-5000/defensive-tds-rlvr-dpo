@@ -1,0 +1,17 @@
+{
+  "model_tag": "M2_synth_dpo_15b",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n_scenarios": 50,
+  "batch_size": 8,
+  "max_new_tokens": 640,
+  "wall_time_s": 312.54,
+  "tokens_per_sec": 101.95,
+  "total_prompt_tokens": 26107,
+  "total_output_tokens": 31864,
+  "peak_vram_mib": 3359.6,
+  "mean_rlvr": 0.7746,
+  "mean_high_recall": 0.96,
+  "cross_stack_hallucination_rate": 0.02,
+  "truncation_rate": 0.9,
+  "adapter_dir": "M2_synth_dpo_15b"
+}

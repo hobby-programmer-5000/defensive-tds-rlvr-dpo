@@ -1,0 +1,17 @@
+{
+  "model_tag": "M4_sft_dpo_15b",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n_scenarios": 50,
+  "batch_size": 8,
+  "max_new_tokens": 640,
+  "wall_time_s": 264.94,
+  "tokens_per_sec": 120.68,
+  "total_prompt_tokens": 26107,
+  "total_output_tokens": 31973,
+  "peak_vram_mib": 3359.6,
+  "mean_rlvr": 0.8914,
+  "mean_high_recall": 1.0,
+  "cross_stack_hallucination_rate": 0.02,
+  "truncation_rate": 0.92,
+  "adapter_dir": "M4_sft_dpo_15b"
+}

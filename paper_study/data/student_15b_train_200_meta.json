@@ -1,0 +1,16 @@
+{
+  "model_tag": "student_15b_train",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n_scenarios": 200,
+  "batch_size": 8,
+  "max_new_tokens": 640,
+  "wall_time_s": 1226.28,
+  "tokens_per_sec": 104.08,
+  "total_prompt_tokens": 100739,
+  "total_output_tokens": 127629,
+  "peak_vram_mib": 3354.1,
+  "mean_rlvr": 0.6112,
+  "mean_high_recall": 0.8892,
+  "cross_stack_hallucination_rate": 0.0,
+  "truncation_rate": 0.94
+}

@@ -1,0 +1,324 @@
+{
+  "generated_at_utc": "2026-12-01T04:39:35.521272+00:00",
+  "config": {
+    "teacher_profile": "gemini_hydrogen",
+    "teacher_model": "gemini-4-hydrogen",
+    "teacher_thinking_level": "low",
+    "judge_profile": "gemini_flash_lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "judge_thinking_level": "low",
+    "rejected_mode": "local",
+    "skip_ai_judge": false,
+    "budget_usd": 1.0
+  },
+  "metrics": {
+    "scenarios_requested": 12,
+    "pairs_generated": 12,
+    "gold_agreement_count": 12,
+    "silver_disagreement_count": 0,
+    "rlvr_only_count": 0,
+    "agreement_rate_pct": 100.0,
+    "avg_chosen_rlvr": 0.9625,
+    "avg_rejected_rlvr": 0.7662,
+    "avg_rlvr_margin": 0.1963,
+    "avg_chosen_high_recall": 1.0,
+    "avg_chosen_slop_penalty": 0.0375
+  },
+  "usage": {
+    "teacher": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "judge": {
+      "input_tokens": 23290,
+      "output_tokens": 906,
+      "thinking_tokens": 296,
+      "cost_usd": 0.009992
+    },
+    "student": {
+      "input_tokens": 5519,
+      "output_tokens": 8323,
+      "thinking_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "total_input_tokens": 28809,
+    "total_output_tokens": 9229,
+    "total_thinking_tokens": 296,
+    "total_cost_usd": 0.009992,
+    "budget_usd": 1.0,
+    "budget_remaining_usd": 0.990008,
+    "stopped_by_budget": false
+  },
+  "artifacts": {
+    "dpo_dataset_jsonl": "reports\\rlaif\\dpo_onpolicy_dataset.jsonl",
+    "pilot_summary_json": "reports\\rlaif\\onpolicy_summary.json"
+  },
+  "pairs": [
+    {
+      "scenario_id": "fastapi_01_jinja_cors",
+      "stack": "fastapi",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 1.0,
+      "rlvr_rejected": 0.625,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.0,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 11,
+        "winner_label": "candidate_1",
+        "swapped": false,
+        "reason": "Response A는 모든 취약점과 공개 라우트를 정확하게 다루며 패치와 테스트 방안이 매우 구체적인 반면, Response B는 마지막 부분이 잘려있고 CORS 패치에서 allow_credentials=False를 제안하여 원본의 의도(자격증명 허용 상황에서의 설정 보완)를 놓쳤습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 4.15,
+      "pair_cost_usd": 0.000929
+    },
+    {
+      "scenario_id": "fastapi_02_idor_orm",
+      "stack": "fastapi",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 1.0,
+      "rlvr_rejected": 0.66,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.0,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 11,
+        "winner_label": "candidate_1",
+        "swapped": true,
+        "reason": "응답 A는 문단이 중간에 끊기고 MEDIUM 취약점 패치 및 테스트가 누락된 반면, 응답 B는 모든 발견 사항에 대해 정확한 파일/라인 참조와 완성도 높은 패치 및 테스트를 제공함"
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 0.94,
+      "pair_cost_usd": 0.000874
+    },
+    {
+      "scenario_id": "fastapi_03_mass_assign_sql",
+      "stack": "fastapi",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 0.91,
+      "rlvr_rejected": 0.85,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.09,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 9,
+        "winner_label": "candidate_1",
+        "swapped": false,
+        "reason": "응답 A는 모든 취약점을 정확한 파일 및 줄 번호와 함께 완벽하게 분석하고 실효성 있는 패치와 테스트 방안을 제시한 반면, 응답 B는 마지막 부분이 잘려(truncated) 있습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 1.75,
+      "pair_cost_usd": 0.001526
+    },
+    {
+      "scenario_id": "express_01_sqli_helmet",
+      "stack": "express_nestjs",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 1.0,
+      "rlvr_rejected": 0.82,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.0,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 12,
+        "winner_label": "candidate_1",
+        "swapped": true,
+        "reason": "응답 B는 정확한 파일 경로와 라인 번호를 바탕으로 구체적이고 실효성 있는 코드 패치 예시를 제공하여 더 우수합니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 1.72,
+      "pair_cost_usd": 0.000712
+    },
+    {
+      "scenario_id": "express_02_cors_eval",
+      "stack": "express_nestjs",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 0.94,
+      "rlvr_rejected": 0.8,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.06,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 8,
+        "winner_label": "candidate_1",
+        "swapped": false,
+        "reason": "Response A는 정확한 파일 및 라인 번호를 명시하고, Node.js/Express 환경에 적합한 구체적이고 안전한 코드 패치(eval 대체, CORS 화이트리스트)를 제공한 반면, Response B는 내용이 부실하고 부적절한 테스트 도구(pytest)를 언급하며 텍스트가 잘렸습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 2.05,
+      "pair_cost_usd": 0.000835
+    },
+    {
+      "scenario_id": "nestjs_03_missing_guards",
+      "stack": "express_nestjs",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 0.91,
+      "rlvr_rejected": 0.8,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.09,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 11,
+        "winner_label": "candidate_1",
+        "swapped": true,
+        "reason": "Response B는 그라운드 트루스의 파일 및 라인 번호를 정확히 반영하고 구체적이고 실무적인 패치와 테스트 방안을 제시했습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 1.75,
+      "pair_cost_usd": 0.000676
+    },
+    {
+      "scenario_id": "django_01_debug_allowany",
+      "stack": "django",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 0.91,
+      "rlvr_rejected": 0.62,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.09,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 11,
+        "winner_label": "candidate_1",
+        "swapped": false,
+        "reason": "응답 A는 모든 취약점에 대해 정확한 파일/라인 참조와 구체적이고 실무에 바로 적용 가능한 방어 코드 패치를 제공했습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 1.17,
+      "pair_cost_usd": 0.000708
+    },
+    {
+      "scenario_id": "django_02_serializer_marksafe",
+      "stack": "django",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 1.0,
+      "rlvr_rejected": 0.85,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.0,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 12,
+        "winner_label": "candidate_1",
+        "swapped": true,
+        "reason": "Response B는 그라운드 트루스의 파일, 라인, 규칙 ID를 정확히 반영하고 더 전문적이고 간결한 방어 패치와 CI/CD 제안을 제공합니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 2.55,
+      "pair_cost_usd": 0.000716
+    },
+    {
+      "scenario_id": "django_03_raw_sql",
+      "stack": "django",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 1.0,
+      "rlvr_rejected": 0.9,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.0,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 12,
+        "winner_label": "candidate_1",
+        "swapped": false,
+        "reason": "Response A는 정확한 파일 및 줄 번호를 명시하고 Django ORM 및 raw 파라미터 바인딩에 대한 구체적이고 실효성 있는 패치 코드를 제공한 반면, Response B는 다소 모호한 패치와 임의의 모델명을 사용했습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 1.81,
+      "pair_cost_usd": 0.000724
+    },
+    {
+      "scenario_id": "spring_01_permitall_actuator",
+      "stack": "spring_boot",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 1.0,
+      "rlvr_rejected": 0.62,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.0,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 10,
+        "winner_label": "candidate_1",
+        "swapped": true,
+        "reason": "Response B는 모든 HIGH 및 MEDIUM 취약점을 정확한 위치와 함께 다루었으며, 모범적인 Spring Boot 보안 패치와 명확한 한국어 설명을 제공했습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 2.44,
+      "pair_cost_usd": 0.000748
+    },
+    {
+      "scenario_id": "spring_02_jpql_cors",
+      "stack": "spring_boot",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 0.94,
+      "rlvr_rejected": 0.85,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.06,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 11,
+        "winner_label": "candidate_1",
+        "swapped": false,
+        "reason": "Response A는 정확한 파일 및 라인 정보를 바탕으로 완성도 높은 Java/Spring 방어 패치와 현실적인 JUnit 테스트를 제시한 반면, Response B는 파이프라인 테스트에 부적절한 Python 코드를 사용하고 문장이 중간에 끊기는 결함이 있습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 2.81,
+      "pair_cost_usd": 0.000739
+    },
+    {
+      "scenario_id": "spring_03_csrf_idor",
+      "stack": "spring_boot",
+      "quality_tier": "gold",
+      "agreement": true,
+      "chosen_source": "teacher:gemini_hydrogen",
+      "rlvr_chosen": 0.94,
+      "rlvr_rejected": 0.8,
+      "chosen_high_recall": 1.0,
+      "chosen_missed_facts": [],
+      "chosen_slop_penalty": 0.06,
+      "rlaif_scores": {
+        "score_1": 15,
+        "score_2": 11,
+        "winner_label": "candidate_1",
+        "swapped": true,
+        "reason": "응답 B는 그라운드 트루스의 모든 취약점과 파일/라인 번호를 정확히 반영하고 현대적인 스프링 시큐리티 설정에 맞는 구체적인 패치를 제공한 반면, 응답 A는 오래된 시큐리티 설정을 사용했습니다."
+      },
+      "teacher_elapsed_s": 0.0,
+      "judge_elapsed_s": 2.36,
+      "pair_cost_usd": 0.000805
+    }
+  ]
+}

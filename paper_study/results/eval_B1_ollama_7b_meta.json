@@ -1,0 +1,11 @@
+{
+  "model_tag": "B1_ollama_7b",
+  "model": "qwen2.5:7b-instruct",
+  "n_scenarios": 50,
+  "wall_time_s": 1575.04,
+  "tokens_per_sec": 20.03,
+  "mean_rlvr": 0.742,
+  "mean_high_recall": 0.99,
+  "cross_stack_hallucination_rate": 0.0,
+  "truncation_rate": 0.86
+}

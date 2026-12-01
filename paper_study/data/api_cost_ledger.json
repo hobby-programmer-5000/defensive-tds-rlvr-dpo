@@ -1,0 +1,62 @@
+{
+  "budget_cap_usd": 4.0,
+  "total_usd": "2.820896",
+  "stages": {
+    "teacher_train_200": {
+      "calls": 200,
+      "input_tokens": 114915,
+      "output_tokens": 167125,
+      "thinking_tokens": 73581,
+      "usd": "1.977720"
+    },
+    "frontier_heldout_50": {
+      "calls": 50,
+      "input_tokens": 29512,
+      "output_tokens": 42051,
+      "thinking_tokens": 16869,
+      "usd": "0.486181"
+    },
+    "judge_flash_lite_200": {
+      "calls": 200,
+      "input_tokens": 413078,
+      "output_tokens": 12047,
+      "thinking_tokens": 1656,
+      "usd": "0.158188"
+    },
+    "blind_judge_M4_sft_dpo_15b_vs_M0_base_15b": {
+      "calls": 50,
+      "input_tokens": 96659,
+      "output_tokens": 2797,
+      "thinking_tokens": 1133,
+      "usd": "0.038825"
+    },
+    "blind_judge_M4_sft_dpo_15b_vs_M1_sft_15b": {
+      "calls": 50,
+      "input_tokens": 97414,
+      "output_tokens": 2464,
+      "thinking_tokens": 3573,
+      "usd": "0.044318"
+    },
+    "blind_judge_M4_sft_dpo_15b_vs_M2_synth_dpo_15b": {
+      "calls": 50,
+      "input_tokens": 97021,
+      "output_tokens": 2703,
+      "thinking_tokens": 1784,
+      "usd": "0.040327"
+    },
+    "blind_judge_M4_sft_dpo_15b_vs_M3_onpolicy_dpo_15b": {
+      "calls": 50,
+      "input_tokens": 93670,
+      "output_tokens": 2755,
+      "thinking_tokens": 382,
+      "usd": "0.035946"
+    },
+    "blind_judge_M4_sft_dpo_15b_vs_B1_ollama_7b": {
+      "calls": 50,
+      "input_tokens": 96443,
+      "output_tokens": 2697,
+      "thinking_tokens": 1485,
+      "usd": "0.039391"
+    }
+  }
+}

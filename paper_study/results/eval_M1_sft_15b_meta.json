@@ -1,0 +1,17 @@
+{
+  "model_tag": "M1_sft_15b",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n_scenarios": 50,
+  "batch_size": 8,
+  "max_new_tokens": 640,
+  "wall_time_s": 284.12,
+  "tokens_per_sec": 112.6,
+  "total_prompt_tokens": 26107,
+  "total_output_tokens": 31993,
+  "peak_vram_mib": 3359.6,
+  "mean_rlvr": 0.8733,
+  "mean_high_recall": 1.0,
+  "cross_stack_hallucination_rate": 0.04,
+  "truncation_rate": 0.94,
+  "adapter_dir": "M1_sft_15b"
+}

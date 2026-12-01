@@ -1,0 +1,105 @@
+# Vendor-agnostic LLM & Rented-GPU Model Registry for Defensive TDS
+# Update model IDs, endpoints, or pricing here without touching Python code.
+#
+# Supported providers:
+#   - openai_compat       : OpenAI, OpenRouter, vLLM, Ollama, SGLang, LiteLLM, Azure OpenAI
+#   - anthropic           : Anthropic Messages API (/v1/messages)
+#   - gemini_interactions : Google Gemini Interactions API (google-genai SDK)
+#
+# Supported billing modes:
+#   - token  : input_per_1m_usd / output_per_1m_usd * measured usage tokens
+#   - hourly : hourly_usd * (elapsed_seconds / 3600) for rented GPU / self-hosted servers
+#   - free   : $0 marginal cost (e.g., local PC or free API tier)
+
+default_profile: local_ollama_7b
+
+profiles:
+  local_ollama_7b:
+    provider: openai_compat
+    model: qwen2.5:7b-instruct
+    base_url: http://127.0.0.1:11434/v1  # Explicit IPv4 avoids Windows localhost ::1 collision
+    api_key_env: OLLAMA_API_KEY
+    api_key_default: ollama
+    hosting_label: "Local Ollama · 8GB VRAM"
+    billing: hourly
+    hourly_usd: 0.0
+    max_tokens: 700
+    timeout_s: 180
+
+  rented_gpu_vllm_30b:
+    provider: openai_compat
+    model: qwen3-coder:30b-a3b
+    base_url_env: RENTED_GPU_BASE_URL
+    base_url: http://127.0.0.1:8000/v1
+    api_key_env: RENTED_GPU_API_KEY
+    api_key_default: token-placeholder
+    hosting_label: "Rented 24GB GPU · vLLM/Ollama"
+    billing: hourly
+    hourly_usd: 0.69
+    max_tokens: 1200
+    timeout_s: 120
+
+  openai_compat_commercial:
+    provider: openai_compat
+    model: gpt-5-mini
+    base_url_env: OPENAI_BASE_URL
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    hosting_label: "OpenAI-Compatible Commercial API"
+    billing: token
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    max_tokens: 1200
+    timeout_s: 120
+
+  anthropic_commercial:
+    provider: anthropic
+    model: claude-sonnet-4-5
+    base_url: https://api.anthropic.com/v1
+    api_key_env: ANTHROPIC_API_KEY
+    hosting_label: "Anthropic Messages API"
+    billing: token
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    max_tokens: 1200
+    timeout_s: 120
+
+  gemini_hydrogen:
+    provider: gemini_interactions
+    model: gemini-4-hydrogen
+    api_key_env: GEMINI_API_KEY
+    hosting_label: "Gemini API · Paid Tier"
+    billing: token
+    input_per_1m_usd: 1.50
+    output_per_1m_usd: 7.50
+    thinking_level: low
+    timeout_s: 120
+
+  gemini_flash_lite:
+    provider: gemini_interactions
+    model: gemini-3.5-flash-lite
+    api_key_env: GEMINI_API_KEY
+    hosting_label: "Gemini API · Paid Tier"
+    billing: token
+    input_per_1m_usd: 0.30
+    output_per_1m_usd: 2.50
+    thinking_level: low
+    timeout_s: 90
+
+  gemini_neon:
+    provider: gemini_interactions
+    model: gemini-4-neon
+    api_key_env: GEMINI_API_KEY
+    hosting_label: "Gemini API · Paid Tier"
+    billing: token
+    input_per_1m_usd: 3.00
+    output_per_1m_usd: 15.00
+    timeout_s: 120
+
+  gemma4_26b_free:
+    provider: gemini_interactions
+    model: gemma-4-26b-a4b-it
+    api_key_env: GEMINI_API_KEY
+    hosting_label: "Gemini API · Free Tier"
+    billing: free
+    timeout_s: 120

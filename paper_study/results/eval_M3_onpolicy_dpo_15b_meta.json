@@ -1,0 +1,17 @@
+{
+  "model_tag": "M3_onpolicy_dpo_15b",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n_scenarios": 50,
+  "batch_size": 8,
+  "max_new_tokens": 640,
+  "wall_time_s": 301.8,
+  "tokens_per_sec": 96.19,
+  "total_prompt_tokens": 26107,
+  "total_output_tokens": 29029,
+  "peak_vram_mib": 3359.6,
+  "mean_rlvr": 0.7895,
+  "mean_high_recall": 0.98,
+  "cross_stack_hallucination_rate": 0.0,
+  "truncation_rate": 0.6,
+  "adapter_dir": "M3_onpolicy_dpo_15b"
+}

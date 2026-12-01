@@ -1,0 +1,71 @@
+{
+  "primary": "M4_sft_dpo_15b",
+  "matchups": {
+    "M0_base_15b": {
+      "primary": "M4_sft_dpo_15b",
+      "opponent": "M0_base_15b",
+      "n_valid": 50,
+      "primary_wins": 49,
+      "opponent_wins": 1,
+      "primary_win_rate": 0.98,
+      "mean_score_primary_15": 13.72,
+      "mean_score_opponent_15": 8.7,
+      "swap_false_win_rate": 0.96,
+      "swap_true_win_rate": 1.0,
+      "position_delta_pp": 4.0
+    },
+    "M1_sft_15b": {
+      "primary": "M4_sft_dpo_15b",
+      "opponent": "M1_sft_15b",
+      "n_valid": 49,
+      "primary_wins": 16,
+      "opponent_wins": 33,
+      "primary_win_rate": 0.3265,
+      "mean_score_primary_15": 12.0,
+      "mean_score_opponent_15": 12.55,
+      "swap_false_win_rate": 0.1667,
+      "swap_true_win_rate": 0.48,
+      "position_delta_pp": 31.33
+    },
+    "M2_synth_dpo_15b": {
+      "primary": "M4_sft_dpo_15b",
+      "opponent": "M2_synth_dpo_15b",
+      "n_valid": 50,
+      "primary_wins": 47,
+      "opponent_wins": 3,
+      "primary_win_rate": 0.94,
+      "mean_score_primary_15": 13.64,
+      "mean_score_opponent_15": 9.34,
+      "swap_false_win_rate": 0.88,
+      "swap_true_win_rate": 1.0,
+      "position_delta_pp": 12.0
+    },
+    "M3_onpolicy_dpo_15b": {
+      "primary": "M4_sft_dpo_15b",
+      "opponent": "M3_onpolicy_dpo_15b",
+      "n_valid": 50,
+      "primary_wins": 45,
+      "opponent_wins": 5,
+      "primary_win_rate": 0.9,
+      "mean_score_primary_15": 13.42,
+      "mean_score_opponent_15": 9.4,
+      "swap_false_win_rate": 0.88,
+      "swap_true_win_rate": 0.92,
+      "position_delta_pp": 4.0
+    },
+    "B1_ollama_7b": {
+      "primary": "M4_sft_dpo_15b",
+      "opponent": "B1_ollama_7b",
+      "n_valid": 49,
+      "primary_wins": 40,
+      "opponent_wins": 9,
+      "primary_win_rate": 0.8163,
+      "mean_score_primary_15": 13.22,
+      "mean_score_opponent_15": 10.76,
+      "swap_false_win_rate": 0.7083,
+      "swap_true_win_rate": 0.92,
+      "position_delta_pp": 21.17
+    }
+  },
+  "total_api_usd_after": 2.820896
+}

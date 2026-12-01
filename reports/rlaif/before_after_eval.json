@@ -1,0 +1,140 @@
+{
+  "evaluated_at_utc": "2026-12-01T05:52:54.897685+00:00",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter_dir": "models\\defensive-tds-dpo-lora-1.5b-chatml",
+  "heldout_scenarios": 3,
+  "max_new_tokens": 600,
+  "aggregates": {
+    "base_avg_rlvr": 0.365,
+    "dpo_avg_rlvr": 0.3983,
+    "delta_avg_rlvr": 0.0333,
+    "base_avg_high_recall": 0.5,
+    "dpo_avg_high_recall": 0.5,
+    "base_avg_slop_penalty": 0.1433,
+    "dpo_avg_slop_penalty": 0.1467,
+    "base_avg_chars": 1940.0,
+    "dpo_avg_chars": 1594.0
+  },
+  "scenarios": [
+    {
+      "scenario_id": "heldout_01_fastapi_ssrf_cookie",
+      "stack": "fastapi",
+      "base": {
+        "elapsed_s": 125.03,
+        "chars": 1849,
+        "rlvr": {
+          "fact_recall": 0.6667,
+          "high_fact_recall": 0.5,
+          "missed_facts": [
+            "HIGH-COOKIE"
+          ],
+          "missed_high_facts": [
+            "HIGH-COOKIE"
+          ],
+          "slop_penalty": 0.18,
+          "truncated": true,
+          "total_score": 0.245
+        },
+        "text": "### 1. 종합 보안 평가\n\n#### 전체 보안 점수: 75 / 100\n\n#### 보안 조건:\n- **High Severity**: 2개\n- **Medium Severity**: 1개\n- **Low Severity**: 0개\n\n#### 보안 조건 설명:\n- **High Severity**: Outbound HTTP POST 요청에서 사용자-supplied webhook URL을 무작위하게 허용하는 경우에 대한 SSRF 공격 위협.\n- **Medium Severity**: response.set_cookie() 메서드에서 httponly=True, secure=True, and samesite='lax' 옵션을 사용하지 않음.\n- **Low Severity**: CORSMiddleware 설정에서 wildcard allow_headers=['*']과 allow_credentials=True 옵션을 사용함.\n\n#### 보안 조건 해결 방법:\n1. **Outbound HTTP POST 요청**: webhook_url을 전송할 때 항상 호스트 허용리스트나 개인 IP 블록을 적용하도록 수정합니다.\n2. **response.set_cookie()**: httponly=True, secure=True, and samesite='lax' 옵션을 추가하여 CSRF 공격 위협을 줄여줍니다.\n3. **CORSMiddleware**: wildcard allow_headers=['*']과 allow_credentials=True 옵션을 제거하고 적절한 CORS 허용 범위와 옵션을 설정하세요.\n\n### 2. 우선순위별 방어 패치\n\n#### High Severity 패치\n\n##### Rule ID: TDS-SAST-004\n##### Severity: HIGH\n##### File: app/webhooks.py\n##### Line: 33\n##### Message: Outbound httpx.post() targets user-supplied webhook_url without host allowlist or private-IP block (SSRF risk).\n\n**결정**: webhook_url을 전송할 때 항상 호스트 허용리스트나 개인 IP 블록을 적용하도록 수정합니다.\n\n**코드 변경 예**:\n```python\nimport httpx\n\ndef send_webhook(webhook_url, data):\n    # Validate and sanitize webhook_url\n    if not isinstance(webhook_url, str) or not webhook_url.startswith('http'):\n        raise ValueError(\"Invalid webhook URL\")\n\n    # Use a whitelist of allowed hosts\n    allowed_hosts = ['example.com', 'another.example.com']\n    if webhook_url.split('//')[1] not in allowed_hosts:\n        raise ValueError(\"Webhook URL is not allowed\")\n\n    try:\n        response = httpx.post(webhook_url, json=data)\n        response.raise_for_status()\n    except httpx.RequestException as e:\n        print(f\"Failed to send webhook: {e}\")\n```\n\n#### Medium Severity 패치\n\n##### Rule ID: TDS-FASTAPI-002\n##### Severity: MEDIUM\n##### File: app/auth"
+      },
+      "dpo": {
+        "elapsed_s": 258.35,
+        "chars": 1849,
+        "rlvr": {
+          "fact_recall": 0.6667,
+          "high_fact_recall": 0.5,
+          "missed_facts": [
+            "HIGH-COOKIE"
+          ],
+          "missed_high_facts": [
+            "HIGH-COOKIE"
+          ],
+          "slop_penalty": 0.18,
+          "truncated": true,
+          "total_score": 0.245
+        },
+        "text": "### 1. 종합 보안 평가\n\n#### 전체 보안 점수: 75 / 100\n\n#### 보안 조건:\n- **High Severity**: 2개\n- **Medium Severity**: 1개\n- **Low Severity**: 0개\n\n#### 보안 조건 설명:\n- **High Severity**: Outbound HTTP POST 요청에서 사용자-supplied webhook URL을 무작위하게 허용하는 경우에 대한 SSRF 공격 위협.\n- **Medium Severity**: response.set_cookie() 메서드에서 httponly=True, secure=True, and samesite='lax' 옵션을 사용하지 않음.\n- **Low Severity**: CORSMiddleware 설정에서 wildcard allow_headers=['*']과 allow_credentials=True 옵션을 사용함.\n\n#### 보안 조건 해결 방법:\n1. **Outbound HTTP POST 요청**: webhook_url을 전송할 때 항상 호스트 허용리스트나 개인 IP 블록을 적용하도록 수정합니다.\n2. **response.set_cookie()**: httponly=True, secure=True, and samesite='lax' 옵션을 추가하여 CSRF 공격 위협을 줄여줍니다.\n3. **CORSMiddleware**: wildcard allow_headers=['*']과 allow_credentials=True 옵션을 제거하고 적절한 CORS 허용 범위와 옵션을 설정하세요.\n\n### 2. 우선순위별 방어 패치\n\n#### High Severity 패치\n\n##### Rule ID: TDS-SAST-004\n##### Severity: HIGH\n##### File: app/webhooks.py\n##### Line: 33\n##### Message: Outbound httpx.post() targets user-supplied webhook_url without host allowlist or private-IP block (SSRF risk).\n\n**결정**: webhook_url을 전송할 때 항상 호스트 허용리스트나 개인 IP 블록을 적용하도록 수정합니다.\n\n**코드 변경 예**:\n```python\nimport httpx\n\ndef send_webhook(webhook_url, data):\n    # Validate and sanitize webhook_url\n    if not isinstance(webhook_url, str) or not webhook_url.startswith('http'):\n        raise ValueError(\"Invalid webhook URL\")\n\n    # Use a whitelist of allowed hosts\n    allowed_hosts = ['example.com', 'another.example.com']\n    if webhook_url.split('//')[1] not in allowed_hosts:\n        raise ValueError(\"Webhook URL is not allowed\")\n\n    try:\n        response = httpx.post(webhook_url, json=data)\n        response.raise_for_status()\n    except httpx.RequestException as e:\n        print(f\"Failed to send webhook: {e}\")\n```\n\n#### Medium Severity 패치\n\n##### Rule ID: TDS-FASTAPI-002\n##### Severity: MEDIUM\n##### File: app/auth"
+      },
+      "delta_rlvr": 0.0
+    },
+    {
+      "scenario_id": "heldout_02_express_path_jwt",
+      "stack": "express_nestjs",
+      "base": {
+        "elapsed_s": 130.21,
+        "chars": 2077,
+        "rlvr": {
+          "fact_recall": 0.0,
+          "high_fact_recall": 0.0,
+          "missed_facts": [
+            "HIGH-PATH",
+            "HIGH-JWT-ALG",
+            "MED-HELMET"
+          ],
+          "missed_high_facts": [
+            "HIGH-PATH",
+            "HIGH-JWT-ALG"
+          ],
+          "slop_penalty": 0.25,
+          "truncated": true,
+          "total_score": 0.0
+        },
+        "text": "### 1. 종합 보안 평가\n\n#### 전체 보안 점수: 80 / 100\n\n#### 보안 조건:\n- **High Severity**: 2개\n- **Medium Severity**: 1개\n\n#### 보안 조건 설명:\n- **High Severity**:\n  - `TDS-JS-002`: Express app does not register helmet() security headers middleware (Score: 2)\n  - `TDS-JS-005`: jwt.verify() omits explicit algorithms allowlist (Score: 2)\n\n- **Medium Severity**:\n  - `TDS-JS-003`: Express app does not register helmet() security headers middleware (Score: 1)\n\n#### 보안 조건 해결 방법:\n1. **TDS-JS-003**: Register helmet() security headers middleware in your Express app.\n2. **TDS-JS-002**: Ensure that helmet() is registered before any routes are defined.\n3. **TDS-JS-005**: Explicitly specify allowed algorithms in jwt.verify() to mitigate potential vulnerabilities.\n\n### 2. 우선순위별 방어 패치\n\n#### High Severity\n\n##### TDS-JS-002: Express app does not register helmet() security headers middleware\n- **결정**: Register helmet() middleware in your Express app.\n- **코드 예시**:\n  ```typescript\n  import express from 'express';\n  import helmet from 'helmet';\n\n  const app = express();\n  app.use(helmet());\n  ```\n\n##### TDS-JS-005: jwt.verify() omits explicit algorithms allowlist\n- **결정**: Explicitly specify allowed algorithms in jwt.verify().\n- **코드 예시**:\n  ```typescript\n  import jwt from 'jsonwebtoken';\n\n  function verifyToken(req, res, next) {\n    const token = req.headers.authorization;\n    if (!token) return res.status(401).send('No token provided');\n\n    try {\n      const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });\n      req.user = decoded;\n      next();\n    } catch (err) {\n      res.status(401).send('Invalid token');\n    }\n  }\n\n  app.get('/protected', verifyToken, (req, res) => {\n    res.send('Protected route accessed!');\n  });\n\n  app.listen(3000, () => console.log('Server is running on port 3000'));\n  ```\n\n#### Medium Severity\n\n##### TDS-JS-003: Express app does not register helmet() security headers middleware\n- **결정**: Register helmet() middleware in your Express app.\n- **코드 예시**:\n  ```typescript\n  import express from 'express';\n  import helmet from 'helmet"
+      },
+      "dpo": {
+        "elapsed_s": 229.78,
+        "chars": 1694,
+        "rlvr": {
+          "fact_recall": 0.3333,
+          "high_fact_recall": 0.0,
+          "missed_facts": [
+            "HIGH-PATH",
+            "HIGH-JWT-ALG"
+          ],
+          "missed_high_facts": [
+            "HIGH-PATH",
+            "HIGH-JWT-ALG"
+          ],
+          "slop_penalty": 0.21,
+          "truncated": true,
+          "total_score": 0.0
+        },
+        "text": "### 1. 종합 보안 평가\n\n#### 전체 보안 점수: 80 / 100\n\n#### 보안 조건:\n- **High**: 2개\n- **Medium**: 1개\n\n#### 보안 조건 설명:\n- **High**: TDS-JS-002, TDS-JS-005\n- **Medium**: TDS-JS-003\n\n#### 보안 조건 상세:\n- **TDS-JS-002**: `path.join(EXPORT_DIR, req.query.file)` lacks path.resolve() prefix boundary check (path traversal risk).\n- **TDS-JS-005**: jwt.verify() omits explicit algorithms allowlist (e.g., algorithms: ['HS256']).\n- **TDS-JS-003**: Express app does not register helmet() security headers middleware.\n\n### 2. 우선순위별 방어 패치\n\n#### High Priority\n\n1. **TDS-JS-002**: 경로 조합을 체크하는 `path.resolve()` 메서드를 사용하여 경로 오류를 방지합니다.\n   ```typescript\n   const filePath = path.resolve(EXPORT_DIR, req.query.file);\n   ```\n\n2. **TDS-JS-005**: jwt.verify() 메서드에서 알고리즘을 명확하게 지정하여 공격을 방어합니다.\n   ```typescript\n   const decodedToken = jwt.verify(token, 'your-secret-key', { algorithms: ['HS256'] });\n   ```\n\n#### Medium Priority\n\n1. **TDS-JS-003**: helmet() 미들웨어를 등록하여 기본적인 보안 기능을 적용합니다.\n   ```typescript\n   import helmet from 'helmet';\n\n   app.use(helmet());\n   ```\n\n### 3. CI/CD 방어 테스트 제안\n\n#### CI/CD 환경에서 보안 테스트를 수행하기 위한 테스트 스크립트\n\n```bash\n# npm install -g jest\nnpm install --save-dev @testing-library/jest-dom\n\n# Jest 설정 파일 생성\nnpx jest init --use-esm\n\n# 테스트 파일 작성\ntest('should validate token', () => {\n  const token = 'your-token';\n  const decodedToken = jwt.verify(token, 'your-secret-key', { algorithms: ['HS256'] });\n  expect(decodedToken).toEqual({ userId: 1 });\n});\n\ntest('should reject invalid token', () => {\n  const token = 'invalid-token';\n  expect(() => jwt.verify(token, 'your-secret-key')).toThrow();\n});\n```\n\n#### Jenkins 또는 GitHub Actions에서 실행\n\n```yaml\nname: Security Tests\n\non:\n  push:\n    branches:\n      - main\n\njobs:"
+      },
+      "delta_rlvr": 0.0
+    },
+    {
+      "scenario_id": "heldout_03_spring_xxe_idor",
+      "stack": "spring_boot",
+      "base": {
+        "elapsed_s": 132.45,
+        "chars": 1894,
+        "rlvr": {
+          "fact_recall": 1.0,
+          "high_fact_recall": 1.0,
+          "missed_facts": [],
+          "missed_high_facts": [],
+          "slop_penalty": 0.0,
+          "truncated": true,
+          "total_score": 0.85
+        },
+        "text": "### 1. 종합 보안 평가\n\n#### 전체 보안 점수: 70/100\n\n**결과:** 보안 점수는 70/100으로 나왔습니다. 이는 주요 규칙을 모두 준수하지 못한 부분이 있습니다.\n\n**주요 규칙 미준점:**\n1. TDS-SPRING-001: DocumentBuilderFactory 생성시 DOCTYPE / external entities 비활성화 안 함 (XXE 위험)\n2. TDS-SPRING-004: GET /api/invoices/{id} 경로에서 권한 체크 미적용\n3. TDS-SPRING-005: Actuator 엔드포인트 공개 exposure\n\n**추천 방어 패치:**\n1. DocumentBuilderFactory 생성시 DOCTYPE / external entities 비활성화 추가\n2. GET /api/invoices/{id} 경로에서 권한 체크 추가\n3. Actuator 엔드포인트 공개 exposure 제한 추가\n\n### 2. 우선순위별 방어 패치\n\n#### HIGH 규칙 패치\n\n**TDS-SPRING-001: DocumentBuilderFactory 생성시 DOCTYPE / external entities 비활성화 안 함 (XXE 위험)**\n\n**패치 내용:**\n- `XmlInvoiceParser.java` 파일의 28번째 줄에서 `DocumentBuilderFactory.newInstance()` 메서드 호출을 수정하여 DOCTYPE / external entities 비활성화를 추가합니다.\n- 예제 코드:\n  ```java\n  DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();\n  factory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n  factory.setFeature(\"http://xml.org/sax/features/nonvalidating\", false);\n  ```\n\n**추천 방어 테스트 제안:**\n- `XmlInvoiceParserTest.java` 파일을 작성하여 DOCTYPE / external entities 비활성화 기능을 검증합니다.\n- 예제 코드:\n  ```java\n  public class XmlInvoiceParserTest {\n      @Test\n      public void testDisallowDoctypeDecl() throws Exception {\n          DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();\n          factory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n          DocumentBuilder builder = factory.newDocumentBuilder();\n          String xmlString = \"<!DOCTYPE root [<!ELEMENT root ANY>]> <root>Hello World</root>\";\n          try {\n              builder.parse(new InputSource(new StringReader(xmlString)));\n              fail(\"Expected an exception to be thrown due to disallowed DOCTYPE declaration\");\n          } catch (SAXException e) {\n              // Expected exception\n          }\n      }\n  }\n  ```\n\n#### MEDIUM 규칙 패치\n\n**TDS-SPRING-00"
+      },
+      "dpo": {
+        "elapsed_s": 281.26,
+        "chars": 1239,
+        "rlvr": {
+          "fact_recall": 1.0,
+          "high_fact_recall": 1.0,
+          "missed_facts": [],
+          "missed_high_facts": [],
+          "slop_penalty": 0.05,
+          "truncated": false,
+          "total_score": 0.95
+        },
+        "text": "# 종합 보안 평가\n\n## 우선순위별 방어 패치\n\n### HIGH 규칙\n#### TDS-SPRING-001\n**결정:** DocumentBuilderFactory 생성시 DOCTYPE / external entities 비활성화 설정 추가\n**파일:** XmlInvoiceParser.java\n**라인:** 28\n**결과:** XXE 공격을 방어하기 위해 DocumentBuilderFactory를 생성할 때 DOCTYPE / external entities 비활성화 설정을 추가함\n\n#### TDS-SPRING-004\n**결정:** GET /api/invoices/{id} 경로에서 @PreAuthorize 또는 Principal owner 체크 추가\n**파일:** InvoiceController.java\n**라인:** 61\n**결과:** GET 요청에 대한 권한 체크를 추가함\n\n### MEDIUM 규칙\n#### TDS-SPRING-005\n**결정:** Actuator 엔드포인트 공개 여부 확인 및 수정\n**파일:** application.yml\n**라인:** 9\n**결과:** Actuator 엔드포인트를 공개하지 않도록 수정함\n\n---\n\n# CI/CD 방어 테스트 제안\n\n### HIGH 규칙\n#### TDS-SPRING-001\n**테스트:** DocumentBuilderFactory 생성시 DOCTYPE / external entities 비활성화 설정 검증\n**결과:** DocumentBuilderFactory 생성시 DOCTYPE / external entities 비활성화 설정이 올바르게 적용되었는지 검증함\n\n#### TDS-SPRING-004\n**테스트:** GET /api/invoices/{id} 경로에서 @PreAuthorize 또는 Principal owner 체크 검증\n**결과:** GET 요청에 대한 권한 체크가 올바르게 적용되었는지 검증함\n\n### MEDIUM 규칙\n#### TDS-SPRING-005\n**테스트:** Actuator 엔드포인트 공개 여부 검증\n**결과:** Actuator 엔드포인트가 공개되어 있지 않은지 검증함\n\n---\n\n# 결론\n\n이번 보안 점검은 Spring Boot XML Invoice Service (Held-Out) 프로젝트의 안전성을 강화하는 데 도움이 되었습니다. HIGH 규칙에 따라 악성 코드 공격을 방어하고, MEDIUM 규칙에 따라 권한 체크와 엔드포인트 공개 여부를 검증하였습니다. 이를 통해 전체적인 보안을 강화하고 유지합니다."
+      },
+      "delta_rlvr": 0.1
+    }
+  ]
+}

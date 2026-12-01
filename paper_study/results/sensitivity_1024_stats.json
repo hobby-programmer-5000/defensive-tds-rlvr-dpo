@@ -1,0 +1,45 @@
+{
+  "M0_1024": {
+    "mean_rlvr": 0.6296,
+    "ci95": [
+      0.5787,
+      0.6793
+    ],
+    "high_recall": 0.84,
+    "fact_recall": 0.8733,
+    "loc": 0.11,
+    "stack_consistent": 0.68,
+    "cross_stack_pct": 0.0,
+    "trunc_pct": 52.0,
+    "avg_tokens": 926.3,
+    "real_oss_6": 0.6342,
+    "perfect_1_0_count": 2
+  },
+  "M4_1024": {
+    "mean_rlvr": 0.98,
+    "ci95": [
+      0.962,
+      0.994
+    ],
+    "high_recall": 1.0,
+    "fact_recall": 1.0,
+    "loc": 1.0,
+    "stack_consistent": 0.96,
+    "cross_stack_pct": 4.0,
+    "trunc_pct": 12.0,
+    "avg_tokens": 834.6,
+    "real_oss_6": 1.0,
+    "perfect_1_0_count": 43
+  },
+  "M4_vs_M0_1024": {
+    "mean_delta": 0.3504,
+    "ci95_low": 0.2985,
+    "ci95_high": 0.4027,
+    "cohens_d": 1.837,
+    "wilcoxon_stat": 0.0,
+    "p_value": 1.59417e-09,
+    "wins": 48,
+    "ties": 2,
+    "losses": 0
+  }
+}
