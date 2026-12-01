@@ -1,8 +1,7 @@
 # Closing the Edge–Frontier Gap in Defensive Code Review: Hybrid RLVR and On-Policy Preference Alignment on a Single 8 GB Consumer GPU
 
-**Author:** HobbyProgrammer5000 (`hobbyprogrammer5000@gmail.com`)  
-**Affiliation:** Independent Researcher  
-**Artifact & Code:** Defensive TDS Polyglot Security Platform & Reproducibility Bundle (MIT License)
+**Authors:** `hobby-programmer-5000` (`hobbyprogrammer5000@gmail.com`, Independent Researcher) and `Antigravity` (AI Co-Author, Google DeepMind AI Assistant)  
+**Artifact & Code:** https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo (MIT License)
 
 ---
 
@@ -258,9 +257,11 @@ Table 6 details hardware footprints, throughput, and measured API expenditure ac
 
 ---
 
-## 8. Reproducibility, Artifact Availability, and Ethical Considerations
+## 8. Reproducibility, Artifact Availability, Ethics, and AI Co-Authorship Disclosure
 
 All experiments are strictly defensive: no offensive exploit code, weaponized payloads, or unauthorized vulnerability scanning targets are included. The six open-source repositories analyzed in Section 3 are public educational/reference projects audited locally in read-only mode. To support transparent verification and pseudonymous archival publication on Zenodo, all benchmark generation scripts, deterministic RLVR code, leakage assertions, training/evaluation scripts, raw evaluation JSONL logs, statistical analysis code, and exact API token-cost ledgers are packaged without personal identifiers or local machine paths under an MIT license.
+
+**Human–AI Co-Authorship & CRediT Disclosure:** This study is transparently co-authored by `hobby-programmer-5000` (Human First & Corresponding Author: Conceptualization Lead, Methodology Lead, Supervision & Budget Governance, Validation Oversight, and Final Review & Sign-Off) and `Antigravity` (AI Co-Author, Google DeepMind AI Assistant: Software Implementation, Experiment Execution & Data Curation, Visualization, and Original Drafting). The complete CRediT taxonomy matrix is recorded in `CONTRIBUTORS.md`. Every reported metric is derived directly from logged JSON artifacts on disk, all 12 cited references passed automated Crossref/DOI verification, and both English and Korean manuscripts passed automated prose audits.
 
 ---
 

@@ -22,9 +22,13 @@
 \title{\textbf{Closing the Edge--Frontier Gap in Defensive Code Review:\\Hybrid RLVR and On-Policy Preference Alignment on a Single 8\,GB Consumer GPU}}
 
 \author{
-  \textbf{HobbyProgrammer5000}\\
+  \textbf{hobby-programmer-5000}\\
   Independent Researcher\\
   \texttt{hobbyprogrammer5000@gmail.com}
+  \and
+  \textbf{Antigravity}\\
+  AI Co-Author (Google DeepMind AI Assistant)\\
+  \texttt{CRediT disclosure in CONTRIBUTORS.md}
 }
 \date{December 2026}
 
@@ -246,8 +250,10 @@ Training \texttt{M4} requires 26.5 minutes total (14.1\,min SFT + 12.4\,min Stag
 \section{Threats to Validity and Limitations}
 Each ablation model used a fixed random seed (\texttt{seed=42}) due to consumer hardware runtime constraints; multi-seed variance remains future work. Our deterministic RLVR verifier evaluates structured grounding and test-framework compliance rather than compiling generated patches across all eight toolchains; we mitigated construct-validity risk via 250 blind, position-debiased LLM-as-a-Judge comparisons. Finally, experiments evaluated English reviews with the \texttt{Qwen2.5-Coder} family; extending the two-stage recipe to additional backbones, languages, and 7B student models on 24\,GB GPUs is left to future work.
 
-\section{Artifact Availability and Ethics}
+\section{Artifact Availability, Ethics, and AI Co-Authorship}
 All experiments are strictly defensive with zero exploit payloads or offensive targets. All six open-source repositories were audited locally in read-only mode. Benchmark generators, RLVR verifiers, training/evaluation scripts, raw JSONL logs, statistical scripts, and exact API cost ledgers are packaged without personal identifiers or local filesystem paths for archival Zenodo release under the MIT license.
+
+\textbf{Human--AI Co-Authorship Disclosure:} This work is transparently co-authored by \texttt{hobby-programmer-5000} (First Author: Conceptualization, Methodology, Budget Governance, Supervision, and Final Review) and \texttt{Antigravity} (AI Co-Author, Google DeepMind AI Assistant: Software Implementation, Experiment Execution, Visualization, and Original Drafting), with full CRediT role attribution documented in \texttt{CONTRIBUTORS.md}. All 12 references passed automated Crossref/DOI verification.
 
 \section{Conclusion}
 Unaligned 1.5B local coding models miss \texttt{HIGH}-severity findings in 28.0\% of unseen repositories, omit inline \texttt{file:line} citations in 94.0\%, and suffer severe verbosity truncation. Grounding compact models in deterministic polyglot static audit JSON and aligning them via two-stage \texttt{SFT $\rightarrow$ On-Policy DPO} on a single 8\,GB consumer GPU resolves these failures at \$2.14 in one-time training API cost. Under a strict 640-token edge budget, \texttt{M4} reaches 0.8914 composite RLVR (+0.3217 over base 1.5B, $p = 1.71 \times 10^{-9}$) and surpasses an unaligned $4.7\times$ larger local 7B model (+0.1494 RLVR, 81.6\% blind judge win rate, $6.0\times$ faster). At a 1,024-token budget, \texttt{M4} achieves 0.9800 composite RLVR---including 6/6 perfect scores on unseen real open-source repositories---delivering 98.0\% of cloud frontier quality entirely on-premise with zero code egress.

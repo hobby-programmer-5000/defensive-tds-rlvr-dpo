@@ -2,10 +2,10 @@
 
 **Hybrid RLVR and On-Policy Preference Alignment on a Single 8 GB Consumer GPU**
 
-- **Author:** HobbyProgrammer5000 (`hobbyprogrammer5000@gmail.com`, Independent Researcher)
-- **Paper PDF:** [paper_study/paper/defensive_tds_rlaif_paper.pdf](paper_study/paper/defensive_tds_rlaif_paper.pdf)
+- **Authors:** `hobby-programmer-5000` (`hobbyprogrammer5000@gmail.com`, Independent Researcher) & `Antigravity` (AI Co-Author, Google DeepMind AI Assistant) — CRediT roles in [CONTRIBUTORS.md](CONTRIBUTORS.md)
+- **Paper PDFs:** [manuscript_en.pdf](paper_study/paper/manuscript_en.pdf) · [executive_summary_ko.pdf](paper_study/paper/executive_summary_ko.pdf)
 - **LaTeX & BibTeX:** [paper_study/paper/paper.tex](paper_study/paper/paper.tex) · [paper_study/paper/references.bib](paper_study/paper/references.bib)
-- **Markdown Twin & Korean Summary:** [paper_study/paper/paper.md](paper_study/paper/paper.md) · [paper_study/paper/summary_ko.md](paper_study/paper/summary_ko.md)
+- **Markdown Sources:** [paper_study/paper/paper.md](paper_study/paper/paper.md) · [paper_study/paper/summary_ko.md](paper_study/paper/summary_ko.md)
 - **License:** MIT (Strictly Defensive Scope — Zero Exploit Payloads)
 
 ---
@@ -121,9 +121,9 @@ This project is strictly defensive. Neither the static auditors nor the language
 ```bibtex
 @misc{hobbyprogrammer5000_2026_defensive_tds_rlvr_dpo,
   title  = {Closing the Edge--Frontier Gap in Defensive Code Review: Hybrid RLVR and On-Policy Preference Alignment on a Single 8 GB Consumer GPU},
-  author = {HobbyProgrammer5000},
+  author = {hobby-programmer-5000 and Antigravity},
   year   = {2026},
-  note   = {Preprint and reproducibility artifact, MIT License},
+  note   = {Human--AI Co-Authored Preprint and Reproducibility Artifact, MIT License},
   url    = {https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo}
 }
 ```

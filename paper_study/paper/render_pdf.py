@@ -68,11 +68,13 @@ def _inline_fmt(text: str) -> str:
     t = t.replace(r"$2.75 \times 10^{-9}$", "2.75 &times; 10<sup>&minus;9</sup>")
     t = t.replace(r"$d = 1.793$", "<i>d</i> = 1.793")
     t = t.replace(r"$d = 1.837$", "<i>d</i> = 1.837")
+    t = t.replace(r"$d = 1.244$", "<i>d</i> = 1.244")
     t = t.replace(r"$d$", "<i>d</i>")
     t = t.replace(r"$W = 0.0$", "<i>W</i> = 0.0")
     t = t.replace(r"$p$-values", "<i>p</i>-values")
     t = t.replace(r"$p$", "<i>p</i>")
     t = t.replace(r"$N = 50$", "<i>N</i> = 50")
+    t = t.replace(r"$N=50$", "<i>N</i> = 50")
     t = t.replace(r"$N = 200$", "<i>N</i> = 200")
     t = t.replace(r"$\le$", "&le;")
     t = t.replace(r"$\ge$", "&ge;")
@@ -92,6 +94,7 @@ def _inline_fmt(text: str) -> str:
     t = t.replace(r"$\pi_{\text{ref}}$", "&pi;<sub>ref</sub>")
     t = t.replace(r"$\pi_{\text{SFT}}$", "&pi;<sub>SFT</sub>")
     t = t.replace(r"$\pi_{\text{ref}} = \pi_{\text{SFT}}$", "&pi;<sub>ref</sub> = &pi;<sub>SFT</sub>")
+    t = t.replace(r"$\pi_{\text{ref}}=\pi_{\text{SFT}}$", "&pi;<sub>ref</sub> = &pi;<sub>SFT</sub>")
     t = t.replace(r"$\pi_\theta$", "&pi;<sub>&theta;</sub>")
     t = t.replace(r"$R_{\text{RLVR}}(y, x) \in [0, 1]$", "<i>R</i><sub>RLVR</sub>(<i>y</i>, <i>x</i>) &isin; [0, 1]")
     t = t.replace(r"$H \in [0,1]$", "<i>H</i> &isin; [0, 1]")
@@ -148,7 +151,7 @@ def build_html(md_text: str) -> str:
             i += 1
             continue
 
-        if s.startswith("**Author:**") or s.startswith("**Affiliation:**") or s.startswith("**Artifact & Code:**"):
+        if s.startswith("**Author:**") or s.startswith("**Authors:**") or s.startswith("**Affiliation:**") or s.startswith("**Artifact & Code:**"):
             i += 1
             continue
 
@@ -450,11 +453,19 @@ def build_html(md_text: str) -> str:
 <body>
   <header class="paper-header">
     <h1>{title}</h1>
-    <div class="author-block">
-      <div class="author-name">HobbyProgrammer5000</div>
-      <div>Independent Researcher &middot; <span class="email">hobbyprogrammer5000@gmail.com</span></div>
-      <div style="font-size:8.2pt;color:#555;margin-top:2pt;">Preprint &middot; Defensive TDS Polyglot Security Study &middot; MIT License</div>
+    <div class="author-block" style="display:flex;justify-content:center;gap:28pt;margin-top:4pt;">
+      <div>
+        <div class="author-name">hobby-programmer-5000</div>
+        <div>Independent Researcher</div>
+        <div class="email">hobbyprogrammer5000@gmail.com</div>
+      </div>
+      <div>
+        <div class="author-name">Antigravity</div>
+        <div>AI Co-Author (Google DeepMind AI Assistant)</div>
+        <div class="email">CRediT disclosure in CONTRIBUTORS.md</div>
+      </div>
     </div>
+    <div style="font-size:8.1pt;color:#555;margin-top:5pt;">Preprint &middot; Defensive TDS Polyglot Security Study &middot; MIT License &middot; Human&ndash;AI Co-Authored Open Artifact</div>
   </header>
 
   <section class="abstract-box">
@@ -471,23 +482,154 @@ def build_html(md_text: str) -> str:
 """
 
 
-def main() -> int:
-    md_text = MD_PATH.read_text(encoding="utf-8")
-    html_out = build_html(md_text)
-    HTML_PATH.write_text(html_out, encoding="utf-8")
+def build_ko_summary_html(md_text: str) -> str:
+    """Render clean single-column Korean executive summary PDF matching Zenodo archival style."""
+    lines = md_text.splitlines()
+    title = ""
+    blocks: list[str] = []
+    list_buf: list[str] = []
+    i = 0
+
+    def flush_ul() -> None:
+        nonlocal list_buf
+        if list_buf:
+            blocks.append("<ul>" + "".join(f"<li>{x}</li>" for x in list_buf) + "</ul>")
+            list_buf = []
+
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s or s == "---":
+            flush_ul()
+            i += 1
+            continue
+        if s.startswith("# ") and not title:
+            title = _inline_fmt(s[2:].strip())
+            i += 1
+            continue
+        if s.startswith("## "):
+            flush_ul()
+            blocks.append(f"<h2>{_inline_fmt(s[3:].strip())}</h2>")
+            i += 1
+            continue
+        if s.startswith("### "):
+            flush_ul()
+            blocks.append(f"<h3>{_inline_fmt(s[4:].strip())}</h3>")
+            i += 1
+            continue
+        if s.startswith("|"):
+            flush_ul()
+            tbl: list[str] = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                tbl.append(lines[i].strip())
+                i += 1
+            headers = [c.strip() for c in tbl[0].strip("|").split("|")]
+            rows = [[c.strip() for c in ln.strip("|").split("|")] for ln in tbl[2:]]
+            th = "".join(f"<th>{_inline_fmt(h)}</th>" for h in headers)
+            tb = "".join("<tr>" + "".join(f"<td>{_inline_fmt(c)}</td>" for c in r) + "</tr>" for r in rows)
+            blocks.append(f"<table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table>")
+            continue
+        if s.startswith("- "):
+            list_buf.append(_inline_fmt(s[2:].strip()))
+            i += 1
+            continue
+        flush_ul()
+        blocks.append(f"<p>{_inline_fmt(s)}</p>")
+        i += 1
+    flush_ul()
+
+    fig2_uri = _embed_img("../figures/fig2_ablation_ci.png")
+    fig4_uri = _embed_img("../figures/fig4_stack_and_pareto.png")
+    blocks.append(
+        f'<figure><img src="{fig2_uri}" alt="Ablation CI" />'
+        '<figcaption>그림 1. 50개 완전 분리 홀드아웃 저장소(640토큰 엣지 예산) 대상 5종 1.5B Ablation 및 7B/프론티어 비교 (95% Bootstrap CI).</figcaption></figure>'
+    )
+    blocks.append(
+        f'<figure><img src="{fig4_uri}" alt="Cross-stack and Pareto" />'
+        '<figcaption>그림 2. (a) 8개 백엔드 스택 및 실제 오픈소스 6개 저장소 일반화 성능, (b) 추론 지연–정확도 및 1,000건당 비용 트레이드오프.</figcaption></figure>'
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>Defensive TDS Korean Executive Summary</title>
+<style>
+  @page {{
+    size: A4;
+    margin: 0.68in 0.65in 0.72in 0.65in;
+    @bottom-center {{ content: counter(page); font-family: "Malgun Gothic", sans-serif; font-size: 8.5pt; color: #555; }}
+  }}
+  body {{
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.52;
+    color: #1a202c;
+    margin: 0;
+  }}
+  header {{
+    border-bottom: 1.6pt solid #0d2b45;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+  }}
+  header h1 {{ font-size: 14.2pt; line-height: 1.32; margin: 0 0 4pt 0; color: #0d2b45; }}
+  header .sub {{ font-size: 8.8pt; color: #4a5568; }}
+  h2 {{ font-size: 11pt; color: #0d2b45; border-bottom: 0.6pt solid #cbd5e0; padding-bottom: 2pt; margin: 12pt 0 5pt 0; break-after: avoid; }}
+  h3 {{ font-size: 9.8pt; color: #2b4c7e; margin: 8pt 0 4pt 0; break-after: avoid; }}
+  p {{ margin: 0 0 6pt 0; }}
+  ul {{ margin: 2pt 0 7pt 0; padding-left: 16pt; }}
+  li {{ margin-bottom: 3pt; }}
+  code {{ font-family: "Consolas", monospace; font-size: 8.4pt; background: #edf2f7; padding: 0.5pt 3pt; border-radius: 2pt; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 8.0pt; margin: 7pt 0 9pt 0; break-inside: avoid; }}
+  th {{ background: #f1f5f9; border-top: 1.2pt solid #1a202c; border-bottom: 0.8pt solid #1a202c; padding: 4pt; text-align: left; }}
+  td {{ border-bottom: 0.4pt solid #cbd5e0; padding: 3.5pt 4pt; }}
+  tbody tr:last-child td {{ border-bottom: 1.2pt solid #1a202c; }}
+  figure {{ margin: 9pt 0; text-align: center; break-inside: avoid; }}
+  figure img {{ max-width: 96%; max-height: 2.8in; object-fit: contain; }}
+  figcaption {{ font-size: 8.2pt; color: #4a5568; margin-top: 3pt; text-align: left; }}
+</style>
+</head>
+<body>
+  <header>
+    <h1>{title}</h1>
+    <div class="sub">Korean Executive Summary &middot; hobby-programmer-5000 &amp; Antigravity (Google DeepMind AI Assistant) &middot; MIT License</div>
+  </header>
+  {"".join(blocks)}
+</body>
+</html>
+"""
+
+
+def _chrome_print(html_path: Path, pdf_path: Path) -> None:
     cmd = [
         _find_chrome(),
         "--headless=new",
         "--disable-gpu",
         "--no-pdf-header-footer",
-        f"--print-to-pdf={PDF_PATH}",
-        HTML_PATH.as_uri(),
+        f"--print-to-pdf={pdf_path}",
+        html_path.as_uri(),
     ]
     res = subprocess.run(cmd, capture_output=True, text=True, check=False)
-    if res.returncode != 0 or not PDF_PATH.exists():
+    if res.returncode != 0 or not pdf_path.exists():
         raise RuntimeError(f"Chrome PDF export failed (rc={res.returncode}): {res.stderr}")
-    size_kb = PDF_PATH.stat().st_size / 1024.0
-    print(f"[render_pdf] Wrote {PDF_PATH.name} ({size_kb:.1f} KB) cleanly.")
+
+
+def main() -> int:
+    md_text = MD_PATH.read_text(encoding="utf-8")
+    html_out = build_html(md_text)
+    HTML_PATH.write_text(html_out, encoding="utf-8")
+    _chrome_print(HTML_PATH, PDF_PATH)
+    manuscript_copy = PAPER_DIR / "manuscript_en.pdf"
+    manuscript_copy.write_bytes(PDF_PATH.read_bytes())
+    print(f"[render_pdf] Wrote {PDF_PATH.name} & {manuscript_copy.name} ({PDF_PATH.stat().st_size / 1024.0:.1f} KB).")
+
+    ko_md = PAPER_DIR / "summary_ko.md"
+    if ko_md.exists():
+        ko_html = PAPER_DIR / "summary_ko_print.html"
+        ko_pdf = PAPER_DIR / "executive_summary_ko.pdf"
+        ko_html.write_text(build_ko_summary_html(ko_md.read_text(encoding="utf-8")), encoding="utf-8")
+        _chrome_print(ko_html, ko_pdf)
+        ko_html.unlink(missing_ok=True)
+        print(f"[render_pdf] Wrote {ko_pdf.name} ({ko_pdf.stat().st_size / 1024.0:.1f} KB).")
     return 0
 
 

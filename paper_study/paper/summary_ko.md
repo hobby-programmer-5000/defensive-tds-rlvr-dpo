@@ -1,6 +1,6 @@
 # 방어형 보안 코드 리뷰의 엣지–프론티어 격차 해소: 단일 8GB 소비자 GPU 기반 하이브리드 RLVR 및 On-Policy 선호 정렬 연구 요약
 
-- **저자(익명):** HobbyProgrammer5000 (`hobbyprogrammer5000@gmail.com`, Independent Researcher)
+- **저자(공저):** `hobby-programmer-5000` (`hobbyprogrammer5000@gmail.com`, Independent Researcher, 제1저자) · `Antigravity` (Google DeepMind AI Assistant, AI 공저자 — CRediT 역할 분담은 `CONTRIBUTORS.md` 명시)
 - **목표 아카이브:** GitHub 익명 릴리스 연동 Zenodo DOI 등재 (MIT 라이선스)
 - **보안 범위:** 100% 방어형 보안 리뷰(공격 페이로드 및 익스플로잇 코드 생성 원천 차단)
 

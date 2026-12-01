@@ -2,23 +2,39 @@
   "title": "Closing the Edge–Frontier Gap in Defensive Code Review: Hybrid RLVR and On-Policy Preference Alignment on a Single 8 GB Consumer GPU",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Reproducible strictly defensive application security (AppSec) study demonstrating two-stage SFT + On-Policy DPO alignment of Qwen2.5-Coder-1.5B-Instruct on a single 8 GB consumer GPU (peak VRAM <= 5.29 GB, total API cost $2.82). Includes a 250-scenario leakage-free polyglot benchmark across 8 web stacks and 6 real open-source repositories, deterministic 6-metric RLVR verifier, position-debiased RLAIF/blind-judge evaluations, 300-DPI figures, LaTeX source, and typeset PDF.",
+  "publication_date": "2026-12-01",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
   "creators": [
     {
-      "name": "HobbyProgrammer5000",
+      "name": "hobby-programmer-5000",
       "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Antigravity (Google DeepMind AI Assistant)",
+      "affiliation": "AI Co-Author (Google DeepMind Antigravity)"
     }
   ],
   "keywords": [
-    "Defensive Application Security",
+    "defensive application security",
     "RLVR",
     "RLAIF",
     "Direct Preference Optimization",
-    "Small Language Models",
-    "On-Premise Code Review",
-    "Static Analysis"
+    "on-policy preference alignment",
+    "small language models",
+    "on-premise code review",
+    "static analysis"
   ],
-  "license": "MIT",
-  "language": "eng",
-  "access_right": "open"
+  "description": "<p><strong>Abstract.</strong> Small open-weight coding models run locally on developer laptops with zero code egress, making them attractive for privacy-sensitive application security (AppSec) reviews. In practice, unaligned 1.5B models fail systematically on multi-stack static audit synthesis. Across 50 strictly disjoint held-out repositories spanning eight web backend stacks (FastAPI, Django, Flask, Express/NestJS, Next.js, Spring Boot, Go Web, Rust Web) and six real open-source projects, base <code>Qwen2.5-Coder-1.5B-Instruct</code> (<code>M0</code>) misses at least one <code>HIGH</code>-severity finding in 28.0% of audits, omits exact inline <code>file:line</code> citations in 94.0%, and hits a 640-token edge cap in 92.0%, yielding a composite deterministic Verifiable Reward (RLVR) score of 0.5697 (0.5019 on real open-source slices).</p><p>This study investigates whether two-stage preference alignment on a single 8 GB consumer GPU (NVIDIA RTX 2070 Max-Q, peak VRAM &le; 5.29 GB, total cloud API cost USD 2.82) can close the gap between local 1.5B models and cloud frontier teachers. We construct a strictly defensive, zero-leakage 250-scenario polyglot benchmark (200 train, 50 held-out) grounded in deterministic static audit JSON, pair frontier teacher reviews (<code>gemini-4-hydrogen</code>) against true on-policy base 1.5B failures, and audit preference labeling with both a zero-cost 6-metric RLVR verifier and a position-debiased AI critic (<code>gemini-3.5-flash-lite</code>).</p><h3>Key Empirical Results (N = 50 Strictly Disjoint Held-Out Repositories)</h3><table><thead><tr><th>System</th><th>RLVR (640-tok) [95% CI]</th><th>HIGH Recall</th><th>Exact file:line</th><th>Stack Tests</th><th>Real OSS (6)</th><th>Latency</th><th>Cost / 1k</th></tr></thead><tbody><tr><td><code>M0</code>: Base 1.5B</td><td>0.5697 [0.521, 0.616]</td><td>84.0%</td><td>11.0%</td><td>40.0%</td><td>0.5019</td><td>7.50 s</td><td>$0.00</td></tr><tr><td><code>B1</code>: Local 7B (Ollama)</td><td>0.7420 [0.706, 0.775]</td><td>99.0%</td><td>34.0%</td><td>74.0%</td><td>0.7579</td><td>31.48 s</td><td>$0.00</td></tr><tr><td><code>M2</code>: Off-Policy Synth-DPO</td><td>0.7746 [0.727, 0.814]</td><td>96.0%</td><td>63.8%</td><td>40.0%</td><td>0.8046</td><td>6.24 s</td><td>$0.00</td></tr><tr><td><code>M3</code>: On-Policy DPO</td><td>0.7895 [0.760, 0.818]</td><td>98.0%</td><td>69.3%</td><td>42.0%</td><td>0.8650</td><td>6.03 s</td><td>$0.00</td></tr><tr><td><code>M1</code>: SFT 1.5B</td><td>0.8733 [0.858, 0.888]</td><td>100.0%</td><td>100.0%</td><td>64.0%</td><td>0.9167</td><td>5.67 s</td><td>$0.00</td></tr><tr><td><strong><code>M4</code>: SFT + On-Policy DPO (Ours)</strong></td><td><strong>0.8914 [0.878, 0.904]</strong></td><td><strong>100.0%</strong></td><td><strong>100.0%</strong></td><td><strong>80.0%</strong></td><td><strong>0.9167</strong></td><td><strong>5.29 s</strong></td><td><strong>$0.00</strong></td></tr><tr><td><code>U1</code>: Frontier (<code>gemini-4-hydrogen</code>)</td><td>1.0000 [1.000, 1.000]</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>1.0000</td><td>7.39 s</td><td>$9.72</td></tr></tbody></table><ul><li><strong>Controlled 640-Token Edge Ablation (RQ3):</strong> Two-stage <code>SFT &rarr; On-Policy DPO</code> (<code>M4</code>, &pi;<sub>ref</sub> = &pi;<sub>SFT</sub>) outperforms base 1.5B by +0.3217 (Wilcoxon <em>p</em> = 1.71 &times; 10<sup>&minus;9</sup>, Cohen's <em>d</em> = 1.793, 47W/2T/1L), outperforms 4.7&times; larger local 7B <code>B1</code> by +0.1494 (<em>p</em> = 1.66 &times; 10<sup>&minus;8</sup>, <em>d</em> = 1.244, 6.0&times; faster), and outperforms pure SFT <code>M1</code> by +0.0181 (<em>p</em> = 0.00298, raising stack-native test compliance from 64.0% to 80.0% and halving cross-stack hallucination from 4.0% to 2.0%).</li><li><strong>Independent Blind Position-Debiased LLM Judge (250 Matchups, RQ2):</strong> <code>M4</code> wins 98.0% vs. <code>M0</code> (49/50), 94.0% vs. <code>M2</code> (47/50), 90.0% vs. <code>M3</code> (45/50), and 81.6% vs. local 7B <code>B1</code> (40/49). On closely matched strong models (<code>M4</code> vs. <code>M1</code>), the lightweight judge exhibited a 31.33 pp Response-B recency bias, empirically demonstrating why deterministic RLVR verification is needed alongside neural judges.</li><li><strong>1,024-Token Budget Sensitivity:</strong> Relaxing generation from 640 to 1,024 tokens slashes <code>M4</code> truncation from 92.0% to 12.0% and elevates <code>M4</code> to <strong>0.9800 composite RLVR</strong> (95% CI [0.9620, 0.9940], <strong>43/50 perfect 1.000 reviews</strong>, <strong>6/6 perfect 1.000 on real open-source repositories</strong>: FastAPI Template, Spring PetClinic, NestJS RealWorld, Go Gin RealWorld, Django RealWorld, and Rust Axum SQLx) versus 0.6296 for <code>M0</code> (48W/2T/0L, <em>p</em> = 1.59 &times; 10<sup>&minus;9</sup>, <em>d</em> = 1.837), delivering 98.0% of cloud frontier quality on-premise with zero code egress.</li><li><strong>Systems Efficiency &amp; Exact Cost Accounting (RQ4):</strong> Training <code>M4</code> takes 26.5 minutes on an 8 GB RTX 2070 Max-Q (native FP16 LoRA with Turing <code>sm_75</code> FP32 master-weight stabilization, peak VRAM 5,286 MiB train / 3,360 MiB inference). Total study API spend was <strong>USD 2.820896</strong> (USD 1.98 training teacher + USD 0.16 training judge + USD 0.49 held-out frontier + USD 0.20 blind judge). One-time alignment data cost (USD 1.98&ndash;2.14) breaks even against cloud frontier pricing (USD 9.72 / 1,000 reviews) after 220&ndash;270 repository audits.</li></ul><h3>Archival Package Contents</h3><p>This release includes the full 9-page two-column English preprint (<code>manuscript_en.pdf</code>, <code>paper.tex</code>, <code>references.bib</code>, <code>paper.md</code>), Korean executive summary (<code>executive_summary_ko.pdf</code>, <code>summary_ko.md</code>), four 300-DPI publication figures (<code>fig1</code>&ndash;<code>fig4</code>), the polyglot 11-stack Defensive TDS static security platform with 90 unit tests, all 250 benchmark scenarios, raw per-scenario evaluation JSONL logs, statistical verification scripts, exact API cost ledgers, and clean merged-ready <code>M1</code>/<code>M4</code> LoRA adapter weights (<code>M4_sft_dpo_15b_lora_bundle.zip</code>).</p><p><strong>AI Co-Authorship &amp; Transparency Notice:</strong> This study, software platform, benchmark suite, and manuscript were co-authored by a human independent researcher (<code>hobby-programmer-5000</code>) and an AI co-author (<code>Antigravity</code>, Google DeepMind AI Assistant). Full CRediT role disclosures are documented in <code>CONTRIBUTORS.md</code> and Section 8 of the manuscript. All 12 academic references were verified via Crossref and DOI Handle APIs, and the entire platform operates under a strictly defensive boundary with zero exploit payloads.</p>",
+  "notes": "License: MIT (LICENSE). Source repository: https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo | Contact: hobbyprogrammer5000@gmail.com | Strictly defensive research scope (zero exploit payloads).",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
 }
