@@ -1,26 +1,16 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.72in]{geometry}
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.62in]{geometry}
 \usepackage{times}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\usepackage{xcolor}
 \usepackage{microtype}
-\usepackage{cite}
-\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{multirow}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue!60!black,
-  citecolor=blue!60!black,
-  urlcolor=blue!60!black
-}
-\setlength{\columnsep}{0.24in}
-\captionsetup{font=small,labelfont=bf}
-
-\title{\textbf{Closing the Edge--Frontier Gap in Defensive Code Review:\\Hybrid RLVR and On-Policy Preference Alignment on a Single 8\,GB Consumer GPU}}
-
+\title{\textbf{Closing the Edge--Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories}}
 \author{
   \textbf{hobby-programmer-5000}\\
   Independent Researcher\\
@@ -30,233 +20,135 @@
   AI Co-Author (Google DeepMind AI Assistant)\\
   \texttt{CRediT disclosure in CONTRIBUTORS.md}
 }
-\date{December 2026}
+\date{Preprint v2.0.0 -- Defensive TDS Polyglot Security Study (MIT License)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Small open-weight coding models can run locally on developer laptops with zero code egress, making them attractive for privacy-sensitive application security (AppSec) reviews. In practice, unaligned 1.5B models fail systematically on multi-stack static audit synthesis. Across 50 strictly disjoint held-out repositories spanning eight web backend stacks and six real open-source projects, base \texttt{Qwen2.5-Coder-1.5B-Instruct} misses at least one \texttt{HIGH}-severity finding in 28.0\% of audits, omits inline \texttt{file:line} citations in 94.0\%, and hits a 640-token edge generation cap in 92.0\%, yielding a composite deterministic Verifiable Reward (RLVR) score of 0.5697 (0.5019 on real open-source slices).
+Small open-weight coding models can run locally on developer laptops with zero code egress, making them attractive for privacy-sensitive application security (AppSec) reviews. In practice, unaligned 1.3B--1.5B models fail systematically on multi-stack static audit synthesis. Across 50 strictly real public GitHub repositories spanning eight backend stacks (FastAPI, Django, Flask, Express/NestJS, Next.js, Spring Boot, Go Web, and Rust Web; 50 unique commit SHAs, 6,904 scanned files, 150 real static findings, zero synthetic held-out leakage), unaligned \texttt{Qwen2.5-Coder-1.5B-Instruct} (\texttt{M0}) omits inline \texttt{file:line} citations in 100.0\% of audits, misses at least one \texttt{HIGH}-severity finding in 16.0\%, and compiles only 46.33\% of fenced code blocks under native toolchains, scoring 0.5835 on composite Verifiable Reward (RLVR). Base \texttt{DeepSeek-Coder-1.3B-Instruct} (\texttt{D0}) scores 0.5639 RLVR with 0.0\% \texttt{file:line} grounding and 8.67\% native code validity.
 
-This paper investigates whether lightweight two-stage preference alignment on a single 8\,GB consumer GPU (RTX 2070 Max-Q, peak VRAM $\le 5.29$\,GB, total cloud API cost \$2.82) can close the gap between local 1.5B models and cloud frontier teachers. We build a strictly defensive, leakage-free 250-scenario polyglot benchmark (200 train, 50 held-out) grounded in deterministic static audit JSON, pair frontier teacher reviews (\texttt{gemini-4-hydrogen}) against true on-policy base 1.5B failures, and audit preference labeling with both a zero-cost 6-metric RLVR verifier and a position-debiased AI critic (\texttt{gemini-3.5-flash-lite}). On a controlled five-way 1.5B ablation under a strict 640-token edge budget, two-stage \texttt{SFT $\rightarrow$ On-Policy DPO} (\texttt{M4}) raises composite RLVR from 0.5697 to 0.8914 ($\Delta = +0.3217$, 95\% bootstrap CI $[+0.2737, +0.3707]$, Wilcoxon $p = 1.71 \times 10^{-9}$, Cohen's $d = 1.793$), achieves 100.0\% \texttt{HIGH}-severity recall and 100.0\% exact \texttt{file:line} grounding, and outperforms an unaligned $4.7\times$ larger local 7B model (\texttt{qwen2.5:7b-instruct}, 0.7420, $p = 1.66 \times 10^{-8}$) while running $6.0\times$ faster (5.29\,s vs.\ 31.48\,s per repository). An independent blind, position-debiased LLM judge prefers \texttt{M4} over base 1.5B in 98.0\% of cases (49/50), over off-policy synthetic-weak DPO in 94.0\% (47/50), over single-stage on-policy DPO in 90.0\% (45/50), and over local 7B in 81.6\% (40/49). Relaxing the inference budget to 1,024 tokens allows \texttt{M4} to complete Section~3 CI tests cleanly, reaching 0.9800 composite RLVR (43/50 perfect 1.000 reviews, 6/6 perfect 1.000 on real open-source repositories, vs.\ 0.6296 for base 1.5B; $p = 1.59 \times 10^{-9}$), achieving 98.0\% of cloud frontier quality at \$0 marginal inference cost with break-even after 270 repository audits.
+We investigate execution-verified two-stage alignment on a single 8 GB consumer GPU (RTX 2070 Max-Q, peak VRAM $\le 5.29$ GB, total cumulative study API spend \$4.34 across all cloud baselines and 850 blind judge matchups) against multi-tier hosted cloud models (\texttt{gemma-4-26b-a4b-it}, \texttt{gemini-3.8-flash}, and \texttt{gemini-4-hydrogen}). Standard Stage-2 DPO reusing stale base negatives (\texttt{M4}) suffers a 171.8-nat off-policy log-probability gap against $\pi_{\text{SFT}}$, yielding no significant gain over Stage-1 SFT (\texttt{M1}) on real OSS repositories (0.8702 vs.\ 0.8711 RLVR, $p=0.891$; compiler validity $+3.40$ pp, $p=0.468$). Replacing stale negatives with 100\% pure $\pi_{\text{SFT}}$ self-play pairs scored by real native compilers (\texttt{ast.parse}, Node v24 \texttt{stripTypeScriptTypes}, \texttt{javac}, \texttt{gofmt}, \texttt{rustc}) and optimized with iterative DPO+NLL (\texttt{M5}, 87 pairs, 14.1 min, \$0 extra API cost) raises 640-token native compiler code validity by $+11.37$ pp over \texttt{M1} (54.50\% to 65.87\%, Wilcoxon $p=0.0296$) and wins 70.0\% of blind position-debiased judge matchups against \texttt{M1} (35W--15L, $p=0.0066$), 64.0\% against \texttt{M4} (32W--18L), 78.0\% against 4.7$\times$ larger local 7B \texttt{qwen2.5:7b-instruct} ($p=9.02\times 10^{-5}$, 3.7$\times$ faster), and 90.0\% against \texttt{M0}. Gains replicate across three seeds (\texttt{42, 1337, 2026}; 1,024-token RLVR $0.9639\pm 0.0027$, reaching 0.9670 and 39/50 perfect reviews on seed 42, or 97.4\% of \texttt{gemini-4-hydrogen}'s 0.9931) and transfer to \texttt{DeepSeek-Coder-1.3B}, where \texttt{D5} raises 1,024-token compiler validity by $+15.98$ pp over \texttt{D1} (49.33\% to 65.31\%, $p=0.0289$). A live 16-task runnable security-patch \texttt{Execution Pass@1} suite exposes a reproducible $-12.5$ pp standalone alignment tax after review-only SFT identically on both families via framework-import over-conditioning.
 \end{abstract}
 
 \section{Introduction}
-Automated security code review faces an operational tension between review quality and source-code confidentiality. Cloud frontier language models synthesize accurate, stack-specific remediation patches and defensive CI test assertions from static application security testing (SAST) outputs, yet regulated enterprises, defense contractors, and privacy-conscious engineering teams often prohibit transmitting proprietary source code, dependency manifests, and vulnerability reports to external cloud endpoints. Local small language models (1.5B--7B parameters) satisfy strict zero-egress policies and incur \$0 marginal API cost, but prior evaluations show that off-the-shelf LLMs struggle with reliable security reasoning~\cite{pearce2022asleep,ullah2024llms}.
+Automated security code review poses a direct operational trade-off between synthesis quality and source-code confidentiality. Cloud frontier models produce accurate, stack-native remediation patches and CI test assertions from static application security testing (SAST) outputs, yet regulated enterprises and privacy-sensitive teams frequently prohibit transmitting proprietary code or vulnerability manifests to external cloud APIs. Local small coding models (1.3B--7B parameters) satisfy zero-egress policies at \$0 marginal cost, but empirical audits show that off-the-shelf LLMs struggle with dependable security reasoning~\cite{pearce2022asleep,ullah2024llms}.
 
-When deployed on consumer 8\,GB GPUs as grounded SAST-to-patch reviewers across heterogeneous backend stacks (FastAPI, Django, Flask, Express/NestJS, Next.js, Spring Boot, Go Web, and Rust Web), unaligned 1.5B models exhibit specific, measurable failure modes. Rather than producing concise, machine-parseable \texttt{file:line} assessments and stack-native CI tests, base \texttt{Qwen2.5-Coder-1.5B-Instruct}~\cite{hui2024qwen25coder} dumps repetitive multi-bullet summaries of input JSON fields, drops \texttt{HIGH}-severity vulnerabilities, leaves code fences unclosed, and exhausts edge token budgets before reaching defensive test assertions.
+Preference alignment methods---Direct Preference Optimization (DPO)~\cite{rafailov2023dpo}, RLAIF~\cite{bai2022constitutional,lee2023rlaif}, RLVR~\cite{lambert2024tulu3}, and Iterative Reasoning Preference Optimization (DPO+NLL)~\cite{pang2024irpo}---enable lightweight post-training on consumer hardware. Yet prior small-model security alignment studies leave four gaps unresolved: (1) reliance on string heuristics without native compiler or runtime test verification, (2) synthetic held-out benchmarks vulnerable to template leakage, (3) stale-negative collapse in Stage-2 DPO when base-model rejections are reused against $\pi_{\text{SFT}}$~\cite{tajwar2024preference,park2024disentangling}, and (4) single-seed, single-backbone reporting without multi-tier hosted cloud calibration.
 
-Post-training methods such as Direct Preference Optimization (DPO)~\cite{rafailov2023dpo}, Reinforcement Learning from AI Feedback (RLAIF)~\cite{bai2022constitutional,lee2023rlaif}, and Reinforcement Learning with Verifiable Rewards (RLVR)~\cite{lambert2024tulu3} offer a path to align compact models toward frontier behavior. Two practical questions remain under-explored for resource-constrained security teams: first, how off-policy synthetic preference pairs compare against true on-policy base-model failures and two-stage \texttt{SFT $\rightarrow$ DPO} post-training when VRAM is capped at 8\,GB; second, when deterministic zero-cost verifiers (RLVR) can replace or complement paid LLM-as-a-Judge critics~\cite{zheng2023judging} without succumbing to reward hacking or judge position bias.
+We address all four gaps on a single 8 GB consumer GPU (RTX 2070 Max-Q, peak VRAM $\le 5.29$ GB) paired with multi-tier Google hosted Gemini API baselines under a \$5.00 hard cumulative cap (actual total spend: \$4.336161).
 
-We address four research questions through a reproducible, strictly defensive empirical study executed on a single consumer laptop GPU (NVIDIA RTX 2070 Max-Q, 8\,GB VRAM) with a hard cloud API budget cap of \$4.00 (actual total spend: \$2.82):
-\begin{itemize}
-  \item \textbf{RQ1 (Failure Taxonomy):} What concrete failure modes dominate unaligned 1.5B and 7B local coding models when synthesizing multi-stack defensive security reviews from deterministic SAST JSON?
-  \item \textbf{RQ2 (RLVR vs.\ RLAIF Agreement and Judge Bias):} How closely does a \$0 deterministic 6-metric RLVR verifier agree with a position-debiased AI judge during dataset construction and blind held-out evaluation?
-  \item \textbf{RQ3 (Controlled Alignment Ablation):} Holding the 200 frontier teacher completions constant, how do SFT (\texttt{M1}), off-policy synthetic-weak DPO (\texttt{M2}), single-stage on-policy DPO (\texttt{M3}), and two-stage \texttt{SFT $\rightarrow$ On-Policy DPO} (\texttt{M4}) compare on 50 strictly disjoint held-out repositories (including six real open-source projects) under both 640-token and 1,024-token budgets?
-  \item \textbf{RQ4 (Edge Efficiency and Economics):} Can a 1.5B model aligned on 8\,GB VRAM outperform a $4.7\times$ larger local 7B model in accuracy and throughput while reaching break-even quickly against cloud frontier inference?
-\end{itemize}
+\section{Related Work}
+Pearce et al.~\cite{pearce2022asleep} found that roughly 40\% of Copilot outputs across CWE scenarios contained security weaknesses, and Ullah et al.~\cite{ullah2024llms} documented high non-determinism and unfaithful vulnerability reasoning across frontier and open LLMs. We separate detection from synthesis: deterministic static analyzers extract exact vulnerability coordinates, while the local model synthesizes grounded patches and CI tests.
 
-\section{Background and Related Work}
-\subsection{LLMs for Application Security and Code Review}
-Empirical security studies have shown that ungrounded code-generation models frequently emit vulnerable code and fail at reliable vulnerability reasoning. Pearce et al.~\cite{pearce2022asleep} audited GitHub Copilot across CWE scenarios and found that roughly 40\% of generated programs contained security weaknesses. Ullah et al.~\cite{ullah2024llms} evaluated frontier and open LLMs on vulnerability identification and reasoning, showing high non-determinism, frequent unfaithful explanations, and sharp drops when code structure shifts. Our architecture adopts a grounded hybrid design: deterministic polyglot static analyzers extract exact vulnerability coordinates (\texttt{rule\_id}, \texttt{severity}, \texttt{file}, \texttt{line}, \texttt{message}) with zero stochasticity, while the local 1.5B language model acts strictly as a defensive synthesis, patching, and CI-test generation layer anchored to that static JSON.
+DPO~\cite{rafailov2023dpo} optimizes Bradley--Terry preferences relative to $\pi_{\text{ref}}$, while Tajwar et al.~\cite{tajwar2024preference} showed that suboptimal on-policy negatives outperform off-policy pairs. Pang et al.~\cite{pang2024irpo} combined self-generated trajectories with a DPO+NLL objective to curb chosen-likelihood displacement, and Park et al.~\cite{park2024disentangling} analyzed DPO length bias. Zheng et al.~\cite{zheng2023judging} documented position and verbosity biases in LLM-as-a-Judge evaluation; we further show that text-only judges overlook real syntactic compilation errors caught by native toolchains. Parameter-efficient tuning via LoRA~\cite{hu2021lora} and QLoRA~\cite{dettmers2023qlora} supports compact coding models including Qwen2.5-Coder~\cite{hui2024qwen25coder} and DeepSeek-Coder~\cite{guo2024deepseekcoder}.
 
-\subsection{Preference Alignment, On-Policy Negatives, and Length Bias}
-Direct Preference Optimization~\cite{rafailov2023dpo} eliminates explicit reward-model training by optimizing a closed-form Bradley--Terry objective directly over preference pairs $(x, y_w, y_l)$ relative to a reference policy $\pi_{\text{ref}}$, formally initialized from an SFT policy $\pi_{\text{SFT}}$. Bai et al.~\cite{bai2022constitutional} introduced Constitutional AI, replacing human preference labels with rubric-guided AI feedback, and Lee et al.~\cite{lee2023rlaif} showed that RLAIF can match RLHF quality across summarization and dialogue benchmarks. Lambert et al.~\cite{lambert2024tulu3} demonstrated in T\"ulu 3 that Reinforcement Learning with Verifiable Rewards (RLVR) delivers strong gains on structured reasoning tasks without neural reward hacking.
+\section{Defensive Scope and 50 Real-OSS Benchmark}
+All analyzers, prompts, and test harnesses remain strictly defensive with zero exploit payloads. Training uses 200 balanced scenarios across eight backend stacks paired with 200 \texttt{gemini-4-hydrogen} teacher reviews (\texttt{ds\_sft\_200.jsonl}, mean 745.4 Qwen tokens).
 
-Two failure modes of naive DPO directly inform our experimental design. First, Tajwar et al.~\cite{tajwar2024preference} proved that preference fine-tuning benefits substantially from suboptimal on-policy negatives drawn from the student policy rather than off-policy pairs whose support lies far from $\pi_\theta$. Second, Park et al.~\cite{park2024disentangling} showed that standard DPO induces length exploitation whenever chosen responses are systematically longer than rejected responses. Our controlled ablation directly isolates both effects by contrasting short off-policy synthetic negatives (\texttt{M2}) against verbose true on-policy base 1.5B negatives (\texttt{M3}) and two-stage \texttt{SFT $\rightarrow$ On-Policy DPO} (\texttt{M4}).
-
-\subsection{LLM-as-a-Judge Biases and Local Adaptation}
-Zheng et al.~\cite{zheng2023judging} established LLM-as-a-Judge protocols while documenting systematic position bias, verbosity bias, and self-enhancement bias. Position swapping mitigates ordering artifacts, yet our experiments reveal that position bias in lightweight judges depends strongly on the quality gap between candidates, remaining low (0--4\,pp) on wide-margin comparisons while spiking to 31.33\,pp on near-tied strong models.
-
-On the systems side, Low-Rank Adaptation (LoRA)~\cite{hu2021lora} and 4-bit NormalFloat quantization (QLoRA)~\cite{dettmers2023qlora} made adapter fine-tuning accessible on single GPUs, while \texttt{Qwen2.5-Coder}~\cite{hui2024qwen25coder} established strong 1.5B--32B open-weight coding baselines. On Windows Turing GPUs (\texttt{sm\_75}) lacking Triton kernels, native \texttt{fp16} LoRA with activation checkpointing and explicit \texttt{fp32} master LoRA weights fits inside 5.29\,GB VRAM while avoiding 4-bit dequantization overhead.
-
-\section{Defensive Threat Model and Scope}
-Every component of this research operates under a strictly defensive security boundary. The static audit engine and all language model prompts prohibit generating exploit payloads, weaponized proof-of-concept scripts, or offensive attack instructions. Outputs are constrained to grounded risk assessment citing exact \texttt{file:line} and \texttt{rule\_id} evidence, concrete defensive code patches, and stack-native defensive CI/CD regression assertions.
-
-Prior to benchmark construction, we calibrated our polyglot static auditor (supporting 11 web stacks, IaC files, secret scanning, dependency CVE baselines, and SARIF 2.1.0 export) against six public open-source repositories: \texttt{full-stack-fastapi-template}, \texttt{spring-petclinic}, \texttt{nestjs-realworld-example-app}, \texttt{golang-gin-realworld-example-app}, \texttt{django-realworld-example-app}, and \texttt{realworld-axum-sqlx}. Real static findings from all six projects form the six real open-source slices in our held-out split.
+For zero-leakage evaluation (\texttt{heldout\_50\_real\_oss}), we shallow-cloned and live-audited 50 distinct public GitHub repositories across all eight stacks (\texttt{fastapi}: 7, \texttt{django}: 6, \texttt{flask}: 6, \texttt{express\_nestjs}: 7, \texttt{nextjs}: 6, \texttt{spring\_boot}: 6, \texttt{go\_web}: 6, \texttt{rust\_web}: 6) with 50 unique \texttt{owner/repo} slugs and 50 unique 40-char commit SHAs (6,904 real source files scanned, 150 deduplicated real findings including 85 \texttt{HIGH} across 49/50 repos, 193,916 cumulative stars, median 177--220). Temporary clones were deleted immediately after read-only extraction.
 
 \section{Methodology}
+\subsection{RLVR and Two-Level Native Execution Verification}
+We evaluate reviews with: (1) deterministic 6-metric RLVR,
+\begin{equation}
+R_{\text{RLVR}}(y, x) = \operatorname{clip}_{[0,1]}\!\big(0.40H + 0.25F + 0.15L + 0.10S + 0.10C - P_{\text{pen}}\big),
+\end{equation}
+capturing \texttt{HIGH} recall ($H$), overall recall ($F$), exact \texttt{file:line} grounding ($L$), stack-native CI test consistency ($S$), non-truncated 3-section completeness ($C$), and hallucination/slop penalty ($P_{\text{pen}} \le 0.25$); (2) \textbf{Level-A Native 5-Language Compiler Verification} routing every fenced code block in all 50 reviews to Python \texttt{ast.parse}/\texttt{compile}, Node v24 \texttt{stripTypeScriptTypes}, \texttt{javac}, \texttt{gofmt -e}, and \texttt{rustc --edition 2021}; and (3) \textbf{Level-B 16-Task Live Runnable Security-Patch Execution Pass@1} (8 stacks $\times$ 2 tasks executed via \texttt{pytest}, \texttt{node --test}, \texttt{javac}+\texttt{java}, \texttt{go test}, and \texttt{rustc --test}; verified invariant: vulnerable starter 0/16 pass, reference patch 16/16 pass).
+
+\subsection{Pure $\pi_{\text{SFT}}$ Self-Play Execution-Verified RPO (\texttt{M5} / \texttt{D5})}
+Diagnosing \texttt{M4} reveals a 171.8-nat step-1 off-policy gap when stale \texttt{M0} negatives are scored under $\pi_{\text{SFT}}$ (\texttt{logps/rejected} $-383.8$ vs.\ \texttt{logps/chosen} $-212.0$). At \$0 extra cloud API cost, we sample $K=3$ stochastic rollouts directly from $\pi_{\text{SFT}}$ (\texttt{M1} or \texttt{D1}) on \texttt{train\_200.json} and score every rollout via
+\begin{equation}
+R_{\text{exec}}(y, x) = 0.60\,R_{\text{RLVR}}(y,x) + 0.20\,V_{\text{compile}}(y,x) + 0.20\,B_{640}(y).
+\end{equation}
+Dropping Teacher fallbacks retains strictly self-generated pairs $(y_w, y_l)\sim\pi_{\text{SFT}}$ (87 pairs on Qwen2.5-1.5B: 0.0\% vs.\ 93.1\% truncation, 97.76\% vs.\ 60.48\% compile validity, 653.0 vs.\ 713.2 tokens; 173 pairs on DeepSeek-1.3B: 89.14\% vs.\ 29.38\% compile validity). Stage 2 optimizes fresh LoRA adapters ($r=8$, $\alpha=16$, 7 projections, $\beta=0.1$, \texttt{lr=5e-5}, 2 epochs) from merged $\pi_{\text{ref}}=\pi_{\text{SFT}}$ with \texttt{trl 1.19} DPO+NLL (\texttt{loss\_type=["sigmoid","sft"]}, \texttt{loss\_weights=[1.0,0.1]}) and Turing \texttt{sm\_75} \texttt{fp32} master LoRA stabilization (14.1 min on Qwen, peak 5,288 MiB VRAM; 19.5 min on DeepSeek, peak 4,887 MiB). On Qwen, \texttt{M5} starts at an 8.76-nat on-policy gap ($-249.74$ vs.\ $-258.50$) and raises chosen log-prob to $-245.18$ while pushing rejected down to $-260.78$.
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.96\textwidth]{../figures/fig1_pipeline_arch.png}
-  \caption{End-to-end Defensive TDS alignment pipeline combining polyglot static audit grounding, true on-policy base 1.5B negative sampling, dual RLVR + position-debiased RLAIF verification, and two-stage 8\,GB LoRA post-training.}
-  \label{fig:pipeline}
+\centering
+\includegraphics[width=0.95\textwidth]{../figures_v2/fig1_oss50_ablation_v2.png}
+\caption{50/50 real public GitHub repository benchmark (8 web stacks, zero synthetic leakage) comparing deterministic RLVR and real 5-language native compiler code validity (95\% bootstrap CIs) across Qwen 1.5B, DeepSeek 1.3B, local 7B, and three Google hosted API tiers.}
+\label{fig:oss50}
 \end{figure*}
 
-\subsection{Leakage-Free Multi-Stack Benchmark}
-We construct a deterministic English benchmark of 250 repository audit scenarios across eight web backend stacks (\texttt{fastapi}, \texttt{django}, \texttt{flask}, \texttt{express\_nestjs}, \texttt{nextjs}, \texttt{spring\_boot}, \texttt{go\_web}, and \texttt{rust\_web}).
-\begin{itemize}
-  \item \textbf{Training Split ($N=200$):} 25 balanced scenarios per stack drawn exclusively from 10 training business domains (average prompt 927.0 characters).
-  \item \textbf{Disjoint Held-Out Split ($N=50$):} 44 unseen out-of-distribution (OOD) scenarios (5--6 per stack) from six disjoint held-out domains plus the six real open-source repository audit slices (average prompt 990.3 characters). Automated assertions verify zero domain and prompt overlap.
-\end{itemize}
-Every evaluated system receives the identical system prompt enforcing complete finding coverage with exact \texttt{file:line} and \texttt{rule\_id}, stack-native CI test frameworks, strictly defensive patches, and three Markdown sections.
-
-\subsection{Deterministic 6-Metric RLVR Verifier}
-We define a deterministic composite Verifiable Reward $R_{\text{RLVR}}(y,x) \in [0,1]$ at \$0 marginal cost:
-\begin{equation}
-  R_{\text{RLVR}}(y,x) = \operatorname{clip}_{[0,1]}\!\Big(0.40 H + 0.25 F + 0.15 L + 0.10 S + 0.10 C - P_{\text{pen}}\Big),
-\end{equation}
-where $H$ is \texttt{HIGH}-severity finding recall, $F$ is overall finding recall, $L$ is exact inline \texttt{file:line} citation grounding, $S \in \{0.0,0.3,0.4,1.0\}$ checks boundary-aware stack-native test framework consistency while penalizing forbidden cross-stack frameworks, $C \in [0,1]$ scores 3-section structural completeness zeroed on truncation or unclosed code fences, and $P_{\text{pen}} \in [0,0.25]$ penalizes invented \texttt{TDS-*} rule IDs ($0.12$ each), cross-stack hallucinations ($0.10$), generic filler ($0.04$), and excess bold-colon bullets ($0.02$).
-
-\subsection{True On-Policy Negatives and Debiased RLAIF Audit}
-Paying frontier teacher API costs only once across all ablations, we pair 200 \texttt{gemini-4-hydrogen} (\texttt{thinking\_level="low"}) teacher reviews with greedy batched native-FP16 outputs of base \texttt{Qwen2.5-Coder-1.5B-Instruct} (\texttt{batch\_size=8}, \texttt{max\_new\_tokens=640}). Each pair is evaluated by both $R_{\text{RLVR}}$ and \texttt{gemini-3.5-flash-lite} (\texttt{thinking\_level="low"}) with alternating A/B candidate swapping (\texttt{swap\_positions = (idx \% 2 == 1)}). An atomic thread-safe \texttt{Decimal} USD ledger enforces a hard \$4.00 cap before every API call.
-
-\subsection{Two-Stage 8\,GB Native-FP16 LoRA Recipe}
-On Windows Turing GPUs (\texttt{sm\_75}, RTX 2070 Max-Q, 8\,GB VRAM), native \texttt{fp16} LoRA ($r=8$, $\alpha=16$, dropout $0.05$, all seven attention/MLP projections) with activation checkpointing (\texttt{use\_reentrant=False}) and \texttt{max\_length=1024} fits inside 5.29\,GB VRAM while avoiding slow Windows 4-bit dequantization. Under \texttt{trl 1.19.0}, explicitly casting trainable LoRA parameters back from \texttt{bfloat16} to \texttt{float32} after trainer initialization stabilizes \texttt{fp16} \texttt{GradScaler} updates with zero NaNs. All data uses ChatML conversational role lists with \texttt{completion\_only\_loss=True} for SFT. For two-stage \texttt{M4}, we merge Stage-1 SFT LoRA weights (\texttt{M1}) into base weights via \texttt{merge\_and\_unload()} before initializing a fresh Stage-2 LoRA adapter with \texttt{ref\_model=None}, evaluating exact $\pi_{\text{ref}} = \pi_{\text{SFT}}$ log-probabilities via PEFT \texttt{disable\_adapter()} at zero additional VRAM cost.
-
-\section{Experimental Setup}
-We evaluate seven systems on the identical 50 disjoint held-out repositories: \texttt{M0} (Base 1.5B), \texttt{M1} (SFT, 2 epochs, \texttt{lr=2e-4}), \texttt{M2} (Off-Policy Synth-DPO from Base, 2 epochs, \texttt{lr=5e-5}, $\beta=0.1$), \texttt{M3} (On-Policy DPO from Base, 2 epochs, \texttt{lr=5e-5}, $\beta=0.1$), \texttt{M4} (Two-Stage \texttt{SFT $\rightarrow$ On-Policy DPO}, Stage-2 1 epoch, \texttt{lr=2e-5}, $\beta=0.1$), \texttt{B1} (Local 7B \texttt{qwen2.5:7b-instruct} via Ollama), and \texttt{U1} (Cloud Frontier \texttt{gemini-4-hydrogen}). All local systems are evaluated first at \texttt{max\_new\_tokens=640} (greedy decoding), followed by a 1,024-token sensitivity study comparing \texttt{M0} and \texttt{M4}. We report paired two-sided Wilcoxon signed-rank $p$-values, paired Cohen's $d$, 10,000-resample paired bootstrap 95\% confidence intervals (\texttt{seed=2026}), and 250 independent blind, position-debiased LLM-as-a-Judge matchups (\texttt{gemini-3.5-flash-lite}).
+\begin{table*}[t]
+\centering
+\caption{Complete 50/50 Real Open-Source Benchmark ($N=50$ Unique GitHub Repos, 8 Web Stacks) and Live 16-Task Execution Pass@1.}
+\label{tab:main}
+\scriptsize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+System (Budget) & RLVR [95\% CI] & HIGH & \texttt{file:line} & Stack & Trunc. & Perfect & Compile Valid. & Exec16 Pass@1 & Cost/1k \\
+\midrule
+\texttt{M0}: Qwen 1.5B Base (640) & 0.5835 [0.532, 0.630] & 90.3\% & 5.0\% & 28.0\% & 90.0\% & 0/50 & 46.33\% & 37.5\% (6/16) & \$0.00 \\
+\texttt{M2}: Off-Policy DPO (640) & 0.7031 [0.656, 0.747] & 94.5\% & 35.2\% & 34.0\% & 92.0\% & 1/50 & 46.71\% & 37.5\% (6/16) & \$0.00 \\
+\texttt{B1}: Local 7B Ollama (640) & 0.7364 [0.680, 0.788] & 91.0\% & 50.2\% & 72.0\% & 78.0\% & 3/50 & 54.50\% & 50.0\% (8/16) & \$0.00 \\
+\texttt{M3}: 1-Stage DPO (640) & 0.7899 [0.758, 0.821] & 98.5\% & 43.7\% & 44.0\% & 52.0\% & 2/50 & 41.47\% & 37.5\% (6/16) & \$0.00 \\
+\texttt{M1}: Qwen 1.5B SFT (640) & 0.8711 [0.854, 0.887] & 99.5\% & 98.3\% & 58.0\% & 84.0\% & 3/50 & 54.50\% & 25.0\% (4/16) & \$0.00 \\
+\texttt{M4}: Stale-Neg DPO (640) & 0.8702 [0.850, 0.890] & 99.5\% & 98.3\% & 66.0\% & 88.0\% & 4/50 & 57.90\% & 31.2\% (5/16) & \$0.00 \\
+\textbf{\texttt{M5}: Self-Play Exec-RPO (640)} & \textbf{0.8730 [0.853, 0.892]} & \textbf{99.5\%} & \textbf{97.8\%} & \textbf{60.0\%} & \textbf{86.0\%} & \textbf{6/50} & \textbf{65.87\%} & 25.0\% (4/16) & \textbf{\$0.00} \\
+\midrule
+\texttt{M0}: Qwen 1.5B Base (1,024) & 0.6647 [0.617, 0.707] & 91.8\% & 5.5\% & 62.0\% & 44.0\% & 0/50 & 64.83\% & --- & \$0.00 \\
+\texttt{M1}: Qwen 1.5B SFT (1,024) & 0.9629 [0.943, 0.980] & 100.0\% & 98.3\% & 88.0\% & 14.0\% & 35/50 & 84.10\% & --- & \$0.00 \\
+\texttt{M4}: Stale-Neg DPO (1,024) & 0.9605 [0.940, 0.979] & 100.0\% & 98.3\% & 90.0\% & 14.0\% & 35/50 & 87.73\% & --- & \$0.00 \\
+\textbf{\texttt{M5}: Self-Play Exec-RPO (1,024)} & \textbf{0.9670 [0.946, 0.985]} & \textbf{99.5\%} & \textbf{97.8\%} & \textbf{94.0\%} & \textbf{12.0\%} & \textbf{39/50} & \textbf{84.50\%} & --- & \textbf{\$0.00} \\
+\midrule
+\texttt{D0}: DeepSeek 1.3B Base (640) & 0.5639 [0.505, 0.616] & 79.8\% & 0.0\% & 2.0\% & 22.0\% & 0/50 & 8.67\% & 43.8\% (7/16) & \$0.00 \\
+\texttt{D1}: DeepSeek 1.3B SFT (1,024) & 0.8669 [0.844, 0.889] & 99.0\% & 96.8\% & 34.0\% & 68.0\% & 4/50 & 49.33\% & 31.2\% (5/16) & \$0.00 \\
+\textbf{\texttt{D5}: DeepSeek Exec-RPO (1,024)} & \textbf{0.8641 [0.841, 0.884]} & \textbf{99.0\%} & \textbf{98.8\%} & \textbf{38.0\%} & \textbf{78.0\%} & \textbf{4/50} & \textbf{65.31\%} & 31.2\% (5/16) & \textbf{\$0.00} \\
+\midrule
+\texttt{A1}: Gemma 4 26B Free API & 0.9801 [0.965, 0.993] & 98.5\% & 96.3\% & 94.0\% & 0.0\% & 41/50 & 91.43\% & 62.5\% (10/16) & \$0.00 \\
+\texttt{A2}: Gemini 3.8 Flash API & 0.9898 [0.976, 1.000] & 98.5\% & 100.0\% & 100.0\% & 0.0\% & 47/50 & 91.83\% & 81.2\% (13/16) & \$4.10 \\
+\texttt{U1}: Gemini 4 Hydrogen API & 0.9931 [0.981, 1.000] & 99.0\% & 100.0\% & 100.0\% & 0.0\% & 48/50 & 86.40\% & 81.2\% (13/16) & \$10.26 \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \section{Empirical Results}
+\subsection{Real-OSS Ablation, 3-Seed Replication, and Cross-Family Generalization}
+Table~\ref{tab:main} and Figure~\ref{fig:oss50} demonstrate that stale-negative \texttt{M4} does not significantly improve over \texttt{M1} on real OSS (RLVR $\Delta=-0.0009$, $p=0.891$; compiler validity $+3.40$ pp, $p=0.468$). By contrast, pure self-play \texttt{M5} raises 640-token native compiler code validity by $+11.37$ pp over \texttt{M1} (54.50\% to 65.87\%, Wilcoxon $p=0.0296$, $d=0.310$), doubles perfect 1.000 reviews (3 to 6), and outperforms 4.7$\times$ larger local 7B \texttt{B1} by $+0.1366$ RLVR ($p=1.83\times 10^{-5}$) while running 3.7$\times$ faster (8.84 s vs.\ 33.02 s).
+
+Across three seeds (\texttt{42, 1337, 2026}), \texttt{M5} beats its matched \texttt{M1} checkpoint on 3/3 seeds at both budgets: 640-token RLVR $0.8689\pm 0.0043 \to 0.8724\pm 0.0007$ (6.1$\times$ lower std), block compile $59.36\pm 2.05\% \to 63.66\pm 0.48\%$ (4.3$\times$ lower std), review compile $57.70\pm 3.99\% \to 63.42\pm 2.70\%$; 1,024-token RLVR $0.9603\pm 0.0033 \to 0.9639\pm 0.0027$, perfect reviews $35.33 \to 38.67/50$. On the independent \texttt{DeepSeek-Coder-1.3B} family (Figure~\ref{fig:exec}), \texttt{D5} reproduces the exact compiler leap: $+15.98$ pp native compiler validity over \texttt{D1} at 1,024 tokens (49.33\% to 65.31\%, $p=0.0289$; block compile 53.4\% to 68.3\%).
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.92\textwidth]{../figures/fig2_ablation_ci.png}
-  \caption{Controlled five-way 1.5B ablation versus local 7B and cloud frontier reference on 50 strictly disjoint held-out repositories (640-token edge budget, 95\% bootstrap confidence intervals).}
-  \label{fig:ablation}
+\centering
+\includegraphics[width=0.95\textwidth]{../figures_v2/fig2_exec_pass1_and_multiseed.png}
+\caption{(a) Live Execution Pass@1 and Compile Pass@1 across 16 runnable multi-stack security-patch tasks; (b) consistent Stage-2 native compiler validity gains across 3 Qwen 1.5B seeds and the independent DeepSeek-Coder-1.3B architecture family.}
+\label{fig:exec}
+\end{figure*}
+
+\subsection{Live Execution Pass@1 Alignment Tax and 600 Blind Judge Matchups}
+On standalone \texttt{exec16} (Figure~\ref{fig:exec}a), hosted cloud models reach 62.5\%--81.2\% (\texttt{A1} 10/16, \texttt{A2} and \texttt{U1} 13/16) and local 7B reaches 50.0\% (8/16). Review-only SFT incurs an identical $-12.5$ pp alignment tax on both small families (Qwen 37.5\% $\to$ 25.0\%; DeepSeek 43.8\% $\to$ 31.2\%) because SFT over-conditions models to insert unavailable framework imports (\texttt{django.utils.html}, \texttt{org.springframework.*}, \texttt{next/server}), whereas 1-stage DPO (\texttt{M2}, \texttt{M3}) retains 37.5\% / 93.8\% compile.
+
+Across 600 v2.0 independent blind position-debiased judge matchups (\texttt{gemini-3.5-flash-lite}), \texttt{M5} (640-tok) beats \texttt{M3} 92.0\% (46--4), \texttt{M0} 90.0\% (45--5), \texttt{M2} 80.0\% (40--10), local 7B \texttt{B1} 78.0\% (39--11, $p=9.02\times 10^{-5}$), \texttt{M1} SFT 70.0\% (35--15, $p=0.0066$, winning both swap orders 76\%/64\%), and \texttt{M4} 64.0\% (32--18). On DeepSeek, \texttt{D5} beats \texttt{D0} 98.0\% (49--1) but appears near-tied with \texttt{D1} to the text-only judge (52.0\%) despite the $+15.98$ pp ($p=0.0289$) real compiler jump, confirming that native compilers are indispensable alongside neural judges.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{../figures_v2/fig3_stack_heatmap_v2.png}
+\caption{Per-stack mean RLVR across 50 distinct public GitHub repositories (8 web stacks).}
+\label{fig:heatmap}
 \end{figure*}
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.92\textwidth]{../figures/fig3_failure_taxonomy.png}
-  \caption{RQ1 failure-mode breakdown (\%) across alignment strategies and model scales on the 50 held-out repositories.}
-  \label{fig:failures}
+\centering
+\includegraphics[width=0.90\textwidth]{../figures_v2/fig4_failure_taxonomy_v2.png}
+\caption{Failure-mode and real native-compiler error elimination across alignment stages on 50 real OSS repositories.}
+\label{fig:failures}
 \end{figure*}
-
-\subsection{RQ1: Failure Modes of Unaligned Edge Models}
-Figure~\ref{fig:failures} and Table~\ref{tab:main} show three compounding failures in base \texttt{Qwen2.5-Coder-1.5B-Instruct} (\texttt{M0}): (1) \textbf{verbosity runaway} (92.0\% truncated at 640 tokens; 52.0\% even at 1,024 tokens, echoing JSON fields as bold-colon bullets and triggering AI-slop penalties in 36.0\% of audits), (2) \textbf{broken inline citations} (94.0\% incomplete \texttt{file:line}, mean 0.1100; even 7B \texttt{B1} fails 72.0\%, mean 0.3400), and (3) \textbf{silent \texttt{HIGH} drops} (28.0\% of repositories miss $\ge 1$ \texttt{HIGH} vulnerability; 0.5019 mean RLVR on real open-source slices, including 0.113 on Spring PetClinic).
-
-\subsection{RQ2: RLVR vs.\ RLAIF Agreement and Judge Position Bias}
-Across all 200 training pairs (\texttt{Teacher} mean RLVR 1.0000, judge 15.00/15 vs.\ \texttt{Base 1.5B} mean RLVR 0.6112, judge 8.14/15; on-policy margin 0.3888 vs.\ synthetic margin 0.9802), \$0 RLVR achieved \textbf{100.0\% (200/200)} pairwise winner agreement with position-debiased \texttt{gemini-3.5-flash-lite} (200/200 valid JSON, 0.00\,pp position delta). On base student scores alone, continuous RLVR and judge scores showed modest positive rank correlation (Spearman $\rho = 0.2111$, $p = 0.00269$), indicating complementary signals.
-
-During blind held-out judging (Table~\ref{tab:judge}), lightweight judge position bias remained low (4.0\,pp) when comparing widely separated models (\texttt{M4} vs.\ \texttt{M0}: 98.0\%; \texttt{M4} vs.\ \texttt{M3}: 90.0\%), but jumped to \textbf{31.33\,pp} Response-B recency bias when comparing closely matched strong checkpoints (\texttt{M4} at 0.8914 vs.\ \texttt{M1} at 0.8733; 16.7\% vs.\ 48.0\% win rates across A/B swaps). Deterministic RLVR verification is therefore indispensable alongside LLM-as-a-Judge.
-
-\begin{table*}[t]
-\centering
-\caption{Primary Held-Out Evaluation Across 7 Systems ($N=50$ Strictly Disjoint Repositories, 640-Token Edge Budget).}
-\label{tab:main}
-\small
-\begin{tabular}{lcccccccc}
-\toprule
-\textbf{System} & \textbf{RLVR [95\% CI]} & \textbf{HIGH Rec.} & \textbf{\texttt{file:line}} & \textbf{Stack Test} & \textbf{Miss HIGH} & \textbf{X-Stack} & \textbf{Trunc.} & \textbf{OSS (6)} \\
-\midrule
-\texttt{M0}: Base 1.5B & 0.5697 [0.521, 0.616] & 0.8400 & 0.1100 & 40.0\% & 28.0\% & 0.0\% & 92.0\% & 0.5019 \\
-\texttt{M1}: SFT 1.5B & 0.8733 [0.858, 0.888] & 1.0000 & 1.0000 & 64.0\% & 0.0\% & 4.0\% & 94.0\% & 0.9167 \\
-\texttt{M2}: Off-Policy DPO & 0.7746 [0.727, 0.814] & 0.9600 & 0.6383 & 40.0\% & 6.0\% & 2.0\% & 90.0\% & 0.8046 \\
-\texttt{M3}: On-Policy DPO & 0.7895 [0.760, 0.818] & 0.9800 & 0.6933 & 42.0\% & 4.0\% & 0.0\% & \textbf{60.0\%} & 0.8650 \\
-\textbf{\texttt{M4}: SFT+DPO (Ours)} & \textbf{0.8914 [0.878, 0.904]} & \textbf{1.0000} & \textbf{1.0000} & \textbf{80.0\%} & \textbf{0.0\%} & 2.0\% & 92.0\% & \textbf{0.9167} \\
-\midrule
-\texttt{B1}: Local 7B (Ollama) & 0.7420 [0.706, 0.775] & 0.9900 & 0.3400 & 74.0\% & 2.0\% & 0.0\% & 86.0\% & 0.7579 \\
-\texttt{U1}: Frontier Teacher & 1.0000 [1.000, 1.000] & 1.0000 & 1.0000 & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 1.0000 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Paired Statistical Significance ($N=50$, Two-Sided Wilcoxon Signed-Rank and 10,000-Resample Paired Bootstrap).}
-\label{tab:stats}
-\small
-\begin{tabular}{lccccc}
-\toprule
-\textbf{Comparison} & \textbf{$\Delta$ RLVR [95\% CI]} & \textbf{Cohen's $d$} & \textbf{Wilcoxon $p$} & \textbf{W / T / L} & \textbf{$\Delta$ \texttt{file:line}} \\
-\midrule
-\texttt{M4} vs.\ \texttt{M0} (Base 1.5B) & \textbf{+0.3217} [+0.2737, +0.3707] & \textbf{1.793} & $1.71 \times 10^{-9}$ & 47 / 2 / 1 & +0.8900 ($p=5.31\times10^{-11}$) \\
-\texttt{M4} vs.\ \texttt{B1} (Local 7B) & \textbf{+0.1494} [+0.1181, +0.1833] & \textbf{1.244} & $1.66 \times 10^{-8}$ & 42 / 7 / 1 & +0.6600 ($p=1.30\times10^{-8}$) \\
-\texttt{M4} vs.\ \texttt{M2} (Off-Policy DPO) & \textbf{+0.1168} [+0.0786, +0.1605] & 0.789 & $3.67 \times 10^{-7}$ & 36 / 12 / 2 & +0.3617 ($p=1.59\times10^{-5}$) \\
-\texttt{M4} vs.\ \texttt{M3} (On-Policy DPO) & \textbf{+0.1019} [+0.0724, +0.1330] & 0.923 & $3.66 \times 10^{-7}$ & 38 / 7 / 5 & +0.3067 ($p=9.62\times10^{-5}$) \\
-\texttt{M4} vs.\ \texttt{M1} (SFT 1.5B) & \textbf{+0.0181} [+0.0063, +0.0313] & 0.402 & \textbf{0.00298} & 13 / 35 / 2 & 0.0000 (both 1.0000) \\
-\texttt{M3} vs.\ \texttt{M2} (On- vs.\ Off-Policy) & +0.0148 [-0.0328, +0.0703] & 0.080 & 0.742 & 17 / 10 / 23 & +0.0550 ($p=0.497$) \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table}[t]
-\centering
-\caption{Independent Blind Position-Debiased LLM Judge (\texttt{M4} vs.\ Baselines, $N=50$ Held-Out).}
-\label{tab:judge}
-\scriptsize
-\begin{tabular}{lcccc}
-\toprule
-\textbf{Matchup} & \textbf{\texttt{M4} Win\%} & \textbf{Score (/15)} & \textbf{A / B Win\%} & \textbf{Pos $\Delta$} \\
-\midrule
-\texttt{M4} vs.\ \texttt{M0} & \textbf{98.0\%} (49/50) & 13.72 vs.\ 8.70 & 96.0 / 100.0 & 4.0\,pp \\
-\texttt{M4} vs.\ \texttt{M2} & \textbf{94.0\%} (47/50) & 13.64 vs.\ 9.34 & 88.0 / 100.0 & 12.0\,pp \\
-\texttt{M4} vs.\ \texttt{M3} & \textbf{90.0\%} (45/50) & 13.42 vs.\ 9.40 & 88.0 / 92.0 & 4.0\,pp \\
-\texttt{M4} vs.\ \texttt{B1} & \textbf{81.6\%} (40/49) & 13.22 vs.\ 10.76 & 70.8 / 92.0 & 21.2\,pp \\
-\texttt{M4} vs.\ \texttt{M1} & 32.7\% (16/49) & 12.00 vs.\ 12.55 & 16.7 / 48.0 & \textbf{31.3\,pp} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{RQ3: Controlled Ablation, Real-OSS Slices, and Budget Sensitivity}
-Figure~\ref{fig:ablation}, Tables~\ref{tab:main}--\ref{tab:budget}, and Figure~\ref{fig:pareto} establish four findings:
-\begin{enumerate}
-  \item \textbf{Off-Policy Saturation vs.\ On-Policy Brevity:} Direct-from-base off-policy DPO (\texttt{M2}) saturates by epoch 0.6 (\texttt{loss=0.00037}, \texttt{margin=12.48}), stalling chosen token accuracy at 79.6\% and leaving 46.0\% of audits with incomplete \texttt{file:line} citations. Direct on-policy DPO (\texttt{M3}) strongly curbs verbosity (cutting truncation from 92.0\% to \textbf{60.0\%}) and achieves 0.0\% cross-stack hallucination (+0.0604 over \texttt{M2} on real OSS repos), yet lacks SFT's exact citation format transfer (0.6933 vs.\ 1.0000).
-  \item \textbf{Two-Stage \texttt{SFT $\rightarrow$ On-Policy DPO} (\texttt{M4}) Beats Pure SFT (\texttt{M1}):} Initializing DPO at $\pi_{\text{ref}} = \pi_{\text{SFT}}$ yields smooth margin growth (\texttt{rewards/chosen} $\approx -0.06$, \texttt{rewards/rejected} $\rightarrow -6.91$, \texttt{mean\_token\_accuracy=88.3\%}). \texttt{M4} significantly improves over \texttt{M1} ($\Delta = +0.0181$, $p = 0.00298$, 13W/35T/2L), boosting stack-native test compliance from 64.0\% to \textbf{80.0\%} (+16.0\,pp) and halving cross-stack hallucination (4.0\% $\rightarrow$ 2.0\%).
-  \item \textbf{Real Open-Source Generalization:} Across all six unseen open-source repositories, \texttt{M4} scores 0.9167 at 640 tokens (+0.4148 over \texttt{M0}'s 0.5019; +0.1588 over 7B \texttt{B1}'s 0.7579) and reaches \textbf{1.0000 (6/6 perfect)} at 1,024 tokens (Table~\ref{tab:oss}).
-  \item \textbf{Token-Budget Sensitivity (640 vs.\ 1,024):} Relaxing \texttt{max\_new\_tokens} from 640 to 1,024 (Table~\ref{tab:budget}) slashes \texttt{M4} truncation by 80\,pp (92.0\% $\rightarrow$ 12.0\%) and raises \texttt{M4} to \textbf{0.9800 composite RLVR} (95\% CI $[0.9620, 0.9940]$, \textbf{43/50 perfect 1.000 reviews}, 96.0\% stack-native tests) while generating fewer tokens than \texttt{M0} (834.6 vs.\ 926.3). Base \texttt{M0} remains stuck at 0.6296 (2/50 perfect, 84.0\% \texttt{HIGH} recall), widening \texttt{M4}'s advantage to \textbf{+0.3504} (48W/2T/0L, $d = 1.837$, Wilcoxon $W = 0.0$, $p = 1.59 \times 10^{-9}$).
-\end{enumerate}
-
-\begin{table}[t]
-\centering
-\caption{Per-Repository RLVR on Six Unseen Real Open-Source Repositories.}
-\label{tab:oss}
-\scriptsize
-\begin{tabular}{lccccc}
-\toprule
-\textbf{Repository} & \texttt{M0} & \texttt{M3} & \texttt{B1} & \texttt{M4} (640) & \texttt{M4} (1k) \\
-\midrule
-FastAPI Template & 0.680 & 0.900 & 0.900 & 0.900 & \textbf{1.000} \\
-Spring PetClinic & 0.113 & 0.880 & 0.750 & 0.900 & \textbf{1.000} \\
-NestJS RealWorld & 0.383 & 0.830 & 0.610 & 0.900 & \textbf{1.000} \\
-Go Gin RealWorld & 0.825 & 0.900 & 0.750 & \textbf{1.000} & \textbf{1.000} \\
-Django RealWorld & 0.430 & 0.770 & 0.787 & 0.900 & \textbf{1.000} \\
-Rust Axum SQLx & 0.580 & 0.910 & 0.750 & 0.900 & \textbf{1.000} \\
-\midrule
-\textbf{Mean (6 OSS)} & \textbf{0.502} & \textbf{0.865} & \textbf{0.758} & \textbf{0.917} & \textbf{1.000} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering
-\caption{Token-Budget Sensitivity (\texttt{max\_new\_tokens} = 640 vs.\ 1,024, $N=50$).}
-\label{tab:budget}
-\scriptsize
-\begin{tabular}{lccccc}
-\toprule
-\textbf{Model (Cap)} & \textbf{RLVR} & \textbf{HIGH} & \textbf{Trunc.} & \textbf{Avg Tok} & \textbf{1.000s} \\
-\midrule
-\texttt{M0} (640) & 0.5697 & 0.840 & 92.0\% & 637.5 & 0/50 \\
-\texttt{M0} (1,024) & 0.6296 & 0.840 & 52.0\% & 926.3 & 2/50 \\
-\texttt{M4} (640) & 0.8914 & 1.000 & 92.0\% & 639.5 & 3/50 \\
-\textbf{\texttt{M4} (1,024)} & \textbf{0.9800} & \textbf{1.000} & \textbf{12.0\%} & \textbf{834.6} & \textbf{43/50} \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.96\textwidth]{../figures/fig4_stack_and_pareto.png}
-  \caption{(a) Cross-stack and real-OSS generalization across eight backend stacks; (b) latency--accuracy trade-off and marginal inference cost.}
-  \label{fig:pareto}
+\centering
+\includegraphics[width=0.88\textwidth]{../figures_v2/fig5_pareto_economics_v2.png}
+\caption{Edge-to-cloud latency--quality Pareto frontier across local 1.3B--7B models and three Google hosted cloud API tiers.}
+\label{fig:pareto}
 \end{figure*}
 
-\subsection{RQ4: 8\,GB Efficiency, Privacy, and Economics}
-Training \texttt{M4} requires 26.5 minutes total (14.1\,min SFT + 12.4\,min Stage-2 DPO) on a single RTX 2070 Max-Q GPU (peak VRAM 5,286\,MiB; inference peak 3,360\,MiB). At 640 tokens, \texttt{M4} achieves 120.68\,tok/s (5.29\,s/repo), running \textbf{$6.0\times$ faster} than local 7B Ollama \texttt{B1} (20.03\,tok/s, 31.48\,s/repo) while beating \texttt{B1} by +0.1494 RLVR ($p = 1.66 \times 10^{-8}$) and 81.6\% blind judge win rate. Total measured API cost across the entire study was \textbf{\$2.820896} (\$1.98 for 200 Teacher calls, \$0.16 for 200 training Judge calls, \$0.49 for 50 Frontier upper-bound evaluations, and \$0.20 for 250 blind held-out Judge matchups). With a one-time alignment data cost of \$1.98--\$2.14 and \$0 marginal local inference, \texttt{M4} breaks even against cloud frontier inference (\$9.72/1,000 reviews) after \textbf{220--270 repository audits} while preserving strict zero code egress.
+\subsection{Economics and Human--AI Co-Authorship}
+Cumulative API spend across the entire v1.0+v2.0 research program was \$4.336161. Reproducing \texttt{M5} requires only the one-time \$1.98 Stage-1 Teacher distillation plus 28 min on an 8 GB GPU (\$0 Stage-2 API cost), breaking even after $\sim$193 audits vs.\ \texttt{gemini-4-hydrogen} (\$10.26/1k) or $\sim$483 audits vs.\ \texttt{gemini-3.8-flash} (\$4.10/1k) with zero code egress (Figure~\ref{fig:pareto}).
 
-\section{Threats to Validity and Limitations}
-Each ablation model used a fixed random seed (\texttt{seed=42}) due to consumer hardware runtime constraints; multi-seed variance remains future work. Our deterministic RLVR verifier evaluates structured grounding and test-framework compliance rather than compiling generated patches across all eight toolchains; we mitigated construct-validity risk via 250 blind, position-debiased LLM-as-a-Judge comparisons. Finally, experiments evaluated English reviews with the \texttt{Qwen2.5-Coder} family; extending the two-stage recipe to additional backbones, languages, and 7B student models on 24\,GB GPUs is left to future work.
-
-\section{Artifact Availability, Ethics, and AI Co-Authorship}
-All experiments are strictly defensive with zero exploit payloads or offensive targets. All six open-source repositories were audited locally in read-only mode. Benchmark generators, RLVR verifiers, training/evaluation scripts, raw JSONL logs, statistical scripts, and exact API cost ledgers are packaged without personal identifiers or local filesystem paths for archival Zenodo release under the MIT license.
-
-\textbf{Human--AI Co-Authorship Disclosure:} This work is transparently co-authored by \texttt{hobby-programmer-5000} (First Author: Conceptualization, Methodology, Budget Governance, Supervision, and Final Review) and \texttt{Antigravity} (AI Co-Author, Google DeepMind AI Assistant: Software Implementation, Experiment Execution, Visualization, and Original Drafting), with full CRediT role attribution documented in \texttt{CONTRIBUTORS.md}. All 12 references passed automated Crossref/DOI verification.
+This study and artifact were transparently co-authored by \texttt{hobby-programmer-5000} (First \& Corresponding Author: conceptualization, experimental direction, budget governance, quality-gate oversight, final approval) and \texttt{Antigravity} (AI Co-Author, Google DeepMind AI Assistant: software implementation, multi-seed/cross-family training and evaluation, statistical verification, visualization, and drafting), with full CRediT disclosure in \texttt{CONTRIBUTORS.md}.
 
 \section{Conclusion}
-Unaligned 1.5B local coding models miss \texttt{HIGH}-severity findings in 28.0\% of unseen repositories, omit inline \texttt{file:line} citations in 94.0\%, and suffer severe verbosity truncation. Grounding compact models in deterministic polyglot static audit JSON and aligning them via two-stage \texttt{SFT $\rightarrow$ On-Policy DPO} on a single 8\,GB consumer GPU resolves these failures at \$2.14 in one-time training API cost. Under a strict 640-token edge budget, \texttt{M4} reaches 0.8914 composite RLVR (+0.3217 over base 1.5B, $p = 1.71 \times 10^{-9}$) and surpasses an unaligned $4.7\times$ larger local 7B model (+0.1494 RLVR, 81.6\% blind judge win rate, $6.0\times$ faster). At a 1,024-token budget, \texttt{M4} achieves 0.9800 composite RLVR---including 6/6 perfect scores on unseen real open-source repositories---delivering 98.0\% of cloud frontier quality entirely on-premise with zero code egress.
+Pure $\pi_{\text{SFT}}$ self-play execution-verified RPO (\texttt{M5}/\texttt{D5}) eliminates the stale-negative plateau of naive Stage-2 DPO on 50 real public GitHub repositories, delivering statistically significant native-compiler validity gains across two independent architecture families ($+11.37$ pp on Qwen2.5-1.5B, $+15.98$ pp on DeepSeek-1.3B, $p<0.03$), 70.0\% blind judge preference over SFT, tight 3-seed replication, and 97.4\% of cloud frontier RLVR at 1,024 tokens with zero code egress—while live execution testing surfaces a reproducible $-12.5$ pp standalone alignment tax from review-only SFT.
 
 \bibliographystyle{plain}
 \bibliography{references}

@@ -1,0 +1,13 @@
+{
+  "n_pairs": 173,
+  "selection_tier": "relaxed_best_vs_worst_selfplay",
+  "chosen_source": "100% pi_sft pure self-play (zero teacher fallback)",
+  "mean_chosen_rlvr": 0.8549,
+  "mean_rejected_rlvr": 0.8287,
+  "mean_chosen_compile": 0.8914,
+  "mean_rejected_compile": 0.2938,
+  "mean_chosen_tokens": 717.1,
+  "mean_rejected_tokens": 719.7,
+  "chosen_trunc_rate": 0.8208,
+  "rejected_trunc_rate": 0.9827
+}

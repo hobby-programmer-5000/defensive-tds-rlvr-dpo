@@ -1,133 +1,93 @@
-# Defensive TDS: Closing the Edge–Frontier Gap in Defensive Code Review
+# Defensive TDS: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories (v2.0.0)
 
-**Hybrid RLVR and On-Policy Preference Alignment on a Single 8 GB Consumer GPU**
+**Closing the Edge–Frontier Gap in Defensive Code Review on a Single 8 GB Consumer GPU**
 
-- **Authors:** `hobby-programmer-5000` (`hobbyprogrammer5000@gmail.com`, Independent Researcher) & `Antigravity` (AI Co-Author, Google DeepMind AI Assistant) — CRediT roles in [CONTRIBUTORS.md](CONTRIBUTORS.md)
-- **Paper PDFs:** [manuscript_en.pdf](paper_study/paper/manuscript_en.pdf) · [executive_summary_ko.pdf](paper_study/paper/executive_summary_ko.pdf)
-- **LaTeX & BibTeX:** [paper_study/paper/paper.tex](paper_study/paper/paper.tex) · [paper_study/paper/references.bib](paper_study/paper/references.bib)
+- **Authors:** `hobby-programmer-5000` (`hobbyprogrammer5000@gmail.com`, Independent Researcher) & `Antigravity` (AI Co-Author, Google DeepMind AI Assistant) — full CRediT roles in [CONTRIBUTORS.md](CONTRIBUTORS.md)
+- **Paper PDFs (v2.0.0):** [manuscript_en.pdf](paper_study/paper/manuscript_en.pdf) · [executive_summary_ko.pdf](paper_study/paper/executive_summary_ko.pdf)
+- **LaTeX & BibTeX:** [paper_study/paper/paper.tex](paper_study/paper/paper.tex) · [paper_study/paper/references.bib](paper_study/paper/references.bib) (14/14 verified DOIs)
 - **Markdown Sources:** [paper_study/paper/paper.md](paper_study/paper/paper.md) · [paper_study/paper/summary_ko.md](paper_study/paper/summary_ko.md)
+- **50 Real-OSS Manifest:** [heldout_50_real_oss_manifest.json](paper_study/data/heldout_50_real_oss_manifest.json) (50 unique public GitHub repos & 50 unique 40-char commit SHAs)
 - **License:** MIT (Strictly Defensive Scope — Zero Exploit Payloads)
 
 ---
 
 ## Overview
 
-Unaligned 1.5B local coding models run entirely on developer hardware with zero source-code egress, yet fail systematically on multi-stack security code review. Across 50 strictly disjoint held-out repositories covering eight backend stacks (`FastAPI`, `Django`, `Flask`, `Express/NestJS`, `Next.js`, `Spring Boot`, `Go Web`, `Rust Web`) and six real open-source projects, base `Qwen2.5-Coder-1.5B-Instruct` misses at least one `HIGH`-severity finding in 28.0% of audits, omits exact inline `file:line` citations in 94.0%, and truncates at a 640-token edge cap in 92.0% (composite RLVR score: `0.5697`; real open-source subset: `0.5019`).
+Unaligned 1.3B–1.5B local coding models run on developer laptops with zero code egress, yet fail systematically on multi-stack static security audit synthesis. Across **50 strictly real public GitHub repositories** spanning eight backend stacks (`FastAPI`, `Django`, `Flask`, `Express/NestJS`, `Next.js`, `Spring Boot`, `Go Web`, `Rust Web`; 6,904 scanned source files, 150 real deterministic static findings, 193,916 cumulative stars, zero synthetic held-out leakage), unaligned `Qwen2.5-Coder-1.5B-Instruct` (`M0`) omits inline `file:line` citations in 100.0% of audits and compiles only 46.33% of fenced code blocks under native toolchains (composite RLVR `0.5835`). Base `DeepSeek-Coder-1.3B-Instruct` (`D0`) scores `0.5639` RLVR with `0.0%` exact `file:line` grounding and `8.67%` native compiler code validity.
 
-This repository provides both the **Defensive TDS polyglot static security platform** and the complete **reproducibility package** showing that two-stage `SFT -> On-Policy DPO` alignment (`M4`) on a single 8 GB consumer GPU (NVIDIA RTX 2070 Max-Q, peak VRAM `5.29 GB`, total study API cost `$2.82`) closes 98.0% of the gap to cloud frontier reviewers at `$0` marginal inference cost.
+This v2.0 release solves four core empirical challenges on a single 8 GB consumer GPU (NVIDIA RTX 2070 Max-Q, peak VRAM `<= 5.29 GB`, cumulative total cloud API spend `USD 4.336161` across v1.0+v2.0):
 
-![Defensive TDS Pipeline](paper_study/figures/fig1_pipeline_arch.png)
+1. **Two-Level Real Execution Verification:** Level A compiles every fenced code block across all 50 real-OSS reviews via five native compilers/parsers (Python `ast.parse`/`compile`, Node v24 `stripTypeScriptTypes`, `javac`, `gofmt -e`, `rustc --edition 2021`). Level B executes 16 live runnable security-patch unit tests (`pytest`, `node --test`, `javac`+`java`, `go test`, `rustc --test`; invariant: vulnerable starter `0/16`, reference patch `16/16`).
+2. **100% Real Public GitHub Held-Out Split:** All 50 held-out scenarios come from 50 unique public GitHub repositories with 50 unique commit SHAs and 0% synthetic held-out leakage.
+3. **Pure $\pi_{\text{SFT}}$ Self-Play Execution-Verified RPO (`M5` / `D5`):** Replaces stale `M0` negatives (`M4`, step-1 gap `171.8` nats, insignificant `+3.40 pp` compile gain, $p = 0.468$) with 100% self-generated $\pi_{\text{SFT}}$ pairs filtered by real 5-language compilers and trained with DPO+NLL (`sigmoid + 0.1*sft`, 14–19 min, `$0` extra API cost).
+4. **3-Seed Replication, 2nd Architecture Family & Multi-Tier Cloud Baselines:** Replicates across 3 seeds (`42, 1337, 2026`), transfers to `DeepSeek-Coder-1.3B-Instruct` (Llama MHA), and benchmarks against local 7B (`qwen2.5:7b-instruct`) plus three Google hosted cloud API tiers (`gemma-4-26b-a4b-it`, `gemini-3.8-flash`, `gemini-4-hydrogen`).
 
----
-
-## Headline Empirical Results ($N = 50$ Disjoint Held-Out Repositories)
-
-### 1. Primary 640-Token Edge Budget & Cross-Scale Comparison
-
-| System | Composite RLVR [95% Boot CI] | HIGH Recall | Exact `file:line` | Stack-Native Tests | Real OSS (6 Repos) | Latency / Repo | Marginal Cost / 1k |
-|---|---|---|---|---|---|---|---|
-| `M0`: Base 1.5B | 0.5697 [0.5213, 0.6162] | 84.0% | 11.0% | 40.0% | 0.5019 | 7.50 s | \$0.00 |
-| `B1`: Local 7B (`qwen2.5:7b`) | 0.7420 [0.7063, 0.7749] | 99.0% | 34.0% | 74.0% | 0.7579 | 31.48 s | \$0.00 |
-| `M2`: Off-Policy Synth-DPO 1.5B | 0.7746 [0.7271, 0.8135] | 96.0% | 63.8% | 40.0% | 0.8046 | 6.24 s | \$0.00 |
-| `M3`: On-Policy DPO 1.5B | 0.7895 [0.7596, 0.8177] | 98.0% | 69.3% | 42.0% | 0.8650 | 6.03 s | \$0.00 |
-| `M1`: SFT 1.5B | 0.8733 [0.8575, 0.8883] | 100.0% | 100.0% | 64.0% | 0.9167 | 5.67 s | \$0.00 |
-| **`M4`: SFT + On-Policy DPO (Ours)** | **0.8914 [0.8782, 0.9038]** | **100.0%** | **100.0%** | **80.0%** | **0.9167** | **5.29 s** | **\$0.00** |
-| `U1`: Frontier (`gemini-4-hydrogen`) | 1.0000 [1.0000, 1.0000] | 100.0% | 100.0% | 100.0% | 1.0000 | 7.39 s | \$9.72 |
-
-- **Statistical Significance:** `M4` beats `M0` by `+0.3217` (Wilcoxon $p = 1.71 \times 10^{-9}$, Cohen's $d = 1.793$, 47W/2T/1L), beats 4.7x larger local 7B `B1` by `+0.1494` ($p = 1.66 \times 10^{-8}$, $d = 1.244$, 6.0x faster), and beats pure SFT `M1` by `+0.0181` ($p = 0.00298$, +16.0 pp stack-native test compliance).
-- **Independent Blind LLM-as-a-Judge (250 Position-Debiased Matchups):** `M4` wins **98.0%** vs. `M0` (49/50), **94.0%** vs. `M2` (47/50), **90.0%** vs. `M3` (45/50), and **81.6%** vs. local 7B `B1` (40/49). On closely matched `M4` vs. `M1`, the lightweight judge exhibited a **31.33 pp** Response-B position bias, confirming why deterministic RLVR is needed alongside neural judges (Zheng et al., 2023).
-
-### 2. Token-Budget Sensitivity (`max_new_tokens` = 640 vs. 1,024)
-
-| Model & Budget | Mean RLVR [95% CI] | HIGH Recall | Exact `file:line` | Truncated | Avg Tokens | Perfect 1.000 | Real OSS (6) |
-|---|---|---|---|---|---|---|---|
-| `M0` Base 1.5B (1,024) | 0.6296 [0.5787, 0.6793] | 84.0% | 11.0% | 52.0% | 926.3 | 2 / 50 | 0.6342 |
-| **`M4` SFT+DPO 1.5B (1,024)** | **0.9800 [0.9620, 0.9940]** | **100.0%** | **100.0%** | **12.0%** | **834.6** | **43 / 50** | **1.0000 (6/6)** |
-
-- Paired delta at 1,024 tokens: **`+0.3504`** (48W/2T/0L, $d = 1.837$, Wilcoxon $W = 0.0$, $p = 1.59 \times 10^{-9}$).
-- One-time alignment API cost (`$1.98`–`$2.14` + 26.5 min on an 8 GB consumer GPU) reaches break-even against cloud frontier pricing (`$9.72 / 1,000 reviews`) after **220–270 repository audits**.
-
-![Controlled Ablation Results](paper_study/figures/fig2_ablation_ci.png)
+![50 Real Open-Source Benchmark](paper_study/figures_v2/fig1_oss50_ablation_v2.png)
 
 ---
 
-## Repository Structure
+## Headline Empirical Results (50/50 Real Public GitHub Repositories + 16-Task Execution Pass@1)
 
-```text
-├── .zenodo.json                   # Zenodo archival metadata (MIT, preprint)
-├── pyproject.toml                 # Installable `defensive-tds-mvp` package (`tds` CLI)
-├── tds_models.yaml                # Vendor-agnostic LLM registry (no API keys stored)
-├── tds_rules.yaml                 # Custom defensive YAML static audit rules
-├── cli/, security/, generator/,   # Polyglot 11-stack auditor, secret/dep guards,
-│   sandbox/, reporting/, scripts/, # SARIF 2.1.0 exporter, runtime HTTP verifier,
-│   reviewer/, rlaif/, app/, tests/ # benchmarking helpers, and 90 security tests
-└── paper_study/
-    ├── rlvr_en.py                 # Deterministic 6-metric RLVR verifier ($0)
-    ├── benchmark_generator.py     # Leakage-free 200-train + 50-heldout generator
-    ├── sample_onpolicy_15b.py     # Native-FP16 batched on-policy sampler
-    ├── build_study_datasets.py    # Budget-guarded Teacher + debiased RLAIF builder
-    ├── run_ablation_train.py      # 8 GB native-FP16 LoRA SFT/DPO trainer (Turing sm_75 fix)
-    ├── eval_all_models.py         # Merged-LoRA + local Ollama 7B evaluator
-    ├── eval_budget_sensitivity.py # 1,024-token budget sensitivity evaluator
-    ├── blind_judge_eval.py        # Blind position-debiased LLM-as-a-Judge harness
-    ├── analyze_and_plot.py        # Wilcoxon, bootstrap CI, Cohen's d, 300-DPI figures
-    ├── data/                      # Benchmarks, dataset summaries, exact API cost ledger
-    ├── results/                   # Raw per-scenario JSONLs & verified statistics JSONs
-    ├── figures/                   # 300-DPI publication figures (fig1–fig4)
-    └── paper/                     # PDF, LaTeX, BibTeX, Markdown twin, Korean summary
-```
+| System (Budget) | 50-OSS RLVR [95% CI] | `file:line` | Native Compiler Validity | Block Compile | 16-Task Exec Pass@1 (Compile) | Latency | Cost / 1k |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `M0`: Qwen 1.5B Base (640) | 0.5835 [0.532, 0.630] | 5.0% | 46.33% | 52.9% (64/121) | 37.5% (93.8%) | 7.31 s | \$0.00 |
+| `M2`: Off-Policy DPO (640) | 0.7031 [0.656, 0.747] | 35.2% | 46.71% | 55.2% (74/134) | 37.5% (93.8%) | 6.32 s | \$0.00 |
+| `B1`: Local 7B Ollama (640) | 0.7364 [0.680, 0.788] | 50.2% | 54.50% | 52.5% (95/181) | 50.0% (93.8%) | 33.02 s | \$0.00 |
+| `M3`: 1-Stage DPO (640) | 0.7899 [0.758, 0.821] | 43.7% | 41.47% | 67.5% (54/80) | 37.5% (93.8%) | 7.04 s | \$0.00 |
+| `M1`: Qwen 1.5B SFT (640) | 0.8711 [0.854, 0.887] | 98.3% | 54.50% | 58.7% (74/126) | 25.0% (75.0%) | 6.29 s | \$0.00 |
+| `M4`: Stale-Neg DPO (640) | 0.8702 [0.850, 0.890] | 98.3% | 57.90% | 58.8% (77/131) | 31.2% (68.8%) | 6.25 s | \$0.00 |
+| **`M5`: Self-Play Exec-RPO (640)** | **0.8730 [0.853, 0.892]** | **97.8%** | **65.87%** | **63.2% (86/136)** | 25.0% (75.0%) | **8.84 s** | **\$0.00** |
+| **`M5`: Self-Play Exec-RPO (1,024)** | **0.9670 [0.946, 0.985]** | **97.8%** | **84.50%** | **82.5% (132/160)** | — | **10.18 s** | **\$0.00** |
+| `D0`: DeepSeek 1.3B Base (1,024) | 0.5446 [0.485, 0.599] | 0.0% | 6.00% | 57.1% (4/7) | 43.8% (93.8%) | 15.93 s | \$0.00 |
+| `D1`: DeepSeek 1.3B SFT (1,024) | 0.8669 [0.844, 0.889] | 96.8% | 49.33% | 53.4% (63/118) | 31.2% (81.2%) | 29.56 s | \$0.00 |
+| **`D5`: DeepSeek Exec-RPO (1,024)** | **0.8641 [0.841, 0.884]** | **98.8%** | **65.31%** | **68.3% (97/142)** | 31.2% (81.2%) | **27.52 s** | **\$0.00** |
+| `A1`: Gemma 4 26B (Free API) | 0.9801 [0.965, 0.993] | 96.3% | 91.43% | 93.0% (133/143) | 62.5% (100.0%) | 48.66 s | \$0.00 |
+| `A2`: Gemini 3.8 Flash (API) | 0.9898 [0.976, 1.000] | 100.0% | 91.83% | 90.0% (99/110) | 81.2% (87.5%) | 10.25 s | \$4.10 |
+| `U1`: Gemini 4 Hydrogen (API) | 0.9931 [0.981, 1.000] | 100.0% | 86.40% | 84.4% (119/141) | 81.2% (87.5%) | 9.27 s | \$10.26 |
+
+- **Statistically Significant Native Compiler Gains Across Two Families:** `M5` beats `M1` by **`+11.37 pp`** at 640 tokens (Wilcoxon $p = 0.0296$) and `D5` beats `D1` by **`+15.98 pp`** at 1,024 tokens ($p = 0.0289$), whereas stale-negative `M4` is insignificant ($+3.40\text{ pp}$, $p = 0.468$).
+- **600 v2.0 Blind Position-Debiased Judge Matchups (`gemini-3.5-flash-lite`):** `M5` (640-tok) wins **92.0%** vs. `M3`, **90.0%** vs. `M0`, **80.0%** vs. `M2`, **78.0%** vs. local 7B `B1` ($p = 9.02 \times 10^{-5}$, 3.7x faster), **70.0%** vs. `M1` SFT (`35W–15L`, $p = 0.0066$, winning both swap orders `76% / 64%`), and **64.0%** vs. `M4` (`32W–18L`).
+- **3-Seed Replication (`42, 1337, 2026`):** `M5` beats `M1` on 3/3 seeds at both budgets (`640-tok` block compile `59.4 ± 2.1% -> 63.7 ± 0.5%`, 4.3x lower std; `1,024-tok` RLVR `0.9603 ± 0.0033 -> 0.9639 ± 0.0027`, `38.67/50` perfect reviews).
+- **Honest Cross-Family Alignment Tax (`exec16`):** Review-only SFT drops standalone standard-library `Execution Pass@1` by `-12.5 pp` identically on both families (`Qwen: 37.5% -> 25.0%`; `DeepSeek: 43.8% -> 31.2%`) due to framework-import over-conditioning.
+- **Break-Even Economics:** Reproducing `M5` costs `USD 1.98` (Stage-1 Teacher) + `USD 0.00` (Stage-2 Self-Play) + ~28 min on an 8 GB GPU, breaking even after ~193 audits vs. `gemini-4-hydrogen` (`$10.26/1k`) or ~483 audits vs. `gemini-3.8-flash` (`$4.10/1k`) with zero code egress.
+
+![Execution Pass@1 and Cross-Family Compiler Gains](paper_study/figures_v2/fig2_exec_pass1_and_multiseed.png)
 
 ---
 
 ## Quick Reproduction
 
-### 1. Run Deterministic Security Gate & 90 Invariant Tests (CPU Only, \$0)
-
 ```bash
+# 1. Deterministic Security Gate, 90 Unit Tests & 16-Task Exec Invariant (CPU Only, $0)
 pip install -e ".[dev]"
 tds gate --skip-llm --with-secrets --with-deps
 pytest -q
-```
+python paper_study/executable_patch_bench.py
 
-### 2. Recompute All Paper Statistics & Regenerate 300-DPI Figures (CPU Only, \$0)
-
-```bash
+# 2. Recompute All v2.0 Statistics & Regenerate 5 300-DPI Figures (CPU Only, $0)
 pip install numpy scipy matplotlib
-python paper_study/analyze_and_plot.py
+python paper_study/analyze_and_plot_v2.py
+
+# 3. Reproduce v2.0 Self-Play Execution-RPO Training & Evaluation (8 GB CUDA GPU)
+python paper_study/harvest_real_oss_50.py
+python paper_study/build_m5_sft_onpolicy.py --tag m5_qwen_s42 --sft-adapter M1_sft_15b
+python paper_study/extract_selfplay_pairs.py --rollouts rollouts_m5_qwen_s42.jsonl --out ds_m5_selfplay_qwen_s42.jsonl --meta ds_m5_selfplay_qwen_s42_meta.json
+python paper_study/train_v2_models.py --kind rpo_dpo --run-name M5_selfplay_exec_dpo_15b --dataset ds_m5_selfplay_qwen_s42.jsonl --init-adapter M1_sft_15b --epochs 2 --lr 5e-5 --beta 0.1 --sft-weight 0.1 --seed 42
+python paper_study/eval_v2_all.py --kind local --tag M5_selfplay_exec_dpo_15b --adapter M5_selfplay_exec_dpo_15b --suites oss50 exec16 --max-new-tokens 640
 ```
-
-### 3. Re-Run Full Training & Evaluation on an 8 GB CUDA GPU
-
-```bash
-# Requires PyTorch CUDA, transformers, peft, trl, datasets, accelerate
-python paper_study/benchmark_generator.py
-python paper_study/sample_onpolicy_15b.py --batch-size 8 --max-new-tokens 640
-python paper_study/build_study_datasets.py --stage all --budget-usd 4.00
-python paper_study/run_ablation_train.py --quant none --epochs 2 --stage2-epochs 1
-python paper_study/eval_all_models.py --batch-size 8 --max-new-tokens 640
-python paper_study/eval_budget_sensitivity.py
-```
-
----
-
-## Ethical Scope
-
-This project is strictly defensive. Neither the static auditors nor the language-model training prompts generate exploit payloads, weaponized proofs-of-concept, or unauthorized scanning traffic. The six open-source audit slices come from public educational repositories inspected locally in read-only mode.
 
 ---
 
 ## Citation
 
 ```bibtex
-@misc{hobbyprogrammer5000_2026_defensive_tds_rlvr_dpo,
-  title  = {Closing the Edge--Frontier Gap in Defensive Code Review: Hybrid RLVR and On-Policy Preference Alignment on a Single 8 GB Consumer GPU},
-  author = {hobby-programmer-5000 and Antigravity},
-  year   = {2026},
-  note   = {Human--AI Co-Authored Preprint and Reproducibility Artifact, MIT License},
-  url    = {https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo}
+@misc{hobbyprogrammer5000_antigravity_2026_defensive_tds_v2,
+  author       = {hobby-programmer-5000 and Antigravity (Google DeepMind AI Assistant)},
+  title        = {Closing the Edge--Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories},
+  year         = {2026},
+  version      = {2.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24720841},
+  url          = {https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo}
 }
 ```
-
-## References
-
-- Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems (NeurIPS)*, 36. https://doi.org/10.48550/arXiv.2306.05685

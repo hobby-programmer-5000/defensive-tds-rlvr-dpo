@@ -1,6 +1,6 @@
 {
-  "budget_cap_usd": 4.0,
-  "total_usd": "2.820896",
+  "budget_cap_usd": 5.0,
+  "total_usd": "4.336161",
   "stages": {
     "teacher_train_200": {
       "calls": 200,
@@ -57,6 +57,132 @@
       "output_tokens": 2697,
       "thinking_tokens": 1485,
       "usd": "0.039391"
+    },
+    "v2_oss50_A2_gemini38_flash": {
+      "calls": 100,
+      "input_tokens": 63072,
+      "output_tokens": 96858,
+      "thinking_tokens": 0,
+      "usd": "0.410537"
+    },
+    "v2_exec16_A2_gemini38_flash": {
+      "calls": 16,
+      "input_tokens": 4621,
+      "output_tokens": 2136,
+      "thinking_tokens": 1575,
+      "usd": "0.017382"
+    },
+    "v2_oss50_U1_frontier_hydrogen": {
+      "calls": 50,
+      "input_tokens": 32975,
+      "output_tokens": 42001,
+      "thinking_tokens": 19771,
+      "usd": "0.512766"
+    },
+    "v2_exec16_U1_frontier_hydrogen": {
+      "calls": 16,
+      "input_tokens": 5179,
+      "output_tokens": 1989,
+      "thinking_tokens": 6468,
+      "usd": "0.071199"
+    },
+    "v2_oss50_A1_gemma4_26b_free": {
+      "calls": 50,
+      "input_tokens": 31536,
+      "output_tokens": 35676,
+      "thinking_tokens": 70684,
+      "usd": "0.000000"
+    },
+    "v2_exec16_A1_gemma4_26b_free": {
+      "calls": 17,
+      "input_tokens": 4896,
+      "output_tokens": 2320,
+      "thinking_tokens": 24448,
+      "usd": "0.000000"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M0_base_15b": {
+      "calls": 50,
+      "input_tokens": 98308,
+      "output_tokens": 2799,
+      "thinking_tokens": 2455,
+      "usd": "0.042628"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M1_sft_15b": {
+      "calls": 50,
+      "input_tokens": 99312,
+      "output_tokens": 2506,
+      "thinking_tokens": 1428,
+      "usd": "0.039628"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M4_sft_dpo_15b": {
+      "calls": 50,
+      "input_tokens": 99229,
+      "output_tokens": 2474,
+      "thinking_tokens": 1384,
+      "usd": "0.039419"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_1024_vs_M0_base_15b_1024": {
+      "calls": 50,
+      "input_tokens": 125417,
+      "output_tokens": 2873,
+      "thinking_tokens": 2654,
+      "usd": "0.051446"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_1024_vs_M1_sft_15b_1024": {
+      "calls": 50,
+      "input_tokens": 121977,
+      "output_tokens": 2566,
+      "thinking_tokens": 886,
+      "usd": "0.045226"
+    },
+    "v2_blind_judge_D5_deepseek_iter_exec_dpo_vs_D0_deepseek_base": {
+      "calls": 50,
+      "input_tokens": 79412,
+      "output_tokens": 2703,
+      "thinking_tokens": 0,
+      "usd": "0.030582"
+    },
+    "v2_blind_judge_D5_deepseek_iter_exec_dpo_vs_D1_deepseek_sft": {
+      "calls": 50,
+      "input_tokens": 81788,
+      "output_tokens": 2373,
+      "thinking_tokens": 1306,
+      "usd": "0.033738"
+    },
+    "v2_blind_judge_D5_deepseek_iter_exec_dpo_1024_vs_D0_deepseek_base_1024": {
+      "calls": 50,
+      "input_tokens": 96384,
+      "output_tokens": 2760,
+      "thinking_tokens": 2087,
+      "usd": "0.041036"
+    },
+    "v2_blind_judge_D5_deepseek_iter_exec_dpo_1024_vs_D1_deepseek_sft_1024": {
+      "calls": 50,
+      "input_tokens": 113473,
+      "output_tokens": 2541,
+      "thinking_tokens": 5361,
+      "usd": "0.053800"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M2_synth_dpo_15b": {
+      "calls": 50,
+      "input_tokens": 98885,
+      "output_tokens": 2615,
+      "thinking_tokens": 2339,
+      "usd": "0.042056"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M3_onpolicy_dpo_15b": {
+      "calls": 50,
+      "input_tokens": 96182,
+      "output_tokens": 2698,
+      "thinking_tokens": 931,
+      "usd": "0.037929"
+    },
+    "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_B1_ollama_7b": {
+      "calls": 50,
+      "input_tokens": 98580,
+      "output_tokens": 2640,
+      "thinking_tokens": 3887,
+      "usd": "0.045893"
     }
   }
 }

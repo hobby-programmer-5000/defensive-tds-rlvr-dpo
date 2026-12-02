@@ -1,0 +1,54 @@
+{
+  "model_tag": "D0_deepseek_base",
+  "n_tasks": 16,
+  "compile_passed": 15,
+  "exec_passed": 7,
+  "compile_pass_at_1": 0.9375,
+  "exec_pass_at_1": 0.4375,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 1,
+      "exec": 1
+    }
+  },
+  "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "adapter": "BASE",
+  "wall_time_s": 116.4,
+  "peak_vram_mib": 3930.9
+}

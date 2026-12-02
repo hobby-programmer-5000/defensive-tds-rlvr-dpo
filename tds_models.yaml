@@ -86,6 +86,17 @@ profiles:
     thinking_level: low
     timeout_s: 90
 
+  gemini_38_flash:
+    provider: gemini_interactions
+    model: gemini-3.8-flash
+    api_key_env: GEMINI_API_KEY
+    hosting_label: "Gemini API · Paid Tier"
+    billing: token
+    input_per_1m_usd: 0.75
+    output_per_1m_usd: 3.75
+    thinking_level: low
+    timeout_s: 120
+
   gemini_neon:
     provider: gemini_interactions
     model: gemini-4-neon

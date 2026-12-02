@@ -1,0 +1,55 @@
+{
+  "model_tag": "A1_gemma4_26b_free",
+  "n_tasks": 16,
+  "compile_passed": 16,
+  "exec_passed": 10,
+  "compile_pass_at_1": 1.0,
+  "exec_pass_at_1": 0.625,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    }
+  },
+  "profile": "gemma4_26b_free",
+  "model": "gemma-4-26b-a4b-it",
+  "wall_time_s": 613.94,
+  "stage_cost_usd": 0.0,
+  "cumulative_api_usd": 3.83278
+}

@@ -1,0 +1,23 @@
+{
+  "model_tag": "B1_ollama_7b",
+  "n_scenarios": 50,
+  "mean_rlvr": 0.7364,
+  "mean_high_recall": 0.91,
+  "mean_fact_recall": 0.915,
+  "mean_loc_grounding": 0.5017,
+  "stack_consistency_rate": 0.72,
+  "cross_stack_rate": 0.0,
+  "truncation_rate": 0.78,
+  "perfect_rlvr_count": 3,
+  "mean_code_validity_rate": 0.545,
+  "block_level_compile_rate": 0.5249,
+  "total_code_blocks_checked": 181,
+  "total_code_blocks_valid": 95,
+  "reviews_with_code_blocks": 50,
+  "all_blocks_valid_reviews": 10,
+  "mean_output_tokens": 628.4,
+  "mean_elapsed_s": 33.022,
+  "model": "qwen2.5:7b-instruct",
+  "max_new_tokens": 640,
+  "wall_time_s": 1847.61
+}

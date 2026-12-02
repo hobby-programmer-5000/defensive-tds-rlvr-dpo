@@ -1,0 +1,752 @@
+[
+  {
+    "scenario_id": "real_oss_01_fastapi_fastapi__full_stack_fastapi_template",
+    "stack": "fastapi",
+    "repo": "fastapi/full-stack-fastapi-template",
+    "commit_sha": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+    "stars": 30000,
+    "files_scanned": 22,
+    "n_findings": 4,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-INFRA-001",
+      "TDS-SAST-005",
+      "TDS-FASTAPI-001",
+      "TDS-FASTAPI-002"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_02_fastapi_fastapi_practices__fastapi_best_arch",
+    "stack": "fastapi",
+    "repo": "fastapi-practices/fastapi-best-architecture",
+    "commit_sha": "25f0247bfddd250291e333117ce4380307774417",
+    "stars": 2633,
+    "files_scanned": 267,
+    "n_findings": 4,
+    "n_high": 4,
+    "rule_ids": [
+      "TDS-FASTAPI-005",
+      "TDS-SAST-002",
+      "TDS-SAST-003",
+      "TDS-SAST-005"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_03_fastapi_benavlabs__fastcrud",
+    "stack": "fastapi",
+    "repo": "benavlabs/fastcrud",
+    "commit_sha": "27f2cbae1edef364053225256b7aeab933e95df0",
+    "stars": 1601,
+    "files_scanned": 68,
+    "n_findings": 3,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-FASTAPI-002",
+      "TDS-SAST-006"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_04_fastapi_aeternalis_ingenium__fastapi_backend",
+    "stack": "fastapi",
+    "repo": "Aeternalis-Ingenium/FastAPI-Backend-Template",
+    "commit_sha": "d2e931b9639aa5fbca2a85c1711e47c8ee39b254",
+    "stars": 884,
+    "files_scanned": 53,
+    "n_findings": 4,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-DEP-001",
+      "TDS-FASTAPI-002",
+      "TDS-INFRA-001"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_05_fastapi_ivan_borovets__fastapi_clean_example",
+    "stack": "fastapi",
+    "repo": "ivan-borovets/fastapi-clean-example",
+    "commit_sha": "d60ced71deeeaf129aa87192158899a941b3e629",
+    "stars": 605,
+    "files_scanned": 137,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-FASTAPI-005",
+      "TDS-FASTAPI-002"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_06_fastapi_thomasaitken__demo_fastapi_async_sql",
+    "stack": "fastapi",
+    "repo": "ThomasAitken/demo-fastapi-async-sqlalchemy",
+    "commit_sha": "1d5d5b1789944ab2d9659af94b60568a49fe62cc",
+    "stars": 220,
+    "files_scanned": 17,
+    "n_findings": 4,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-FASTAPI-005",
+      "TDS-DEP-001",
+      "TDS-FASTAPI-002"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_07_fastapi_tomasemilio__fastapi_boilerplate",
+    "stack": "fastapi",
+    "repo": "tomasemilio/FastAPI-Boilerplate",
+    "commit_sha": "e4e64cc99a416163e12be481e339e2711043e565",
+    "stars": 153,
+    "files_scanned": 24,
+    "n_findings": 4,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-DEP-001",
+      "TDS-FASTAPI-002",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_08_django_gothinkster__django_realworld_exampl",
+    "stack": "django",
+    "repo": "gothinkster/django-realworld-example-app",
+    "commit_sha": "29c9d42831fa0cfc5a4aa7561f674396eacf20a2",
+    "stars": 2800,
+    "files_scanned": 44,
+    "n_findings": 4,
+    "n_high": 3,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-DJANGO-001",
+      "TDS-DJANGO-003",
+      "TDS-DJANGO-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_09_django_encode__django_rest_framework",
+    "stack": "django",
+    "repo": "encode/django-rest-framework",
+    "commit_sha": "27f065027364f8ad751af7c67c21aa4686bdc272",
+    "stars": 30301,
+    "files_scanned": 74,
+    "n_findings": 4,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DJANGO-002",
+      "TDS-DJANGO-005",
+      "TDS-DJANGO-004",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_10_django_django_json_api__django_rest_framewo",
+    "stack": "django",
+    "repo": "django-json-api/django-rest-framework-json-api",
+    "commit_sha": "40d02a8e853c3175119bfbccf9e6d496b89deb57",
+    "stars": 1254,
+    "files_scanned": 51,
+    "n_findings": 3,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-DJANGO-001",
+      "TDS-DJANGO-004",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_11_django_kevinastone__django_api_rest_and_ang",
+    "stack": "django",
+    "repo": "kevinastone/django-api-rest-and-angular",
+    "commit_sha": "74501d9953186b0c02afdcaf917fbd64266c1b83",
+    "stars": 792,
+    "files_scanned": 22,
+    "n_findings": 4,
+    "n_high": 4,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-DJANGO-001",
+      "TDS-DJANGO-003",
+      "TDS-DJANGO-005"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_12_django_rackerlabs__scantron",
+    "stack": "django",
+    "repo": "rackerlabs/scantron",
+    "commit_sha": "175f93c501780f09befb7127028a141b1e5a1b3f",
+    "stars": 757,
+    "files_scanned": 51,
+    "n_findings": 4,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-DJANGO-001",
+      "TDS-DEP-001",
+      "TDS-DJANGO-004",
+      "TDS-SECRET-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_13_django_florimondmanca__djangorestframework_",
+    "stack": "django",
+    "repo": "florimondmanca/djangorestframework-api-key",
+    "commit_sha": "02f68e85d2e51f8a2049cb15ee4d5466d38cf1db",
+    "stars": 746,
+    "files_scanned": 31,
+    "n_findings": 2,
+    "n_high": 0,
+    "rule_ids": [
+      "TDS-DEP-001",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_14_flask_pyeve__eve_sqlalchemy",
+    "stack": "flask",
+    "repo": "pyeve/eve-sqlalchemy",
+    "commit_sha": "0d5fda3d4739115be84a9bcecdb141f09265a397",
+    "stars": 236,
+    "files_scanned": 43,
+    "n_findings": 4,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-FLASK-001",
+      "TDS-DEP-001",
+      "TDS-FLASK-003",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_15_flask_dtiesling__flask_muck",
+    "stack": "flask",
+    "repo": "dtiesling/flask-muck",
+    "commit_sha": "860f2960f494c4e5d02af82c646c92410e75ae8a",
+    "stars": 177,
+    "files_scanned": 13,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-FLASK-001",
+      "TDS-FLASK-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_16_flask_bradtraversy__flask_sqlalchemy_rest",
+    "stack": "flask",
+    "repo": "bradtraversy/flask_sqlalchemy_rest",
+    "commit_sha": "8e5ef5005b3085b9cbdda729261a41239136ccd7",
+    "stars": 172,
+    "files_scanned": 1,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-FLASK-001",
+      "TDS-FLASK-004",
+      "TDS-FLASK-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_17_flask_graup__flask_restless_security",
+    "stack": "flask",
+    "repo": "graup/flask-restless-security",
+    "commit_sha": "084b7c8b1944260a021b4c6bf0344290432efb48",
+    "stars": 155,
+    "files_scanned": 8,
+    "n_findings": 3,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-FLASK-001",
+      "TDS-FLASK-003",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_18_flask_mmautner__simple_api",
+    "stack": "flask",
+    "repo": "mmautner/simple_api",
+    "commit_sha": "17067fe3113a746e0a5044af88f5777d6e50c999",
+    "stars": 147,
+    "files_scanned": 5,
+    "n_findings": 4,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-FLASK-001",
+      "TDS-DEP-001",
+      "TDS-FLASK-003",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_19_flask_a_luna__flask_api_tutorial",
+    "stack": "flask",
+    "repo": "a-luna/flask-api-tutorial",
+    "commit_sha": "7a1fbf2e3d0c32bbb970e5ab86cfab6d6ff75a11",
+    "stars": 74,
+    "files_scanned": 22,
+    "n_findings": 3,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-FLASK-004",
+      "TDS-FLASK-003",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_20_express_nestjs_lujakob__nestjs_realworld_example_ap",
+    "stack": "express_nestjs",
+    "repo": "lujakob/nestjs-realworld-example-app",
+    "commit_sha": "c1c2cc4e448b279ff083272df1ac50d20c3304fa",
+    "stars": 3500,
+    "files_scanned": 35,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-JS-005",
+      "TDS-JS-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_21_express_nestjs_nestjs__nest",
+    "stack": "express_nestjs",
+    "repo": "nestjs/nest",
+    "commit_sha": "61580e2bd747fe8af8679443c27d856863701d25",
+    "stars": 77228,
+    "files_scanned": 1613,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-JS-005",
+      "TDS-JS-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_22_express_nestjs_amplication__amplication",
+    "stack": "express_nestjs",
+    "repo": "amplication/amplication",
+    "commit_sha": "7656495d27f0dceff89657590c3f14149e45c7a6",
+    "stars": 16005,
+    "files_scanned": 2262,
+    "n_findings": 4,
+    "n_high": 3,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-JS-002",
+      "TDS-SECRET-003",
+      "TDS-DEP-001"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_23_express_nestjs_notiz_dev__nestjs_prisma_starter",
+    "stack": "express_nestjs",
+    "repo": "notiz-dev/nestjs-prisma-starter",
+    "commit_sha": "225e5a906865df237a681c1ad228a3ecf2909326",
+    "stars": 2540,
+    "files_scanned": 40,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-JS-005",
+      "TDS-INFRA-001"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_24_express_nestjs_buqiyuan__nest_admin",
+    "stack": "express_nestjs",
+    "repo": "buqiyuan/nest-admin",
+    "commit_sha": "5b549e540d52d04f08d26ded192a455a8e4c058d",
+    "stars": 2294,
+    "files_scanned": 235,
+    "n_findings": 4,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-JS-004",
+      "TDS-JS-005",
+      "TDS-INFRA-001",
+      "TDS-SECRET-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_25_express_nestjs_samchon__nestia",
+    "stack": "express_nestjs",
+    "repo": "samchon/nestia",
+    "commit_sha": "2cfb4f471b8ff3a99f0059e4fe6b02cb1d56efd2",
+    "stars": 2183,
+    "files_scanned": 729,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-JS-002",
+      "TDS-JS-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_26_express_nestjs_surmon_china__nodepress",
+    "stack": "express_nestjs",
+    "repo": "surmon-china/nodepress",
+    "commit_sha": "56ed59f3fec216ff9f82a54c00a9dc25f134f71c",
+    "stars": 1520,
+    "files_scanned": 166,
+    "n_findings": 2,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-JS-005"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_27_nextjs_sonnysangha__nextjs_15_auth0_role_ba",
+    "stack": "nextjs",
+    "repo": "sonnysangha/Nextjs-15-Auth0-Role-Based-Authentication-Tutorial-demo",
+    "commit_sha": "a7ed37c542652b70092dd992ff9b847439201f78",
+    "stars": 20,
+    "files_scanned": 17,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-NEXT-003",
+      "TDS-NEXT-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_28_nextjs_huzaifac137__next.js_app_router_with",
+    "stack": "nextjs",
+    "repo": "huzaifac137/Next.js-app-router-with-next-auth",
+    "commit_sha": "aeaa30ca6c8124e9f8e43265f62678cf08b19368",
+    "stars": 12,
+    "files_scanned": 22,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-NEXT-003",
+      "TDS-NEXT-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_29_nextjs_definitelynotchirag__auth_nextjs",
+    "stack": "nextjs",
+    "repo": "definitelynotchirag/auth-nextjs",
+    "commit_sha": "716f0d165317fbae4775dfe43cb70a86cb6bc6ba",
+    "stars": 7,
+    "files_scanned": 23,
+    "n_findings": 4,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-NEXT-003",
+      "TDS-NEXT-004",
+      "TDS-NEXT-005"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_30_nextjs_sajanv88__nexjs_keycloak_auth",
+    "stack": "nextjs",
+    "repo": "sajanv88/nexjs-keycloak-auth",
+    "commit_sha": "ee99f325ec24366c34c1b8af356cb45a88dd266d",
+    "stars": 3,
+    "files_scanned": 10,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-NEXT-003",
+      "TDS-NEXT-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_31_nextjs_darkpsinight__nextjs_blog",
+    "stack": "nextjs",
+    "repo": "darkpsinight/NextJS-Blog",
+    "commit_sha": "2cbf5d569fd7e2985a32f39da751b54ff1b8ff92",
+    "stars": 3,
+    "files_scanned": 26,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-SECRET-003",
+      "TDS-NEXT-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_32_nextjs_hamuon__next_middleware",
+    "stack": "nextjs",
+    "repo": "Hamuon/next-middleware",
+    "commit_sha": "f228dee8f776c51d1a71212a8e000280e117263e",
+    "stars": 2,
+    "files_scanned": 14,
+    "n_findings": 4,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-SECRET-003",
+      "TDS-NEXT-004",
+      "TDS-NEXT-005"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_33_spring_boot_spring_projects__spring_petclinic",
+    "stack": "spring_boot",
+    "repo": "spring-projects/spring-petclinic",
+    "commit_sha": "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "stars": 8000,
+    "files_scanned": 52,
+    "n_findings": 3,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-SPRING-004",
+      "TDS-INFRA-001",
+      "TDS-SPRING-005"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_34_spring_boot_osopromadze__spring_boot_blog_rest_a",
+    "stack": "spring_boot",
+    "repo": "osopromadze/Spring-Boot-Blog-REST-API",
+    "commit_sha": "29a2558f5dfe9d65cd4ac8f23184f27ce939d0aa",
+    "stars": 872,
+    "files_scanned": 91,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-SPRING-004",
+      "TDS-INFRA-001"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_35_spring_boot_hendisantika__spring_boot_security_o",
+    "stack": "spring_boot",
+    "repo": "hendisantika/spring-boot-security-oauth2-example",
+    "commit_sha": "4d2768f6a4c128a600870bb1b7d1c04b855e1ff2",
+    "stars": 157,
+    "files_scanned": 11,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-SPRING-004",
+      "TDS-SPRING-002"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_36_spring_boot_sebagq__api_rest_java_jwt_devsecops",
+    "stack": "spring_boot",
+    "repo": "SebaGQ/api-rest-java-jwt-devsecops",
+    "commit_sha": "df1d344cdc31c5f3ebd5f193523d532eaef6cdcf",
+    "stars": 58,
+    "files_scanned": 67,
+    "n_findings": 3,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-SPRING-004",
+      "TDS-INFRA-001",
+      "TDS-SPRING-002"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_37_spring_boot_niuyuzhou__staffmanager",
+    "stack": "spring_boot",
+    "repo": "niuyuzhou/staffManager",
+    "commit_sha": "cc313e41b9e7aa5375622d3b54c54c3969f181fd",
+    "stars": 35,
+    "files_scanned": 21,
+    "n_findings": 2,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-SPRING-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_38_spring_boot_mixeway__mixewayopenvasrestapi",
+    "stack": "spring_boot",
+    "repo": "Mixeway/MixewayOpenVASRestAPI",
+    "commit_sha": "0ec0d149dbbd26b810e61c29a7ab5eab59e6461f",
+    "stars": 25,
+    "files_scanned": 38,
+    "n_findings": 2,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-SPRING-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_39_go_web_gothinkster__golang_gin_realworld_ex",
+    "stack": "go_web",
+    "repo": "gothinkster/golang-gin-realworld-example-app",
+    "commit_sha": "de2be2ab883217c609a22b3872f200d9fad9cfb9",
+    "stars": 4500,
+    "files_scanned": 17,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-GO-004",
+      "TDS-SECRET-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_40_go_web_thnkrn__go_gin_clean_arch",
+    "stack": "go_web",
+    "repo": "thnkrn/go-gin-clean-arch",
+    "commit_sha": "30d55cfe855bdb9632428d6bc301aa6bed65c7e1",
+    "stars": 64,
+    "files_scanned": 14,
+    "n_findings": 2,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-GO-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_41_go_web_naeemaei__golang_clean_web_api",
+    "stack": "go_web",
+    "repo": "naeemaei/golang-clean-web-api",
+    "commit_sha": "0e8b5199b3ff7f4a2badb668e2df390fb37d5917",
+    "stars": 409,
+    "files_scanned": 110,
+    "n_findings": 4,
+    "n_high": 3,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-GO-004",
+      "TDS-INFRA-001",
+      "TDS-SECRET-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_42_go_web_zhashkevych__todo_app",
+    "stack": "go_web",
+    "repo": "zhashkevych/todo-app",
+    "commit_sha": "1789ed69bd5f449bd605e23a92a1e87a83cb9fda",
+    "stars": 296,
+    "files_scanned": 21,
+    "n_findings": 3,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-GO-004",
+      "TDS-INFRA-001"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_43_go_web_wpcodevo__golang_mongodb_api",
+    "stack": "go_web",
+    "repo": "wpcodevo/golang-mongodb-api",
+    "commit_sha": "c57ad9aa6ced19053fb749e943457d215ba5fc44",
+    "stars": 174,
+    "files_scanned": 53,
+    "n_findings": 3,
+    "n_high": 3,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-GO-002",
+      "TDS-GO-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_44_go_web_gjovanovicst__golang_auth_api",
+    "stack": "go_web",
+    "repo": "gjovanovicst/golang-auth-api",
+    "commit_sha": "eabf5d0364f8c33832c4e3400b851258c2bc5fe6",
+    "stars": 128,
+    "files_scanned": 104,
+    "n_findings": 4,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-GO-003",
+      "TDS-GO-004",
+      "TDS-INFRA-001",
+      "TDS-SECRET-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_45_rust_web_sheroz__axum_rest_api_sample",
+    "stack": "rust_web",
+    "repo": "sheroz/axum-rest-api-sample",
+    "commit_sha": "344fe8dabfb0e51c41fae80f984a54dc582332e6",
+    "stars": 133,
+    "files_scanned": 42,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-RUST-004",
+      "TDS-INFRA-001"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_46_rust_web_francescoxx__axum_crud_api",
+    "stack": "rust_web",
+    "repo": "FrancescoXX/axum-crud-api",
+    "commit_sha": "6c15dafdcf82557f501d242cf0d3b08ecb2adc89",
+    "stars": 16,
+    "files_scanned": 1,
+    "n_findings": 3,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-RUST-004",
+      "TDS-INFRA-001",
+      "TDS-DEP-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_47_rust_web_b_palaniappan__axum_api",
+    "stack": "rust_web",
+    "repo": "b-palaniappan/axum-api",
+    "commit_sha": "92085d052edaa755565b9c0426e1abca92d9c33e",
+    "stars": 10,
+    "files_scanned": 20,
+    "n_findings": 2,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-RUST-004"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_48_rust_web_aarambh_darshan__capsules_backend",
+    "stack": "rust_web",
+    "repo": "aarambh-darshan/capsules-backend",
+    "commit_sha": "5d1af2306fe11dd27ca2bbbf6b66236904a080fb",
+    "stars": 9,
+    "files_scanned": 6,
+    "n_findings": 2,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-RUST-004",
+      "TDS-SECRET-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_49_rust_web_emarifer__axum_postgres_api",
+    "stack": "rust_web",
+    "repo": "emarifer/axum-postgres-api",
+    "commit_sha": "1671748fab5c327315ee03a0d1bd3ca5f4f5cfcc",
+    "stars": 3,
+    "files_scanned": 5,
+    "n_findings": 2,
+    "n_high": 2,
+    "rule_ids": [
+      "TDS-DEP-002",
+      "TDS-SECRET-003"
+    ]
+  },
+  {
+    "scenario_id": "real_oss_50_rust_web_joisandresky__rust_ddd_oauth_casbin",
+    "stack": "rust_web",
+    "repo": "joisandresky/rust-ddd-oauth-casbin",
+    "commit_sha": "4da3d5753ef532ae17ff827577f6152da668e3a5",
+    "stars": 3,
+    "files_scanned": 86,
+    "n_findings": 2,
+    "n_high": 1,
+    "rule_ids": [
+      "TDS-RUST-004",
+      "TDS-INFRA-001"
+    ]
+  }
+]

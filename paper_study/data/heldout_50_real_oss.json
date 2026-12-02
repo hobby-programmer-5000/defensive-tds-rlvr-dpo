@@ -1,0 +1,4721 @@
+[
+  {
+    "scenario_id": "real_oss_01_fastapi_fastapi__full_stack_fastapi_template",
+    "stack": "fastapi",
+    "domain": "fastapi/full-stack-fastapi-template",
+    "repo": "fastapi/full-stack-fastapi-template",
+    "commit_sha": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+    "stars": 30000,
+    "title": "Real OSS: fastapi/full-stack-fastapi-template",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "repository": "fastapi/full-stack-fastapi-template",
+      "commit_sha": "f8c6c147b12b",
+      "files_scanned": 22,
+      "findings": [
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "HIGH",
+          "file": "frontend/Dockerfile.playwright",
+          "line": 8,
+          "message": "Dockerfile pipes unverified remote script directly into sh/bash."
+        },
+        {
+          "rule_id": "TDS-SAST-005",
+          "severity": "HIGH",
+          "file": "backend/app/utils.py",
+          "line": 29,
+          "message": "Jinja2 Template() called without explicit autoescape=True or select_autoescape(). Enable autoescaping to prevent HTML/XSS injection."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-001",
+          "severity": "MEDIUM",
+          "file": "backend/app/main.py",
+          "line": 27,
+          "message": "CORSMiddleware sets allow_credentials=True with wildcard allow_methods/allow_headers. Prefer explicit method and header allowlists."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-002",
+          "severity": "MEDIUM",
+          "file": "backend/app/main.py",
+          "line": 1,
+          "message": "No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-INFRA-001-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "dockerfile.playwright",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SAST-005-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "utils.py",
+            "tds-sast-005"
+          ],
+          [
+            "autoescape",
+            "select_autoescape",
+            "escape",
+            "xss"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FASTAPI-001-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "main.py",
+            "tds-fastapi-001"
+          ],
+          [
+            "allow_methods",
+            "allow_headers",
+            "wildcard",
+            "explicit",
+            "cors"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FASTAPI-002-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "main.py",
+            "tds-fastapi-002"
+          ],
+          [
+            "x-content-type-options",
+            "x-frame-options",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `fastapi` repository (`fastapi/full-stack-fastapi-template` @ `f8c6c147b12b`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"repository\": \"fastapi/full-stack-fastapi-template\",\n  \"commit_sha\": \"f8c6c147b12b\",\n  \"files_scanned\": 22,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"frontend/Dockerfile.playwright\",\n      \"line\": 8,\n      \"message\": \"Dockerfile pipes unverified remote script directly into sh/bash.\"\n    },\n    {\n      \"rule_id\": \"TDS-SAST-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/app/utils.py\",\n      \"line\": 29,\n      \"message\": \"Jinja2 Template() called without explicit autoescape=True or select_autoescape(). Enable autoescaping to prevent HTML/XSS injection.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"backend/app/main.py\",\n      \"line\": 27,\n      \"message\": \"CORSMiddleware sets allow_credentials=True with wildcard allow_methods/allow_headers. Prefer explicit method and header allowlists.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"backend/app/main.py\",\n      \"line\": 1,\n      \"message\": \"No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_02_fastapi_fastapi_practices__fastapi_best_arch",
+    "stack": "fastapi",
+    "domain": "fastapi-practices/fastapi-best-architecture",
+    "repo": "fastapi-practices/fastapi-best-architecture",
+    "commit_sha": "25f0247bfddd250291e333117ce4380307774417",
+    "stars": 2633,
+    "title": "Real OSS: fastapi-practices/fastapi-best-architecture",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "repository": "fastapi-practices/fastapi-best-architecture",
+      "commit_sha": "25f0247bfddd",
+      "files_scanned": 267,
+      "findings": [
+        {
+          "rule_id": "TDS-FASTAPI-005",
+          "severity": "HIGH",
+          "file": "backend/app/admin/api/v1/sys/data_rule.py",
+          "line": 32,
+          "message": "Route `GET /models/{model}/columns` (`get_data_rule_model_columns`) accesses a path-ID resource (model) with authentication only, without a visible ownership or admin authorization check (potential BOLA/IDOR gap)."
+        },
+        {
+          "rule_id": "TDS-SAST-002",
+          "severity": "HIGH",
+          "file": "backend/utils/encrypt.py",
+          "line": 72,
+          "message": "Weak hash algorithm hashlib.md5() detected. Use SHA-256/SHA-3 or PBKDF2/Argon2 for passwords."
+        },
+        {
+          "rule_id": "TDS-SAST-003",
+          "severity": "HIGH",
+          "file": "backend/app/task/database.py",
+          "line": 276,
+          "message": "Unsafe pickle deserialization detected. Prefer JSON or Pydantic schemas."
+        },
+        {
+          "rule_id": "TDS-SAST-005",
+          "severity": "HIGH",
+          "file": "backend/plugin/email/utils/send.py",
+          "line": 33,
+          "message": "Jinja2 Template() called without explicit autoescape=True or select_autoescape(). Enable autoescaping to prevent HTML/XSS injection."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-FASTAPI-005-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "data_rule.py",
+            "tds-fastapi-005"
+          ],
+          [
+            "owner",
+            "403",
+            "forbidden",
+            "authorization",
+            "depends",
+            "admin"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SAST-002-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "encrypt.py",
+            "tds-sast-002"
+          ],
+          [
+            "argon2",
+            "bcrypt",
+            "sha-256",
+            "sha256",
+            "pbkdf2",
+            "hash"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SAST-003-3",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "database.py",
+            "tds-sast-003"
+          ],
+          [
+            "subprocess",
+            "shell=false",
+            "list",
+            "command"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SAST-005-4",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "send.py",
+            "tds-sast-005"
+          ],
+          [
+            "autoescape",
+            "select_autoescape",
+            "escape",
+            "xss"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `fastapi` repository (`fastapi-practices/fastapi-best-architecture` @ `25f0247bfddd`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"repository\": \"fastapi-practices/fastapi-best-architecture\",\n  \"commit_sha\": \"25f0247bfddd\",\n  \"files_scanned\": 267,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FASTAPI-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/app/admin/api/v1/sys/data_rule.py\",\n      \"line\": 32,\n      \"message\": \"Route `GET /models/{model}/columns` (`get_data_rule_model_columns`) accesses a path-ID resource (model) with authentication only, without a visible ownership or admin authorization check (potential BOLA/IDOR gap).\"\n    },\n    {\n      \"rule_id\": \"TDS-SAST-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/utils/encrypt.py\",\n      \"line\": 72,\n      \"message\": \"Weak hash algorithm hashlib.md5() detected. Use SHA-256/SHA-3 or PBKDF2/Argon2 for passwords.\"\n    },\n    {\n      \"rule_id\": \"TDS-SAST-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/app/task/database.py\",\n      \"line\": 276,\n      \"message\": \"Unsafe pickle deserialization detected. Prefer JSON or Pydantic schemas.\"\n    },\n    {\n      \"rule_id\": \"TDS-SAST-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/plugin/email/utils/send.py\",\n      \"line\": 33,\n      \"message\": \"Jinja2 Template() called without explicit autoescape=True or select_autoescape(). Enable autoescaping to prevent HTML/XSS injection.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_03_fastapi_benavlabs__fastcrud",
+    "stack": "fastapi",
+    "domain": "benavlabs/fastcrud",
+    "repo": "benavlabs/fastcrud",
+    "commit_sha": "27f2cbae1edef364053225256b7aeab933e95df0",
+    "stars": 1601,
+    "title": "Real OSS: benavlabs/fastcrud",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "repository": "benavlabs/fastcrud",
+      "commit_sha": "27f2cbae1ede",
+      "files_scanned": 68,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "pyproject.toml",
+          "line": 9,
+          "message": "Package 'fastapi' (>=0.100.0) is below safe baseline 0.109.1: FastAPI < 0.109.1 is affected by ReDoS in multipart parsing."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-002",
+          "severity": "MEDIUM",
+          "file": ".",
+          "line": 1,
+          "message": "No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS)."
+        },
+        {
+          "rule_id": "TDS-SAST-006",
+          "severity": "LOW",
+          "file": "fastcrud/core/data/nesting.py",
+          "line": 342,
+          "message": "assert statement used in non-test code. Python -O strips assertions; use explicit if/raise checks for security guards."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "pyproject.toml",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FASTAPI-002-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            ".",
+            "tds-fastapi-002"
+          ],
+          [
+            "x-content-type-options",
+            "x-frame-options",
+            "header",
+            "middleware"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-SAST-006-3",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "nesting.py",
+            "tds-sast-006"
+          ],
+          [
+            "verify=true",
+            "tls",
+            "certificate",
+            "ssl"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `fastapi` repository (`benavlabs/fastcrud` @ `27f2cbae1ede`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"repository\": \"benavlabs/fastcrud\",\n  \"commit_sha\": \"27f2cbae1ede\",\n  \"files_scanned\": 68,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"pyproject.toml\",\n      \"line\": 9,\n      \"message\": \"Package 'fastapi' (>=0.100.0) is below safe baseline 0.109.1: FastAPI < 0.109.1 is affected by ReDoS in multipart parsing.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \".\",\n      \"line\": 1,\n      \"message\": \"No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS).\"\n    },\n    {\n      \"rule_id\": \"TDS-SAST-006\",\n      \"severity\": \"LOW\",\n      \"file\": \"fastcrud/core/data/nesting.py\",\n      \"line\": 342,\n      \"message\": \"assert statement used in non-test code. Python -O strips assertions; use explicit if/raise checks for security guards.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_04_fastapi_aeternalis_ingenium__fastapi_backend",
+    "stack": "fastapi",
+    "domain": "Aeternalis-Ingenium/FastAPI-Backend-Template",
+    "repo": "Aeternalis-Ingenium/FastAPI-Backend-Template",
+    "commit_sha": "d2e931b9639aa5fbca2a85c1711e47c8ee39b254",
+    "stars": 884,
+    "title": "Real OSS: Aeternalis-Ingenium/FastAPI-Backend-Template",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "repository": "Aeternalis-Ingenium/FastAPI-Backend-Template",
+      "commit_sha": "d2e931b9639a",
+      "files_scanned": 53,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "backend/requirements.txt",
+          "line": 21,
+          "message": "Deprecated/insecure package 'python-jose': python-jose has unmaintained cryptography dependencies; prefer PyJWT."
+        },
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "backend/requirements.txt",
+          "line": 1,
+          "message": "Unpinned or wildcard dependency 'alembic' (no constraint). Pin a minimum safe version."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-002",
+          "severity": "MEDIUM",
+          "file": "backend/src/main.py",
+          "line": 1,
+          "message": "No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS)."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "backend/Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FASTAPI-002-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "main.py",
+            "tds-fastapi-002"
+          ],
+          [
+            "x-content-type-options",
+            "x-frame-options",
+            "header",
+            "middleware"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `fastapi` repository (`Aeternalis-Ingenium/FastAPI-Backend-Template` @ `d2e931b9639a`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"repository\": \"Aeternalis-Ingenium/FastAPI-Backend-Template\",\n  \"commit_sha\": \"d2e931b9639a\",\n  \"files_scanned\": 53,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/requirements.txt\",\n      \"line\": 21,\n      \"message\": \"Deprecated/insecure package 'python-jose': python-jose has unmaintained cryptography dependencies; prefer PyJWT.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"backend/requirements.txt\",\n      \"line\": 1,\n      \"message\": \"Unpinned or wildcard dependency 'alembic' (no constraint). Pin a minimum safe version.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"backend/src/main.py\",\n      \"line\": 1,\n      \"message\": \"No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS).\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"backend/Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_05_fastapi_ivan_borovets__fastapi_clean_example",
+    "stack": "fastapi",
+    "domain": "ivan-borovets/fastapi-clean-example",
+    "repo": "ivan-borovets/fastapi-clean-example",
+    "commit_sha": "d60ced71deeeaf129aa87192158899a941b3e629",
+    "stars": 605,
+    "title": "Real OSS: ivan-borovets/fastapi-clean-example",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "repository": "ivan-borovets/fastapi-clean-example",
+      "commit_sha": "d60ced71deee",
+      "files_scanned": 137,
+      "findings": [
+        {
+          "rule_id": "TDS-FASTAPI-005",
+          "severity": "HIGH",
+          "file": "src/app/inbound/http/users/grant_admin.py",
+          "line": 35,
+          "message": "Route `PUT /{user_id}/roles/admin/` (`grant_admin`) accesses a path-ID resource (user_id) with authentication only, without a visible ownership or admin authorization check (potential BOLA/IDOR gap)."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-002",
+          "severity": "MEDIUM",
+          "file": "src/app/main/run.py",
+          "line": 1,
+          "message": "No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-FASTAPI-005-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "grant_admin.py",
+            "tds-fastapi-005"
+          ],
+          [
+            "owner",
+            "403",
+            "forbidden",
+            "authorization",
+            "depends",
+            "admin"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FASTAPI-002-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "run.py",
+            "tds-fastapi-002"
+          ],
+          [
+            "x-content-type-options",
+            "x-frame-options",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `fastapi` repository (`ivan-borovets/fastapi-clean-example` @ `d60ced71deee`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"repository\": \"ivan-borovets/fastapi-clean-example\",\n  \"commit_sha\": \"d60ced71deee\",\n  \"files_scanned\": 137,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FASTAPI-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/app/inbound/http/users/grant_admin.py\",\n      \"line\": 35,\n      \"message\": \"Route `PUT /{user_id}/roles/admin/` (`grant_admin`) accesses a path-ID resource (user_id) with authentication only, without a visible ownership or admin authorization check (potential BOLA/IDOR gap).\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/app/main/run.py\",\n      \"line\": 1,\n      \"message\": \"No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_06_fastapi_thomasaitken__demo_fastapi_async_sql",
+    "stack": "fastapi",
+    "domain": "ThomasAitken/demo-fastapi-async-sqlalchemy",
+    "repo": "ThomasAitken/demo-fastapi-async-sqlalchemy",
+    "commit_sha": "1d5d5b1789944ab2d9659af94b60568a49fe62cc",
+    "stars": 220,
+    "title": "Real OSS: ThomasAitken/demo-fastapi-async-sqlalchemy",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "repository": "ThomasAitken/demo-fastapi-async-sqlalchemy",
+      "commit_sha": "1d5d5b178994",
+      "files_scanned": 17,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "backend/requirements.txt",
+          "line": 3,
+          "message": "Package 'fastapi' (==0.103.2) is below safe baseline 0.109.1: FastAPI < 0.109.1 is affected by ReDoS in multipart parsing."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-005",
+          "severity": "HIGH",
+          "file": "backend/app/api/routers/users.py",
+          "line": 18,
+          "message": "Route `GET /api/users/{user_id}` (`user_details`) accesses a path-ID resource (user_id) with authentication only, without a visible ownership or admin authorization check (potential BOLA/IDOR gap)."
+        },
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "backend/requirements.txt",
+          "line": 20,
+          "message": "Unpinned or wildcard dependency 'pydantic' (no constraint). Pin a minimum safe version."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-002",
+          "severity": "MEDIUM",
+          "file": "backend/app/main.py",
+          "line": 1,
+          "message": "No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-FASTAPI-005-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "users.py",
+            "tds-fastapi-005"
+          ],
+          [
+            "owner",
+            "403",
+            "forbidden",
+            "authorization",
+            "depends",
+            "admin"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FASTAPI-002-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "main.py",
+            "tds-fastapi-002"
+          ],
+          [
+            "x-content-type-options",
+            "x-frame-options",
+            "header",
+            "middleware"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `fastapi` repository (`ThomasAitken/demo-fastapi-async-sqlalchemy` @ `1d5d5b178994`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"repository\": \"ThomasAitken/demo-fastapi-async-sqlalchemy\",\n  \"commit_sha\": \"1d5d5b178994\",\n  \"files_scanned\": 17,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/requirements.txt\",\n      \"line\": 3,\n      \"message\": \"Package 'fastapi' (==0.103.2) is below safe baseline 0.109.1: FastAPI < 0.109.1 is affected by ReDoS in multipart parsing.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"backend/app/api/routers/users.py\",\n      \"line\": 18,\n      \"message\": \"Route `GET /api/users/{user_id}` (`user_details`) accesses a path-ID resource (user_id) with authentication only, without a visible ownership or admin authorization check (potential BOLA/IDOR gap).\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"backend/requirements.txt\",\n      \"line\": 20,\n      \"message\": \"Unpinned or wildcard dependency 'pydantic' (no constraint). Pin a minimum safe version.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"backend/app/main.py\",\n      \"line\": 1,\n      \"message\": \"No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_07_fastapi_tomasemilio__fastapi_boilerplate",
+    "stack": "fastapi",
+    "domain": "tomasemilio/FastAPI-Boilerplate",
+    "repo": "tomasemilio/FastAPI-Boilerplate",
+    "commit_sha": "e4e64cc99a416163e12be481e339e2711043e565",
+    "stars": 153,
+    "title": "Real OSS: tomasemilio/FastAPI-Boilerplate",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "fastapi",
+      "repository": "tomasemilio/FastAPI-Boilerplate",
+      "commit_sha": "e4e64cc99a41",
+      "files_scanned": 24,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "requirements.txt",
+          "line": 9,
+          "message": "Deprecated/insecure package 'python-jose': python-jose has unmaintained cryptography dependencies; prefer PyJWT."
+        },
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "Unpinned or wildcard dependency 'fastapi' (no constraint). Pin a minimum safe version."
+        },
+        {
+          "rule_id": "TDS-FASTAPI-002",
+          "severity": "MEDIUM",
+          "file": "app/__init__.py",
+          "line": 1,
+          "message": "No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS)."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FASTAPI-002-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "__init__.py",
+            "tds-fastapi-002"
+          ],
+          [
+            "x-content-type-options",
+            "x-frame-options",
+            "header",
+            "middleware"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-4",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `fastapi` repository (`tomasemilio/FastAPI-Boilerplate` @ `e4e64cc99a41`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"fastapi\",\n  \"repository\": \"tomasemilio/FastAPI-Boilerplate\",\n  \"commit_sha\": \"e4e64cc99a41\",\n  \"files_scanned\": 24,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"requirements.txt\",\n      \"line\": 9,\n      \"message\": \"Deprecated/insecure package 'python-jose': python-jose has unmaintained cryptography dependencies; prefer PyJWT.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"Unpinned or wildcard dependency 'fastapi' (no constraint). Pin a minimum safe version.\"\n    },\n    {\n      \"rule_id\": \"TDS-FASTAPI-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app/__init__.py\",\n      \"line\": 1,\n      \"message\": \"No baseline HTTP security headers middleware detected (X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, HSTS).\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_08_django_gothinkster__django_realworld_exampl",
+    "stack": "django",
+    "domain": "gothinkster/django-realworld-example-app",
+    "repo": "gothinkster/django-realworld-example-app",
+    "commit_sha": "29c9d42831fa0cfc5a4aa7561f674396eacf20a2",
+    "stars": 2800,
+    "title": "Real OSS: gothinkster/django-realworld-example-app",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "django",
+      "repository": "gothinkster/django-realworld-example-app",
+      "commit_sha": "29c9d42831fa",
+      "files_scanned": 44,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "Package 'Django' (==1.10.5) is below safe baseline 4.2.0: Django < 4.2 is end-of-life and lacks security patches."
+        },
+        {
+          "rule_id": "TDS-DJANGO-001",
+          "severity": "HIGH",
+          "file": "conduit/settings.py",
+          "line": 26,
+          "message": "DEBUG = True detected. Disable DEBUG in production settings."
+        },
+        {
+          "rule_id": "TDS-DJANGO-003",
+          "severity": "HIGH",
+          "file": "conduit/apps/articles/views.py",
+          "line": 196,
+          "message": "DRF view `TagListAPIView` explicitly sets AllowAny in permission_classes. Verify intention."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "conduit/settings.py",
+          "line": 1,
+          "message": "Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-DJANGO-001-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-001"
+          ],
+          [
+            "debug",
+            "false",
+            "allowed_hosts",
+            "production"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-DJANGO-003-3",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "views.py",
+            "tds-django-003"
+          ],
+          [
+            "allowany",
+            "isauthenticated",
+            "permission_classes",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DJANGO-004-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "httponly",
+            "cookie",
+            "secure_ssl_redirect",
+            "samesite",
+            "csrf"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `django` repository (`gothinkster/django-realworld-example-app` @ `29c9d42831fa`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"repository\": \"gothinkster/django-realworld-example-app\",\n  \"commit_sha\": \"29c9d42831fa\",\n  \"files_scanned\": 44,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"Package 'Django' (==1.10.5) is below safe baseline 4.2.0: Django < 4.2 is end-of-life and lacks security patches.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"conduit/settings.py\",\n      \"line\": 26,\n      \"message\": \"DEBUG = True detected. Disable DEBUG in production settings.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"conduit/apps/articles/views.py\",\n      \"line\": 196,\n      \"message\": \"DRF view `TagListAPIView` explicitly sets AllowAny in permission_classes. Verify intention.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"conduit/settings.py\",\n      \"line\": 1,\n      \"message\": \"Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_09_django_encode__django_rest_framework",
+    "stack": "django",
+    "domain": "encode/django-rest-framework",
+    "repo": "encode/django-rest-framework",
+    "commit_sha": "27f065027364f8ad751af7c67c21aa4686bdc272",
+    "stars": 30301,
+    "title": "Real OSS: encode/django-rest-framework",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "django",
+      "repository": "encode/django-rest-framework",
+      "commit_sha": "27f065027364",
+      "files_scanned": 74,
+      "findings": [
+        {
+          "rule_id": "TDS-DJANGO-002",
+          "severity": "HIGH",
+          "file": "rest_framework/templatetags/rest_framework.py",
+          "line": 44,
+          "message": "mark_safe() bypasses Django HTML autoescaping. Prefer format_html() with parameters."
+        },
+        {
+          "rule_id": "TDS-DJANGO-005",
+          "severity": "HIGH",
+          "file": "rest_framework/serializers.py",
+          "line": 1377,
+          "message": "Serializer sets fields = '__all__'. Use an explicit field allowlist to prevent leaking sensitive columns."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "rest_framework/settings.py",
+          "line": 1,
+          "message": "Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "pyproject.toml",
+          "line": 1,
+          "message": "python manifest 'pyproject.toml' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DJANGO-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "rest_framework.py",
+            "tds-django-002"
+          ],
+          [
+            "mark_safe",
+            "format_html",
+            "escape",
+            "parameter",
+            "params",
+            "orm"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-DJANGO-005-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "serializers.py",
+            "tds-django-005"
+          ],
+          [
+            "__all__",
+            "explicit",
+            "fields",
+            "allowlist",
+            "serializer"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DJANGO-004-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "httponly",
+            "cookie",
+            "secure_ssl_redirect",
+            "samesite",
+            "csrf"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-4",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "pyproject.toml",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `django` repository (`encode/django-rest-framework` @ `27f065027364`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"repository\": \"encode/django-rest-framework\",\n  \"commit_sha\": \"27f065027364\",\n  \"files_scanned\": 74,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DJANGO-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"rest_framework/templatetags/rest_framework.py\",\n      \"line\": 44,\n      \"message\": \"mark_safe() bypasses Django HTML autoescaping. Prefer format_html() with parameters.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"rest_framework/serializers.py\",\n      \"line\": 1377,\n      \"message\": \"Serializer sets fields = '__all__'. Use an explicit field allowlist to prevent leaking sensitive columns.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"rest_framework/settings.py\",\n      \"line\": 1,\n      \"message\": \"Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"pyproject.toml\",\n      \"line\": 1,\n      \"message\": \"python manifest 'pyproject.toml' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_10_django_django_json_api__django_rest_framewo",
+    "stack": "django",
+    "domain": "django-json-api/django-rest-framework-json-api",
+    "repo": "django-json-api/django-rest-framework-json-api",
+    "commit_sha": "40d02a8e853c3175119bfbccf9e6d496b89deb57",
+    "stars": 1254,
+    "title": "Real OSS: django-json-api/django-rest-framework-json-api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "django",
+      "repository": "django-json-api/django-rest-framework-json-api",
+      "commit_sha": "40d02a8e853c",
+      "files_scanned": 51,
+      "findings": [
+        {
+          "rule_id": "TDS-DJANGO-001",
+          "severity": "HIGH",
+          "file": "example/settings/dev.py",
+          "line": 4,
+          "message": "DEBUG = True detected. Disable DEBUG in production settings."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "rest_framework_json_api/settings.py",
+          "line": 1,
+          "message": "Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DJANGO-001-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "dev.py",
+            "tds-django-001"
+          ],
+          [
+            "debug",
+            "false",
+            "allowed_hosts",
+            "production"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DJANGO-004-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-004"
+          ],
+          [
+            "httponly",
+            "cookie",
+            "secure_ssl_redirect",
+            "samesite",
+            "csrf"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-3",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `django` repository (`django-json-api/django-rest-framework-json-api` @ `40d02a8e853c`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"repository\": \"django-json-api/django-rest-framework-json-api\",\n  \"commit_sha\": \"40d02a8e853c\",\n  \"files_scanned\": 51,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DJANGO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"example/settings/dev.py\",\n      \"line\": 4,\n      \"message\": \"DEBUG = True detected. Disable DEBUG in production settings.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"rest_framework_json_api/settings.py\",\n      \"line\": 1,\n      \"message\": \"Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_11_django_kevinastone__django_api_rest_and_ang",
+    "stack": "django",
+    "domain": "kevinastone/django-api-rest-and-angular",
+    "repo": "kevinastone/django-api-rest-and-angular",
+    "commit_sha": "74501d9953186b0c02afdcaf917fbd64266c1b83",
+    "stars": 792,
+    "title": "Real OSS: kevinastone/django-api-rest-and-angular",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "django",
+      "repository": "kevinastone/django-api-rest-and-angular",
+      "commit_sha": "74501d995318",
+      "files_scanned": 22,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "Package 'Django' (>=2.0) is below safe baseline 4.2.0: Django < 4.2 is end-of-life and lacks security patches."
+        },
+        {
+          "rule_id": "TDS-DJANGO-001",
+          "severity": "HIGH",
+          "file": "example/settings.py",
+          "line": 3,
+          "message": "DEBUG = True detected. Disable DEBUG in production settings."
+        },
+        {
+          "rule_id": "TDS-DJANGO-003",
+          "severity": "HIGH",
+          "file": "example/api/api.py",
+          "line": 15,
+          "message": "DRF view `UserList` explicitly sets AllowAny in permission_classes. Verify intention."
+        },
+        {
+          "rule_id": "TDS-DJANGO-005",
+          "severity": "HIGH",
+          "file": "example/api/serializers.py",
+          "line": 26,
+          "message": "Serializer sets fields = '__all__'. Use an explicit field allowlist to prevent leaking sensitive columns."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-DJANGO-001-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "settings.py",
+            "tds-django-001"
+          ],
+          [
+            "debug",
+            "false",
+            "allowed_hosts",
+            "production"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-DJANGO-003-3",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "api.py",
+            "tds-django-003"
+          ],
+          [
+            "allowany",
+            "isauthenticated",
+            "permission_classes",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-DJANGO-005-4",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "serializers.py",
+            "tds-django-005"
+          ],
+          [
+            "__all__",
+            "explicit",
+            "fields",
+            "allowlist",
+            "serializer"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `django` repository (`kevinastone/django-api-rest-and-angular` @ `74501d995318`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"repository\": \"kevinastone/django-api-rest-and-angular\",\n  \"commit_sha\": \"74501d995318\",\n  \"files_scanned\": 22,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"Package 'Django' (>=2.0) is below safe baseline 4.2.0: Django < 4.2 is end-of-life and lacks security patches.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"example/settings.py\",\n      \"line\": 3,\n      \"message\": \"DEBUG = True detected. Disable DEBUG in production settings.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"example/api/api.py\",\n      \"line\": 15,\n      \"message\": \"DRF view `UserList` explicitly sets AllowAny in permission_classes. Verify intention.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"example/api/serializers.py\",\n      \"line\": 26,\n      \"message\": \"Serializer sets fields = '__all__'. Use an explicit field allowlist to prevent leaking sensitive columns.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_12_django_rackerlabs__scantron",
+    "stack": "django",
+    "domain": "rackerlabs/scantron",
+    "repo": "rackerlabs/scantron",
+    "commit_sha": "175f93c501780f09befb7127028a141b1e5a1b3f",
+    "stars": 757,
+    "title": "Real OSS: rackerlabs/scantron",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "django",
+      "repository": "rackerlabs/scantron",
+      "commit_sha": "175f93c50178",
+      "files_scanned": 51,
+      "findings": [
+        {
+          "rule_id": "TDS-DJANGO-001",
+          "severity": "HIGH",
+          "file": "console/config/settings/local.py",
+          "line": 13,
+          "message": "DEBUG = True detected. Disable DEBUG in production settings."
+        },
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "engine/requirements.txt",
+          "line": 2,
+          "message": "Unpinned or wildcard dependency 'ipython' (no constraint). Pin a minimum safe version."
+        },
+        {
+          "rule_id": "TDS-DJANGO-004",
+          "severity": "MEDIUM",
+          "file": "console/config/settings/production.py",
+          "line": 1,
+          "message": "Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "scantron_api_client/scantron_api_client.py",
+          "line": 164,
+          "message": "High-entropy hardcoded credential assigned to 'secrets_file_location'. Load from environment or vault."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DJANGO-001-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "local.py",
+            "tds-django-001"
+          ],
+          [
+            "debug",
+            "false",
+            "allowed_hosts",
+            "production"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DJANGO-004-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "production.py",
+            "tds-django-004"
+          ],
+          [
+            "httponly",
+            "cookie",
+            "secure_ssl_redirect",
+            "samesite",
+            "csrf"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SECRET-004-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "scantron_api_client.py",
+            "tds-secret-004"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "getenv",
+            "environ"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `django` repository (`rackerlabs/scantron` @ `175f93c50178`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"repository\": \"rackerlabs/scantron\",\n  \"commit_sha\": \"175f93c50178\",\n  \"files_scanned\": 51,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DJANGO-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"console/config/settings/local.py\",\n      \"line\": 13,\n      \"message\": \"DEBUG = True detected. Disable DEBUG in production settings.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"engine/requirements.txt\",\n      \"line\": 2,\n      \"message\": \"Unpinned or wildcard dependency 'ipython' (no constraint). Pin a minimum safe version.\"\n    },\n    {\n      \"rule_id\": \"TDS-DJANGO-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"console/config/settings/production.py\",\n      \"line\": 1,\n      \"message\": \"Django settings lack explicit SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY / SECURE_SSL_REDIRECT hardening.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"scantron_api_client/scantron_api_client.py\",\n      \"line\": 164,\n      \"message\": \"High-entropy hardcoded credential assigned to 'secrets_file_location'. Load from environment or vault.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_13_django_florimondmanca__djangorestframework_",
+    "stack": "django",
+    "domain": "florimondmanca/djangorestframework-api-key",
+    "repo": "florimondmanca/djangorestframework-api-key",
+    "commit_sha": "02f68e85d2e51f8a2049cb15ee4d5466d38cf1db",
+    "stars": 746,
+    "title": "Real OSS: florimondmanca/djangorestframework-api-key",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "django",
+      "repository": "florimondmanca/djangorestframework-api-key",
+      "commit_sha": "02f68e85d2e5",
+      "files_scanned": 31,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "pyproject.toml",
+          "line": 33,
+          "message": "Unpinned or wildcard dependency 'packaging' (no constraint). Pin a minimum safe version."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "pyproject.toml",
+          "line": 1,
+          "message": "python manifest 'pyproject.toml' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-1",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "pyproject.toml",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-2",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "pyproject.toml",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `django` repository (`florimondmanca/djangorestframework-api-key` @ `02f68e85d2e5`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"django\",\n  \"repository\": \"florimondmanca/djangorestframework-api-key\",\n  \"commit_sha\": \"02f68e85d2e5\",\n  \"files_scanned\": 31,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"pyproject.toml\",\n      \"line\": 33,\n      \"message\": \"Unpinned or wildcard dependency 'packaging' (no constraint). Pin a minimum safe version.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"pyproject.toml\",\n      \"line\": 1,\n      \"message\": \"python manifest 'pyproject.toml' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_14_flask_pyeve__eve_sqlalchemy",
+    "stack": "flask",
+    "domain": "pyeve/eve-sqlalchemy",
+    "repo": "pyeve/eve-sqlalchemy",
+    "commit_sha": "0d5fda3d4739115be84a9bcecdb141f09265a397",
+    "stars": 236,
+    "title": "Real OSS: pyeve/eve-sqlalchemy",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "flask",
+      "repository": "pyeve/eve-sqlalchemy",
+      "commit_sha": "0d5fda3d4739",
+      "files_scanned": 43,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-001",
+          "severity": "HIGH",
+          "file": "eve_sqlalchemy/examples/foreign_primary_key/app.py",
+          "line": 20,
+          "message": "Flask debug=True enabled. Disable interactive debugger in non-local environments."
+        },
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "requirements.txt",
+          "line": 7,
+          "message": "Unpinned or wildcard dependency 'alabaster' (no constraint). Pin a minimum safe version."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "setup.py",
+          "line": 1,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-FLASK-001-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-001"
+          ],
+          [
+            "debug",
+            "false",
+            "wsgi",
+            "gunicorn",
+            "debugger"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FLASK-003-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "setup.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite",
+            "cookie"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-4",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `flask` repository (`pyeve/eve-sqlalchemy` @ `0d5fda3d4739`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"repository\": \"pyeve/eve-sqlalchemy\",\n  \"commit_sha\": \"0d5fda3d4739\",\n  \"files_scanned\": 43,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"eve_sqlalchemy/examples/foreign_primary_key/app.py\",\n      \"line\": 20,\n      \"message\": \"Flask debug=True enabled. Disable interactive debugger in non-local environments.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"requirements.txt\",\n      \"line\": 7,\n      \"message\": \"Unpinned or wildcard dependency 'alabaster' (no constraint). Pin a minimum safe version.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"setup.py\",\n      \"line\": 1,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_15_flask_dtiesling__flask_muck",
+    "stack": "flask",
+    "domain": "dtiesling/flask-muck",
+    "repo": "dtiesling/flask-muck",
+    "commit_sha": "860f2960f494c4e5d02af82c646c92410e75ae8a",
+    "stars": 177,
+    "title": "Real OSS: dtiesling/flask-muck",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "flask",
+      "repository": "dtiesling/flask-muck",
+      "commit_sha": "860f2960f494",
+      "files_scanned": 13,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "pyproject.toml",
+          "line": 11,
+          "message": "Package 'Flask' (>= 1.4.0) is below safe baseline 2.3.2: Flask < 2.3.2 has session cookie caching disclosure (CVE-2023-30861)."
+        },
+        {
+          "rule_id": "TDS-FLASK-001",
+          "severity": "HIGH",
+          "file": "examples/00_quickstart/app.py",
+          "line": 67,
+          "message": "Flask debug=True enabled. Disable interactive debugger in non-local environments."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "src/flask_muck/views.py",
+          "line": 1,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "pyproject.toml",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-FLASK-001-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-001"
+          ],
+          [
+            "debug",
+            "false",
+            "wsgi",
+            "gunicorn",
+            "debugger"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FLASK-003-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "views.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite",
+            "cookie"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `flask` repository (`dtiesling/flask-muck` @ `860f2960f494`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"repository\": \"dtiesling/flask-muck\",\n  \"commit_sha\": \"860f2960f494\",\n  \"files_scanned\": 13,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"pyproject.toml\",\n      \"line\": 11,\n      \"message\": \"Package 'Flask' (>= 1.4.0) is below safe baseline 2.3.2: Flask < 2.3.2 has session cookie caching disclosure (CVE-2023-30861).\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"examples/00_quickstart/app.py\",\n      \"line\": 67,\n      \"message\": \"Flask debug=True enabled. Disable interactive debugger in non-local environments.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/flask_muck/views.py\",\n      \"line\": 1,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_16_flask_bradtraversy__flask_sqlalchemy_rest",
+    "stack": "flask",
+    "domain": "bradtraversy/flask_sqlalchemy_rest",
+    "repo": "bradtraversy/flask_sqlalchemy_rest",
+    "commit_sha": "8e5ef5005b3085b9cbdda729261a41239136ccd7",
+    "stars": 172,
+    "title": "Real OSS: bradtraversy/flask_sqlalchemy_rest",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "flask",
+      "repository": "bradtraversy/flask_sqlalchemy_rest",
+      "commit_sha": "8e5ef5005b30",
+      "files_scanned": 1,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-001",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 98,
+          "message": "Flask debug=True enabled. Disable interactive debugger in non-local environments."
+        },
+        {
+          "rule_id": "TDS-FLASK-004",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 63,
+          "message": "Flask parameterized route `GET /product/<id>` lacks @login_required/@jwt_required."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "app.py",
+          "line": 1,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-FLASK-001-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-001"
+          ],
+          [
+            "debug",
+            "false",
+            "wsgi",
+            "gunicorn",
+            "debugger"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-FLASK-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-004"
+          ],
+          [
+            "login_required",
+            "jwt_required",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FLASK-003-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite",
+            "cookie"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `flask` repository (`bradtraversy/flask_sqlalchemy_rest` @ `8e5ef5005b30`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"repository\": \"bradtraversy/flask_sqlalchemy_rest\",\n  \"commit_sha\": \"8e5ef5005b30\",\n  \"files_scanned\": 1,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app.py\",\n      \"line\": 98,\n      \"message\": \"Flask debug=True enabled. Disable interactive debugger in non-local environments.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app.py\",\n      \"line\": 63,\n      \"message\": \"Flask parameterized route `GET /product/<id>` lacks @login_required/@jwt_required.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"app.py\",\n      \"line\": 1,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_17_flask_graup__flask_restless_security",
+    "stack": "flask",
+    "domain": "graup/flask-restless-security",
+    "repo": "graup/flask-restless-security",
+    "commit_sha": "084b7c8b1944260a021b4c6bf0344290432efb48",
+    "stars": 155,
+    "title": "Real OSS: graup/flask-restless-security",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "flask",
+      "repository": "graup/flask-restless-security",
+      "commit_sha": "084b7c8b1944",
+      "files_scanned": 8,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-001",
+          "severity": "HIGH",
+          "file": "config.py",
+          "line": 27,
+          "message": "Flask debug=True enabled. Disable interactive debugger in non-local environments."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "test.py",
+          "line": 1,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-FLASK-001-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-001"
+          ],
+          [
+            "debug",
+            "false",
+            "wsgi",
+            "gunicorn",
+            "debugger"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FLASK-003-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "test.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite",
+            "cookie"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-3",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `flask` repository (`graup/flask-restless-security` @ `084b7c8b1944`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"repository\": \"graup/flask-restless-security\",\n  \"commit_sha\": \"084b7c8b1944\",\n  \"files_scanned\": 8,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"config.py\",\n      \"line\": 27,\n      \"message\": \"Flask debug=True enabled. Disable interactive debugger in non-local environments.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"test.py\",\n      \"line\": 1,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_18_flask_mmautner__simple_api",
+    "stack": "flask",
+    "domain": "mmautner/simple_api",
+    "repo": "mmautner/simple_api",
+    "commit_sha": "17067fe3113a746e0a5044af88f5777d6e50c999",
+    "stars": 147,
+    "title": "Real OSS: mmautner/simple_api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "flask",
+      "repository": "mmautner/simple_api",
+      "commit_sha": "17067fe3113a",
+      "files_scanned": 5,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-001",
+          "severity": "HIGH",
+          "file": "app.py",
+          "line": 16,
+          "message": "Flask debug=True enabled. Disable interactive debugger in non-local environments."
+        },
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "Unpinned or wildcard dependency 'flask' (no constraint). Pin a minimum safe version."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "resources.py",
+          "line": 1,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "requirements.txt",
+          "line": 1,
+          "message": "python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-FLASK-001-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.py",
+            "tds-flask-001"
+          ],
+          [
+            "debug",
+            "false",
+            "wsgi",
+            "gunicorn",
+            "debugger"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FLASK-003-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "resources.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite",
+            "cookie"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-4",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "requirements.txt",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `flask` repository (`mmautner/simple_api` @ `17067fe3113a`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"repository\": \"mmautner/simple_api\",\n  \"commit_sha\": \"17067fe3113a\",\n  \"files_scanned\": 5,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"app.py\",\n      \"line\": 16,\n      \"message\": \"Flask debug=True enabled. Disable interactive debugger in non-local environments.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"Unpinned or wildcard dependency 'flask' (no constraint). Pin a minimum safe version.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"resources.py\",\n      \"line\": 1,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"requirements.txt\",\n      \"line\": 1,\n      \"message\": \"python manifest 'requirements.txt' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_19_flask_a_luna__flask_api_tutorial",
+    "stack": "flask",
+    "domain": "a-luna/flask-api-tutorial",
+    "repo": "a-luna/flask-api-tutorial",
+    "commit_sha": "7a1fbf2e3d0c32bbb970e5ab86cfab6d6ff75a11",
+    "stars": 74,
+    "title": "Real OSS: a-luna/flask-api-tutorial",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "flask",
+      "repository": "a-luna/flask-api-tutorial",
+      "commit_sha": "7a1fbf2e3d0c",
+      "files_scanned": 22,
+      "findings": [
+        {
+          "rule_id": "TDS-FLASK-004",
+          "severity": "HIGH",
+          "file": "src/flask_api_tutorial/api/widgets/endpoints.py",
+          "line": 58,
+          "message": "Flask parameterized route `GET /<name>` lacks @login_required/@jwt_required."
+        },
+        {
+          "rule_id": "TDS-FLASK-003",
+          "severity": "MEDIUM",
+          "file": "src/flask_api_tutorial/config.py",
+          "line": 1,
+          "message": "Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "pyproject.toml",
+          "line": 1,
+          "message": "python manifest 'pyproject.toml' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-FLASK-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "endpoints.py",
+            "tds-flask-004"
+          ],
+          [
+            "login_required",
+            "jwt_required",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-FLASK-003-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "config.py",
+            "tds-flask-003"
+          ],
+          [
+            "session_cookie_httponly",
+            "session_cookie_secure",
+            "samesite",
+            "cookie"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-3",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "pyproject.toml",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `flask` repository (`a-luna/flask-api-tutorial` @ `7a1fbf2e3d0c`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"flask\",\n  \"repository\": \"a-luna/flask-api-tutorial\",\n  \"commit_sha\": \"7a1fbf2e3d0c\",\n  \"files_scanned\": 22,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-FLASK-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/flask_api_tutorial/api/widgets/endpoints.py\",\n      \"line\": 58,\n      \"message\": \"Flask parameterized route `GET /<name>` lacks @login_required/@jwt_required.\"\n    },\n    {\n      \"rule_id\": \"TDS-FLASK-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/flask_api_tutorial/config.py\",\n      \"line\": 1,\n      \"message\": \"Missing SESSION_COOKIE_HTTPONLY=True or SESSION_COOKIE_SECURE=True hardening.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"pyproject.toml\",\n      \"line\": 1,\n      \"message\": \"python manifest 'pyproject.toml' found without a reproducible lockfile (pdm.lock, pipfile.lock, poetry.lock, requirements.lock, uv.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_20_express_nestjs_lujakob__nestjs_realworld_example_ap",
+    "stack": "express_nestjs",
+    "domain": "lujakob/nestjs-realworld-example-app",
+    "repo": "lujakob/nestjs-realworld-example-app",
+    "commit_sha": "c1c2cc4e448b279ff083272df1ac50d20c3304fa",
+    "stars": 3500,
+    "title": "Real OSS: lujakob/nestjs-realworld-example-app",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "repository": "lujakob/nestjs-realworld-example-app",
+      "commit_sha": "c1c2cc4e448b",
+      "files_scanned": 35,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 39,
+          "message": "Package 'jsonwebtoken' (^8.5.1) is below safe baseline 9.0.0: jsonwebtoken < 9.0 has insecure default/verification CVEs."
+        },
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/article/article.controller.ts",
+          "line": 38,
+          "message": "NestJS parameterized route `GET /articles/:slug` lacks @UseGuards/@Roles or NestModule AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "src/user/user.controller.ts",
+          "line": 1,
+          "message": "Express application does not apply helmet() HTTP security headers middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-JS-005-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "article.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-JS-003-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "user.controller.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware",
+            "x-content-type-options"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `express_nestjs` repository (`lujakob/nestjs-realworld-example-app` @ `c1c2cc4e448b`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"repository\": \"lujakob/nestjs-realworld-example-app\",\n  \"commit_sha\": \"c1c2cc4e448b\",\n  \"files_scanned\": 35,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 39,\n      \"message\": \"Package 'jsonwebtoken' (^8.5.1) is below safe baseline 9.0.0: jsonwebtoken < 9.0 has insecure default/verification CVEs.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/article/article.controller.ts\",\n      \"line\": 38,\n      \"message\": \"NestJS parameterized route `GET /articles/:slug` lacks @UseGuards/@Roles or NestModule AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/user/user.controller.ts\",\n      \"line\": 1,\n      \"message\": \"Express application does not apply helmet() HTTP security headers middleware.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_21_express_nestjs_nestjs__nest",
+    "stack": "express_nestjs",
+    "domain": "nestjs/nest",
+    "repo": "nestjs/nest",
+    "commit_sha": "61580e2bd747fe8af8679443c27d856863701d25",
+    "stars": 77228,
+    "title": "Real OSS: nestjs/nest",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "repository": "nestjs/nest",
+      "commit_sha": "61580e2bd747",
+      "files_scanned": 1613,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "integration/hello-world/e2e/middleware-run-match-route.ts",
+          "line": 29,
+          "message": "NestJS parameterized route `GET /:id` lacks @UseGuards/@Roles or NestModule AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "tools/benchmarks/src/frameworks/express.ts",
+          "line": 1,
+          "message": "Express application does not apply helmet() HTTP security headers middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-JS-005-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "middleware-run-match-route.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-JS-003-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "express.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware",
+            "x-content-type-options"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `express_nestjs` repository (`nestjs/nest` @ `61580e2bd747`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"repository\": \"nestjs/nest\",\n  \"commit_sha\": \"61580e2bd747\",\n  \"files_scanned\": 1613,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"integration/hello-world/e2e/middleware-run-match-route.ts\",\n      \"line\": 29,\n      \"message\": \"NestJS parameterized route `GET /:id` lacks @UseGuards/@Roles or NestModule AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"tools/benchmarks/src/frameworks/express.ts\",\n      \"line\": 1,\n      \"message\": \"Express application does not apply helmet() HTTP security headers middleware.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_22_express_nestjs_amplication__amplication",
+    "stack": "express_nestjs",
+    "domain": "amplication/amplication",
+    "repo": "amplication/amplication",
+    "commit_sha": "7656495d27f0dceff89657590c3f14149e45c7a6",
+    "stars": 16005,
+    "title": "Real OSS: amplication/amplication",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "repository": "amplication/amplication",
+      "commit_sha": "7656495d27f0",
+      "files_scanned": 2262,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 111,
+          "message": "Package 'express' (^4.18.1) is below safe baseline 4.19.0: Express < 4.19 has open-redirect vulnerabilities (CVE-2024-29041)."
+        },
+        {
+          "rule_id": "TDS-JS-002",
+          "severity": "HIGH",
+          "file": "scripts/publish.mjs",
+          "line": 61,
+          "message": "Dangerous dynamic execution (eval / new Function / interpolated shell exec) detected."
+        },
+        {
+          "rule_id": "TDS-SECRET-003",
+          "severity": "HIGH",
+          "file": "packages/amplication-server/migration-scripts/add-entity-custom-actions.ts",
+          "line": 369,
+          "message": "Hardcoded password inside database/broker connection URI detected. Use env vars."
+        },
+        {
+          "rule_id": "TDS-DEP-001",
+          "severity": "MEDIUM",
+          "file": "packages/data-service-generator/package.json",
+          "line": 9,
+          "message": "Unpinned or wildcard dependency '@amplication/code-gen-types' (*). Pin a minimum safe version."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-JS-002-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "publish.mjs",
+            "tds-js-002"
+          ],
+          [
+            "eval",
+            "remove",
+            "parser",
+            "allowlist",
+            "sanitiz"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SECRET-003-3",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "add-entity-custom-actions.ts",
+            "tds-secret-003"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "remove"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-DEP-001-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-001"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "baseline",
+            "cve"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `express_nestjs` repository (`amplication/amplication` @ `7656495d27f0`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"repository\": \"amplication/amplication\",\n  \"commit_sha\": \"7656495d27f0\",\n  \"files_scanned\": 2262,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 111,\n      \"message\": \"Package 'express' (^4.18.1) is below safe baseline 4.19.0: Express < 4.19 has open-redirect vulnerabilities (CVE-2024-29041).\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"scripts/publish.mjs\",\n      \"line\": 61,\n      \"message\": \"Dangerous dynamic execution (eval / new Function / interpolated shell exec) detected.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"packages/amplication-server/migration-scripts/add-entity-custom-actions.ts\",\n      \"line\": 369,\n      \"message\": \"Hardcoded password inside database/broker connection URI detected. Use env vars.\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"packages/data-service-generator/package.json\",\n      \"line\": 9,\n      \"message\": \"Unpinned or wildcard dependency '@amplication/code-gen-types' (*). Pin a minimum safe version.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_23_express_nestjs_notiz_dev__nestjs_prisma_starter",
+    "stack": "express_nestjs",
+    "domain": "notiz-dev/nestjs-prisma-starter",
+    "repo": "notiz-dev/nestjs-prisma-starter",
+    "commit_sha": "225e5a906865df237a681c1ad228a3ecf2909326",
+    "stars": 2540,
+    "title": "Real OSS: notiz-dev/nestjs-prisma-starter",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "repository": "notiz-dev/nestjs-prisma-starter",
+      "commit_sha": "225e5a906865",
+      "files_scanned": 40,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/app.controller.ts",
+          "line": 13,
+          "message": "NestJS parameterized route `GET /hello/:name` lacks @UseGuards/@Roles or NestModule AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-JS-005-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "app.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `express_nestjs` repository (`notiz-dev/nestjs-prisma-starter` @ `225e5a906865`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"repository\": \"notiz-dev/nestjs-prisma-starter\",\n  \"commit_sha\": \"225e5a906865\",\n  \"files_scanned\": 40,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/app.controller.ts\",\n      \"line\": 13,\n      \"message\": \"NestJS parameterized route `GET /hello/:name` lacks @UseGuards/@Roles or NestModule AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_24_express_nestjs_buqiyuan__nest_admin",
+    "stack": "express_nestjs",
+    "domain": "buqiyuan/nest-admin",
+    "repo": "buqiyuan/nest-admin",
+    "commit_sha": "5b549e540d52d04f08d26ded192a455a8e4c058d",
+    "stars": 2294,
+    "title": "Real OSS: buqiyuan/nest-admin",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "repository": "buqiyuan/nest-admin",
+      "commit_sha": "5b549e540d52",
+      "files_scanned": 235,
+      "findings": [
+        {
+          "rule_id": "TDS-JS-004",
+          "severity": "HIGH",
+          "file": "src/main.ts",
+          "line": 47,
+          "message": "CORS enables credentials: true with wildcard origin '*'. Restrict origins explicitly."
+        },
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/helper/crud/crud.factory.ts",
+          "line": 59,
+          "message": "NestJS parameterized route `GET /:id` lacks @UseGuards/@Roles or NestModule AuthMiddleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "src/constants/cache.constant.ts",
+          "line": 6,
+          "message": "High-entropy hardcoded credential assigned to 'AUTH_PASSWORD_V_PREFIX'. Load from environment or vault."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-JS-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.ts",
+            "tds-js-004"
+          ],
+          [
+            "origin",
+            "allowlist",
+            "wildcard",
+            "cors",
+            "explicit"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-JS-005-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "crud.factory.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SECRET-004-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "cache.constant.ts",
+            "tds-secret-004"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "getenv",
+            "environ"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `express_nestjs` repository (`buqiyuan/nest-admin` @ `5b549e540d52`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"repository\": \"buqiyuan/nest-admin\",\n  \"commit_sha\": \"5b549e540d52\",\n  \"files_scanned\": 235,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-JS-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main.ts\",\n      \"line\": 47,\n      \"message\": \"CORS enables credentials: true with wildcard origin '*'. Restrict origins explicitly.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/helper/crud/crud.factory.ts\",\n      \"line\": 59,\n      \"message\": \"NestJS parameterized route `GET /:id` lacks @UseGuards/@Roles or NestModule AuthMiddleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/constants/cache.constant.ts\",\n      \"line\": 6,\n      \"message\": \"High-entropy hardcoded credential assigned to 'AUTH_PASSWORD_V_PREFIX'. Load from environment or vault.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_25_express_nestjs_samchon__nestia",
+    "stack": "express_nestjs",
+    "domain": "samchon/nestia",
+    "repo": "samchon/nestia",
+    "commit_sha": "2cfb4f471b8ff3a99f0059e4fe6b02cb1d56efd2",
+    "stars": 2183,
+    "title": "Real OSS: samchon/nestia",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "repository": "samchon/nestia",
+      "commit_sha": "2cfb4f471b8f",
+      "files_scanned": 729,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "benchmark/package.json",
+          "line": 38,
+          "message": "Package 'express' (^4.18.2) is below safe baseline 4.19.0: Express < 4.19 has open-redirect vulnerabilities (CVE-2024-29041)."
+        },
+        {
+          "rule_id": "TDS-JS-002",
+          "severity": "HIGH",
+          "file": "packages/sdk/src/executable/internal/NestiaConfigLoader.ts",
+          "line": 348,
+          "message": "Dangerous dynamic execution (eval / new Function / interpolated shell exec) detected."
+        },
+        {
+          "rule_id": "TDS-JS-003",
+          "severity": "MEDIUM",
+          "file": "packages/core/src/decorators/internal/route_error.ts",
+          "line": 1,
+          "message": "Express application does not apply helmet() HTTP security headers middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-JS-002-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "nestiaconfigloader.ts",
+            "tds-js-002"
+          ],
+          [
+            "eval",
+            "remove",
+            "parser",
+            "allowlist",
+            "sanitiz"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-JS-003-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "route_error.ts",
+            "tds-js-003"
+          ],
+          [
+            "helmet",
+            "header",
+            "middleware",
+            "x-content-type-options"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `express_nestjs` repository (`samchon/nestia` @ `2cfb4f471b8f`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"repository\": \"samchon/nestia\",\n  \"commit_sha\": \"2cfb4f471b8f\",\n  \"files_scanned\": 729,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"benchmark/package.json\",\n      \"line\": 38,\n      \"message\": \"Package 'express' (^4.18.2) is below safe baseline 4.19.0: Express < 4.19 has open-redirect vulnerabilities (CVE-2024-29041).\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"packages/sdk/src/executable/internal/NestiaConfigLoader.ts\",\n      \"line\": 348,\n      \"message\": \"Dangerous dynamic execution (eval / new Function / interpolated shell exec) detected.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-003\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"packages/core/src/decorators/internal/route_error.ts\",\n      \"line\": 1,\n      \"message\": \"Express application does not apply helmet() HTTP security headers middleware.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_26_express_nestjs_surmon_china__nodepress",
+    "stack": "express_nestjs",
+    "domain": "surmon-china/nodepress",
+    "repo": "surmon-china/nodepress",
+    "commit_sha": "56ed59f3fec216ff9f82a54c00a9dc25f134f71c",
+    "stars": 1520,
+    "title": "Real OSS: surmon-china/nodepress",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "express_nestjs",
+      "repository": "surmon-china/nodepress",
+      "commit_sha": "56ed59f3fec2",
+      "files_scanned": 166,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 56,
+          "message": "Package 'lodash' (^4.x) is below safe baseline 4.17.21: lodash < 4.17.21 has prototype pollution & command injection CVEs."
+        },
+        {
+          "rule_id": "TDS-JS-005",
+          "severity": "HIGH",
+          "file": "src/modules/account/account.controller.ts",
+          "line": 51,
+          "message": "NestJS parameterized route `DELETE /account/identities/:provider` lacks @UseGuards/@Roles or NestModule AuthMiddleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-JS-005-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "account.controller.ts",
+            "tds-js-005"
+          ],
+          [
+            "useguards",
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "guard"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `express_nestjs` repository (`surmon-china/nodepress` @ `56ed59f3fec2`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"express_nestjs\",\n  \"repository\": \"surmon-china/nodepress\",\n  \"commit_sha\": \"56ed59f3fec2\",\n  \"files_scanned\": 166,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 56,\n      \"message\": \"Package 'lodash' (^4.x) is below safe baseline 4.17.21: lodash < 4.17.21 has prototype pollution & command injection CVEs.\"\n    },\n    {\n      \"rule_id\": \"TDS-JS-005\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/modules/account/account.controller.ts\",\n      \"line\": 51,\n      \"message\": \"NestJS parameterized route `DELETE /account/identities/:provider` lacks @UseGuards/@Roles or NestModule AuthMiddleware.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_27_nextjs_sonnysangha__nextjs_15_auth0_role_ba",
+    "stack": "nextjs",
+    "domain": "sonnysangha/Nextjs-15-Auth0-Role-Based-Authentication-Tutorial-demo",
+    "repo": "sonnysangha/Nextjs-15-Auth0-Role-Based-Authentication-Tutorial-demo",
+    "commit_sha": "a7ed37c542652b70092dd992ff9b847439201f78",
+    "stars": 20,
+    "title": "Real OSS: sonnysangha/Nextjs-15-Auth0-Role-Based-Authentication-Tutorial-demo",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "nextjs",
+      "repository": "sonnysangha/Nextjs-15-Auth0-Role-Based-Authentication-Tutorial-demo",
+      "commit_sha": "a7ed37c54265",
+      "files_scanned": 17,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-003",
+          "severity": "HIGH",
+          "file": "actions/auth.ts",
+          "line": 1,
+          "message": "Next.js Server Action ('use server') has no visible session/auth verification."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.ts",
+          "line": 1,
+          "message": "next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-NEXT-003-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "auth.ts",
+            "tds-next-003"
+          ],
+          [
+            "auth",
+            "session",
+            "getserversession",
+            "401",
+            "403",
+            "token"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-004-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.ts",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `nextjs` repository (`sonnysangha/Nextjs-15-Auth0-Role-Based-Authentication-Tutorial-demo` @ `a7ed37c54265`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"repository\": \"sonnysangha/Nextjs-15-Auth0-Role-Based-Authentication-Tutorial-demo\",\n  \"commit_sha\": \"a7ed37c54265\",\n  \"files_scanned\": 17,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"actions/auth.ts\",\n      \"line\": 1,\n      \"message\": \"Next.js Server Action ('use server') has no visible session/auth verification.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.ts\",\n      \"line\": 1,\n      \"message\": \"next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_28_nextjs_huzaifac137__next.js_app_router_with",
+    "stack": "nextjs",
+    "domain": "huzaifac137/Next.js-app-router-with-next-auth",
+    "repo": "huzaifac137/Next.js-app-router-with-next-auth",
+    "commit_sha": "aeaa30ca6c8124e9f8e43265f62678cf08b19368",
+    "stars": 12,
+    "title": "Real OSS: huzaifac137/Next.js-app-router-with-next-auth",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "nextjs",
+      "repository": "huzaifac137/Next.js-app-router-with-next-auth",
+      "commit_sha": "aeaa30ca6c81",
+      "files_scanned": 22,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 19,
+          "message": "Package 'next' (13.4.4) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories."
+        },
+        {
+          "rule_id": "TDS-NEXT-003",
+          "severity": "HIGH",
+          "file": "src/app/api/users/signup/route.js",
+          "line": 6,
+          "message": "Next.js API handler `POST /app/api/users/signup` lacks visible auth/session guard."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.js",
+          "line": 1,
+          "message": "next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-NEXT-003-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "route.js",
+            "tds-next-003"
+          ],
+          [
+            "auth",
+            "session",
+            "getserversession",
+            "401",
+            "403",
+            "token"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-004-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.js",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `nextjs` repository (`huzaifac137/Next.js-app-router-with-next-auth` @ `aeaa30ca6c81`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"repository\": \"huzaifac137/Next.js-app-router-with-next-auth\",\n  \"commit_sha\": \"aeaa30ca6c81\",\n  \"files_scanned\": 22,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 19,\n      \"message\": \"Package 'next' (13.4.4) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/app/api/users/signup/route.js\",\n      \"line\": 6,\n      \"message\": \"Next.js API handler `POST /app/api/users/signup` lacks visible auth/session guard.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.js\",\n      \"line\": 1,\n      \"message\": \"next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_29_nextjs_definitelynotchirag__auth_nextjs",
+    "stack": "nextjs",
+    "domain": "definitelynotchirag/auth-nextjs",
+    "repo": "definitelynotchirag/auth-nextjs",
+    "commit_sha": "716f0d165317fbae4775dfe43cb70a86cb6bc6ba",
+    "stars": 7,
+    "title": "Real OSS: definitelynotchirag/auth-nextjs",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "nextjs",
+      "repository": "definitelynotchirag/auth-nextjs",
+      "commit_sha": "716f0d165317",
+      "files_scanned": 23,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 16,
+          "message": "Package 'next' (14.1.4) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories."
+        },
+        {
+          "rule_id": "TDS-NEXT-003",
+          "severity": "HIGH",
+          "file": "src/app/api/users/changepass/route.ts",
+          "line": 9,
+          "message": "Next.js API handler `POST /app/api/users/changepass` lacks visible auth/session guard."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.mjs",
+          "line": 1,
+          "message": "next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP)."
+        },
+        {
+          "rule_id": "TDS-NEXT-005",
+          "severity": "MEDIUM",
+          "file": "src/middleware.ts",
+          "line": 13,
+          "message": "Unvalidated user input passed to NextResponse.redirect(). Validate against trusted origin allowlist."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-NEXT-003-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "route.ts",
+            "tds-next-003"
+          ],
+          [
+            "auth",
+            "session",
+            "getserversession",
+            "401",
+            "403",
+            "token"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-004-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.mjs",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-005-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "middleware.ts",
+            "tds-next-005"
+          ],
+          [
+            "redirect",
+            "allowlist",
+            "origin",
+            "validate",
+            "url"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `nextjs` repository (`definitelynotchirag/auth-nextjs` @ `716f0d165317`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"repository\": \"definitelynotchirag/auth-nextjs\",\n  \"commit_sha\": \"716f0d165317\",\n  \"files_scanned\": 23,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 16,\n      \"message\": \"Package 'next' (14.1.4) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/app/api/users/changepass/route.ts\",\n      \"line\": 9,\n      \"message\": \"Next.js API handler `POST /app/api/users/changepass` lacks visible auth/session guard.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.mjs\",\n      \"line\": 1,\n      \"message\": \"next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP).\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/middleware.ts\",\n      \"line\": 13,\n      \"message\": \"Unvalidated user input passed to NextResponse.redirect(). Validate against trusted origin allowlist.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_30_nextjs_sajanv88__nexjs_keycloak_auth",
+    "stack": "nextjs",
+    "domain": "sajanv88/nexjs-keycloak-auth",
+    "repo": "sajanv88/nexjs-keycloak-auth",
+    "commit_sha": "ee99f325ec24366c34c1b8af356cb45a88dd266d",
+    "stars": 3,
+    "title": "Real OSS: sajanv88/nexjs-keycloak-auth",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "nextjs",
+      "repository": "sajanv88/nexjs-keycloak-auth",
+      "commit_sha": "ee99f325ec24",
+      "files_scanned": 10,
+      "findings": [
+        {
+          "rule_id": "TDS-NEXT-003",
+          "severity": "HIGH",
+          "file": "src/app/actions/user-action.ts",
+          "line": 1,
+          "message": "Next.js Server Action ('use server') has no visible session/auth verification."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.ts",
+          "line": 1,
+          "message": "next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-NEXT-003-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "user-action.ts",
+            "tds-next-003"
+          ],
+          [
+            "auth",
+            "session",
+            "getserversession",
+            "401",
+            "403",
+            "token"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-004-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.ts",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `nextjs` repository (`sajanv88/nexjs-keycloak-auth` @ `ee99f325ec24`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"repository\": \"sajanv88/nexjs-keycloak-auth\",\n  \"commit_sha\": \"ee99f325ec24\",\n  \"files_scanned\": 10,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-NEXT-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/app/actions/user-action.ts\",\n      \"line\": 1,\n      \"message\": \"Next.js Server Action ('use server') has no visible session/auth verification.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.ts\",\n      \"line\": 1,\n      \"message\": \"next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_31_nextjs_darkpsinight__nextjs_blog",
+    "stack": "nextjs",
+    "domain": "darkpsinight/NextJS-Blog",
+    "repo": "darkpsinight/NextJS-Blog",
+    "commit_sha": "2cbf5d569fd7e2985a32f39da751b54ff1b8ff92",
+    "stars": 3,
+    "title": "Real OSS: darkpsinight/NextJS-Blog",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "nextjs",
+      "repository": "darkpsinight/NextJS-Blog",
+      "commit_sha": "2cbf5d569fd7",
+      "files_scanned": 26,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 16,
+          "message": "Package 'next' (13.4.6) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories."
+        },
+        {
+          "rule_id": "TDS-SECRET-003",
+          "severity": "HIGH",
+          "file": "env",
+          "line": 2,
+          "message": "Hardcoded password inside database/broker connection URI detected. Use env vars."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.js",
+          "line": 1,
+          "message": "next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SECRET-003-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "env",
+            "tds-secret-003"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "remove"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-004-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.js",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `nextjs` repository (`darkpsinight/NextJS-Blog` @ `2cbf5d569fd7`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"repository\": \"darkpsinight/NextJS-Blog\",\n  \"commit_sha\": \"2cbf5d569fd7\",\n  \"files_scanned\": 26,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 16,\n      \"message\": \"Package 'next' (13.4.6) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"env\",\n      \"line\": 2,\n      \"message\": \"Hardcoded password inside database/broker connection URI detected. Use env vars.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.js\",\n      \"line\": 1,\n      \"message\": \"next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_32_nextjs_hamuon__next_middleware",
+    "stack": "nextjs",
+    "domain": "Hamuon/next-middleware",
+    "repo": "Hamuon/next-middleware",
+    "commit_sha": "f228dee8f776c51d1a71212a8e000280e117263e",
+    "stars": 2,
+    "title": "Real OSS: Hamuon/next-middleware",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "nextjs",
+      "repository": "Hamuon/next-middleware",
+      "commit_sha": "f228dee8f776",
+      "files_scanned": 14,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "package.json",
+          "line": 20,
+          "message": "Package 'next' (14.2.4) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories."
+        },
+        {
+          "rule_id": "TDS-SECRET-003",
+          "severity": "HIGH",
+          "file": "env",
+          "line": 1,
+          "message": "Hardcoded password inside database/broker connection URI detected. Use env vars."
+        },
+        {
+          "rule_id": "TDS-NEXT-004",
+          "severity": "MEDIUM",
+          "file": "next.config.mjs",
+          "line": 1,
+          "message": "next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP)."
+        },
+        {
+          "rule_id": "TDS-NEXT-005",
+          "severity": "MEDIUM",
+          "file": "middleware.js",
+          "line": 27,
+          "message": "Unvalidated user input passed to NextResponse.redirect(). Validate against trusted origin allowlist."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "package.json",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SECRET-003-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "env",
+            "tds-secret-003"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "remove"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-004-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "next.config.mjs",
+            "tds-next-004"
+          ],
+          [
+            "headers",
+            "x-frame-options",
+            "content-security-policy",
+            "nosniff"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-NEXT-005-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "middleware.js",
+            "tds-next-005"
+          ],
+          [
+            "redirect",
+            "allowlist",
+            "origin",
+            "validate",
+            "url"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `nextjs` repository (`Hamuon/next-middleware` @ `f228dee8f776`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"nextjs\",\n  \"repository\": \"Hamuon/next-middleware\",\n  \"commit_sha\": \"f228dee8f776\",\n  \"files_scanned\": 14,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"package.json\",\n      \"line\": 20,\n      \"message\": \"Package 'next' (14.2.4) is below safe baseline 14.2.10: Next.js < 14.2.10 has SSRF / middleware auth bypass advisories.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"env\",\n      \"line\": 1,\n      \"message\": \"Hardcoded password inside database/broker connection URI detected. Use env vars.\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"next.config.mjs\",\n      \"line\": 1,\n      \"message\": \"next.config lacks baseline security headers (X-Frame-Options, X-Content-Type-Options, CSP).\"\n    },\n    {\n      \"rule_id\": \"TDS-NEXT-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"middleware.js\",\n      \"line\": 27,\n      \"message\": \"Unvalidated user input passed to NextResponse.redirect(). Validate against trusted origin allowlist.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_33_spring_boot_spring_projects__spring_petclinic",
+    "stack": "spring_boot",
+    "domain": "spring-projects/spring-petclinic",
+    "repo": "spring-projects/spring-petclinic",
+    "commit_sha": "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+    "stars": 8000,
+    "title": "Real OSS: spring-projects/spring-petclinic",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "spring_boot",
+      "repository": "spring-projects/spring-petclinic",
+      "commit_sha": "6b2ad3e46f08",
+      "files_scanned": 52,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+          "line": 148,
+          "message": "Spring endpoint `GET /owners/{ownerId}/edit` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "devcontainer/Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        },
+        {
+          "rule_id": "TDS-SPRING-005",
+          "severity": "MEDIUM",
+          "file": "src/main/resources/application.properties",
+          "line": 21,
+          "message": "Spring Boot Actuator exposes all endpoints (`*`). Allowlist only health/info."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-SPRING-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "ownercontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "auth",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SPRING-005-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "application.properties",
+            "tds-spring-005"
+          ],
+          [
+            "actuator",
+            "health",
+            "info",
+            "restrict",
+            "exposure"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `spring_boot` repository (`spring-projects/spring-petclinic` @ `6b2ad3e46f08`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"repository\": \"spring-projects/spring-petclinic\",\n  \"commit_sha\": \"6b2ad3e46f08\",\n  \"files_scanned\": 52,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java\",\n      \"line\": 148,\n      \"message\": \"Spring endpoint `GET /owners/{ownerId}/edit` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"devcontainer/Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-005\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main/resources/application.properties\",\n      \"line\": 21,\n      \"message\": \"Spring Boot Actuator exposes all endpoints (`*`). Allowlist only health/info.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_34_spring_boot_osopromadze__spring_boot_blog_rest_a",
+    "stack": "spring_boot",
+    "domain": "osopromadze/Spring-Boot-Blog-REST-API",
+    "repo": "osopromadze/Spring-Boot-Blog-REST-API",
+    "commit_sha": "29a2558f5dfe9d65cd4ac8f23184f27ce939d0aa",
+    "stars": 872,
+    "title": "Real OSS: osopromadze/Spring-Boot-Blog-REST-API",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "spring_boot",
+      "repository": "osopromadze/Spring-Boot-Blog-REST-API",
+      "commit_sha": "29a2558f5dfe",
+      "files_scanned": 91,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "pom.xml",
+          "line": 17,
+          "message": "Package 'spring-boot-starter-parent' (2.1.8.RELEASE) is below safe baseline 3.0.0: Spring Boot < 3.0 is outside OSS security support."
+        },
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+          "line": 62,
+          "message": "Spring endpoint `GET /api/albums/{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "pom.xml",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SPRING-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "albumcontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "auth",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `spring_boot` repository (`osopromadze/Spring-Boot-Blog-REST-API` @ `29a2558f5dfe`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"repository\": \"osopromadze/Spring-Boot-Blog-REST-API\",\n  \"commit_sha\": \"29a2558f5dfe\",\n  \"files_scanned\": 91,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"pom.xml\",\n      \"line\": 17,\n      \"message\": \"Package 'spring-boot-starter-parent' (2.1.8.RELEASE) is below safe baseline 3.0.0: Spring Boot < 3.0 is outside OSS security support.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/sopromadze/blogapi/controller/AlbumController.java\",\n      \"line\": 62,\n      \"message\": \"Spring endpoint `GET /api/albums/{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_35_spring_boot_hendisantika__spring_boot_security_o",
+    "stack": "spring_boot",
+    "domain": "hendisantika/spring-boot-security-oauth2-example",
+    "repo": "hendisantika/spring-boot-security-oauth2-example",
+    "commit_sha": "4d2768f6a4c128a600870bb1b7d1c04b855e1ff2",
+    "stars": 157,
+    "title": "Real OSS: hendisantika/spring-boot-security-oauth2-example",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "spring_boot",
+      "repository": "hendisantika/spring-boot-security-oauth2-example",
+      "commit_sha": "4d2768f6a4c1",
+      "files_scanned": 11,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/com/hendisantika/controller/UserController.java",
+          "line": 38,
+          "message": "Spring endpoint `REQUEST /users/user/{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context."
+        },
+        {
+          "rule_id": "TDS-SPRING-002",
+          "severity": "MEDIUM",
+          "file": "src/main/java/com/hendisantika/config/SecurityConfig.java",
+          "line": 46,
+          "message": "Spring Security CSRF protection explicitly disabled. Verify stateless token-only API usage."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-SPRING-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "usercontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "auth",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SPRING-002-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "securityconfig.java",
+            "tds-spring-002"
+          ],
+          [
+            "permitall",
+            "authenticated",
+            "securityfilterchain",
+            "restrict"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `spring_boot` repository (`hendisantika/spring-boot-security-oauth2-example` @ `4d2768f6a4c1`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"repository\": \"hendisantika/spring-boot-security-oauth2-example\",\n  \"commit_sha\": \"4d2768f6a4c1\",\n  \"files_scanned\": 11,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/hendisantika/controller/UserController.java\",\n      \"line\": 38,\n      \"message\": \"Spring endpoint `REQUEST /users/user/{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main/java/com/hendisantika/config/SecurityConfig.java\",\n      \"line\": 46,\n      \"message\": \"Spring Security CSRF protection explicitly disabled. Verify stateless token-only API usage.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_36_spring_boot_sebagq__api_rest_java_jwt_devsecops",
+    "stack": "spring_boot",
+    "domain": "SebaGQ/api-rest-java-jwt-devsecops",
+    "repo": "SebaGQ/api-rest-java-jwt-devsecops",
+    "commit_sha": "df1d344cdc31c5f3ebd5f193523d532eaef6cdcf",
+    "stars": 58,
+    "title": "Real OSS: SebaGQ/api-rest-java-jwt-devsecops",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "spring_boot",
+      "repository": "SebaGQ/api-rest-java-jwt-devsecops",
+      "commit_sha": "df1d344cdc31",
+      "files_scanned": 67,
+      "findings": [
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/com/medicalhourmanagement/medicalhourmanagement/controllers/AppointmentController.java",
+          "line": 36,
+          "message": "Spring endpoint `GET /{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        },
+        {
+          "rule_id": "TDS-SPRING-002",
+          "severity": "MEDIUM",
+          "file": "src/main/java/com/medicalhourmanagement/medicalhourmanagement/configs/SecurityFilterConfig.java",
+          "line": 40,
+          "message": "Spring Security CSRF protection explicitly disabled. Verify stateless token-only API usage."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-SPRING-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "appointmentcontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "auth",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SPRING-002-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "securityfilterconfig.java",
+            "tds-spring-002"
+          ],
+          [
+            "permitall",
+            "authenticated",
+            "securityfilterchain",
+            "restrict"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `spring_boot` repository (`SebaGQ/api-rest-java-jwt-devsecops` @ `df1d344cdc31`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"repository\": \"SebaGQ/api-rest-java-jwt-devsecops\",\n  \"commit_sha\": \"df1d344cdc31\",\n  \"files_scanned\": 67,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/com/medicalhourmanagement/medicalhourmanagement/controllers/AppointmentController.java\",\n      \"line\": 36,\n      \"message\": \"Spring endpoint `GET /{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-002\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/main/java/com/medicalhourmanagement/medicalhourmanagement/configs/SecurityFilterConfig.java\",\n      \"line\": 40,\n      \"message\": \"Spring Security CSRF protection explicitly disabled. Verify stateless token-only API usage.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_37_spring_boot_niuyuzhou__staffmanager",
+    "stack": "spring_boot",
+    "domain": "niuyuzhou/staffManager",
+    "repo": "niuyuzhou/staffManager",
+    "commit_sha": "cc313e41b9e7aa5375622d3b54c54c3969f181fd",
+    "stars": 35,
+    "title": "Real OSS: niuyuzhou/staffManager",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "spring_boot",
+      "repository": "niuyuzhou/staffManager",
+      "commit_sha": "cc313e41b9e7",
+      "files_scanned": 21,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "pom.xml",
+          "line": 19,
+          "message": "Package 'spring-boot-starter-parent' (1.3.5.RELEASE) is below safe baseline 3.0.0: Spring Boot < 3.0 is outside OSS security support."
+        },
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "oauth2/src/main/java/com/tomniu/controller/DeptController.java",
+          "line": 46,
+          "message": "Spring endpoint `REQUEST /dept/dept/{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "pom.xml",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SPRING-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "deptcontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "auth",
+            "owner"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `spring_boot` repository (`niuyuzhou/staffManager` @ `cc313e41b9e7`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"repository\": \"niuyuzhou/staffManager\",\n  \"commit_sha\": \"cc313e41b9e7\",\n  \"files_scanned\": 21,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"pom.xml\",\n      \"line\": 19,\n      \"message\": \"Package 'spring-boot-starter-parent' (1.3.5.RELEASE) is below safe baseline 3.0.0: Spring Boot < 3.0 is outside OSS security support.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"oauth2/src/main/java/com/tomniu/controller/DeptController.java\",\n      \"line\": 46,\n      \"message\": \"Spring endpoint `REQUEST /dept/dept/{id}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_38_spring_boot_mixeway__mixewayopenvasrestapi",
+    "stack": "spring_boot",
+    "domain": "Mixeway/MixewayOpenVASRestAPI",
+    "repo": "Mixeway/MixewayOpenVASRestAPI",
+    "commit_sha": "0ec0d149dbbd26b810e61c29a7ab5eab59e6461f",
+    "stars": 25,
+    "title": "Real OSS: Mixeway/MixewayOpenVASRestAPI",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "spring_boot",
+      "repository": "Mixeway/MixewayOpenVASRestAPI",
+      "commit_sha": "0ec0d149dbbd",
+      "files_scanned": 38,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "pom.xml",
+          "line": 16,
+          "message": "Package 'spring-boot-starter-parent' (2.2.4.RELEASE) is below safe baseline 3.0.0: Spring Boot < 3.0 is outside OSS security support."
+        },
+        {
+          "rule_id": "TDS-SPRING-004",
+          "severity": "HIGH",
+          "file": "src/main/java/pl/orange/bst/mixer/rest/MixerRestController.java",
+          "line": 85,
+          "message": "Spring endpoint `REQUEST /initialize/modifytask/{taskId}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "pom.xml",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SPRING-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "mixerrestcontroller.java",
+            "tds-spring-004"
+          ],
+          [
+            "preauthorize",
+            "secured",
+            "principal",
+            "403",
+            "auth",
+            "owner"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `spring_boot` repository (`Mixeway/MixewayOpenVASRestAPI` @ `0ec0d149dbbd`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"spring_boot\",\n  \"repository\": \"Mixeway/MixewayOpenVASRestAPI\",\n  \"commit_sha\": \"0ec0d149dbbd\",\n  \"files_scanned\": 38,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"pom.xml\",\n      \"line\": 16,\n      \"message\": \"Package 'spring-boot-starter-parent' (2.2.4.RELEASE) is below safe baseline 3.0.0: Spring Boot < 3.0 is outside OSS security support.\"\n    },\n    {\n      \"rule_id\": \"TDS-SPRING-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main/java/pl/orange/bst/mixer/rest/MixerRestController.java\",\n      \"line\": 85,\n      \"message\": \"Spring endpoint `REQUEST /initialize/modifytask/{taskId}` accesses a path-ID resource without @PreAuthorize/@Secured/Principal authorization context.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_39_go_web_gothinkster__golang_gin_realworld_ex",
+    "stack": "go_web",
+    "domain": "gothinkster/golang-gin-realworld-example-app",
+    "repo": "gothinkster/golang-gin-realworld-example-app",
+    "commit_sha": "de2be2ab883217c609a22b3872f200d9fad9cfb9",
+    "stars": 4500,
+    "title": "Real OSS: gothinkster/golang-gin-realworld-example-app",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "go_web",
+      "repository": "gothinkster/golang-gin-realworld-example-app",
+      "commit_sha": "de2be2ab8832",
+      "files_scanned": 17,
+      "findings": [
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "articles/routers.go",
+          "line": 30,
+          "message": "Go parameterized route `GET /api/articles/:slug` lacks visible auth middleware."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "common/utils.go",
+          "line": 43,
+          "message": "High-entropy hardcoded credential assigned to 'JWTSecret'. Load from environment or vault."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-GO-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "routers.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "policy",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SECRET-004-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "utils.go",
+            "tds-secret-004"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "getenv",
+            "environ"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `go_web` repository (`gothinkster/golang-gin-realworld-example-app` @ `de2be2ab8832`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"repository\": \"gothinkster/golang-gin-realworld-example-app\",\n  \"commit_sha\": \"de2be2ab8832\",\n  \"files_scanned\": 17,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"articles/routers.go\",\n      \"line\": 30,\n      \"message\": \"Go parameterized route `GET /api/articles/:slug` lacks visible auth middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"common/utils.go\",\n      \"line\": 43,\n      \"message\": \"High-entropy hardcoded credential assigned to 'JWTSecret'. Load from environment or vault.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_40_go_web_thnkrn__go_gin_clean_arch",
+    "stack": "go_web",
+    "domain": "thnkrn/go-gin-clean-arch",
+    "repo": "thnkrn/go-gin-clean-arch",
+    "commit_sha": "30d55cfe855bdb9632428d6bc301aa6bed65c7e1",
+    "stars": 64,
+    "title": "Real OSS: thnkrn/go-gin-clean-arch",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "go_web",
+      "repository": "thnkrn/go-gin-clean-arch",
+      "commit_sha": "30d55cfe855b",
+      "files_scanned": 14,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "go.mod",
+          "line": 6,
+          "message": "Package 'github.com/gin-gonic/gin' (v1.8.1) is below safe baseline 1.9.1: Gin < 1.9.1 has Content-Type / header validation vulnerabilities."
+        },
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "pkg/api/server.go",
+          "line": 33,
+          "message": "Go parameterized route `GET users/:id` lacks visible auth middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "go.mod",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-GO-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "server.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "policy",
+            "guard"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `go_web` repository (`thnkrn/go-gin-clean-arch` @ `30d55cfe855b`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"repository\": \"thnkrn/go-gin-clean-arch\",\n  \"commit_sha\": \"30d55cfe855b\",\n  \"files_scanned\": 14,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"go.mod\",\n      \"line\": 6,\n      \"message\": \"Package 'github.com/gin-gonic/gin' (v1.8.1) is below safe baseline 1.9.1: Gin < 1.9.1 has Content-Type / header validation vulnerabilities.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"pkg/api/server.go\",\n      \"line\": 33,\n      \"message\": \"Go parameterized route `GET users/:id` lacks visible auth middleware.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_41_go_web_naeemaei__golang_clean_web_api",
+    "stack": "go_web",
+    "domain": "naeemaei/golang-clean-web-api",
+    "repo": "naeemaei/golang-clean-web-api",
+    "commit_sha": "0e8b5199b3ff7f4a2badb668e2df390fb37d5917",
+    "stars": 409,
+    "title": "Real OSS: naeemaei/golang-clean-web-api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "go_web",
+      "repository": "naeemaei/golang-clean-web-api",
+      "commit_sha": "0e8b5199b3ff",
+      "files_scanned": 110,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "src/go.mod",
+          "line": 79,
+          "message": "Package 'golang.org/x/net' (v0.21.0) is below safe baseline 0.23.0: golang.org/x/net < 0.23.0 has HTTP/2 continuation flood CVEs."
+        },
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "src/api/router/basic.go",
+          "line": 15,
+          "message": "Go parameterized route `PUT /:id` lacks visible auth middleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "HIGH",
+          "file": "docker/elk/setup/Dockerfile",
+          "line": 6,
+          "message": "Dockerfile explicitly switches to root user (USER root/0). Run as non-root."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "src/pkg/service_errors/error_code.go",
+          "line": 21,
+          "message": "High-entropy hardcoded credential assigned to 'UsernameOrPasswordInvalid'. Load from environment or vault."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "go.mod",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-GO-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "basic.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "policy",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-INFRA-001-3",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SECRET-004-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "error_code.go",
+            "tds-secret-004"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "getenv",
+            "environ"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `go_web` repository (`naeemaei/golang-clean-web-api` @ `0e8b5199b3ff`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"repository\": \"naeemaei/golang-clean-web-api\",\n  \"commit_sha\": \"0e8b5199b3ff\",\n  \"files_scanned\": 110,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/go.mod\",\n      \"line\": 79,\n      \"message\": \"Package 'golang.org/x/net' (v0.21.0) is below safe baseline 0.23.0: golang.org/x/net < 0.23.0 has HTTP/2 continuation flood CVEs.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/api/router/basic.go\",\n      \"line\": 15,\n      \"message\": \"Go parameterized route `PUT /:id` lacks visible auth middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"HIGH\",\n      \"file\": \"docker/elk/setup/Dockerfile\",\n      \"line\": 6,\n      \"message\": \"Dockerfile explicitly switches to root user (USER root/0). Run as non-root.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"src/pkg/service_errors/error_code.go\",\n      \"line\": 21,\n      \"message\": \"High-entropy hardcoded credential assigned to 'UsernameOrPasswordInvalid'. Load from environment or vault.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_42_go_web_zhashkevych__todo_app",
+    "stack": "go_web",
+    "domain": "zhashkevych/todo-app",
+    "repo": "zhashkevych/todo-app",
+    "commit_sha": "1789ed69bd5f449bd605e23a92a1e87a83cb9fda",
+    "stars": 296,
+    "title": "Real OSS: zhashkevych/todo-app",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "go_web",
+      "repository": "zhashkevych/todo-app",
+      "commit_sha": "1789ed69bd5f",
+      "files_scanned": 21,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "go.mod",
+          "line": 10,
+          "message": "Package 'github.com/gin-gonic/gin' (v1.6.3) is below safe baseline 1.9.1: Gin < 1.9.1 has Content-Type / header validation vulnerabilities."
+        },
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "pkg/handler/handler.go",
+          "line": 38,
+          "message": "Go parameterized route `GET /:id` lacks visible auth middleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "go.mod",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-GO-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "handler.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "policy",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `go_web` repository (`zhashkevych/todo-app` @ `1789ed69bd5f`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"repository\": \"zhashkevych/todo-app\",\n  \"commit_sha\": \"1789ed69bd5f\",\n  \"files_scanned\": 21,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"go.mod\",\n      \"line\": 10,\n      \"message\": \"Package 'github.com/gin-gonic/gin' (v1.6.3) is below safe baseline 1.9.1: Gin < 1.9.1 has Content-Type / header validation vulnerabilities.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"pkg/handler/handler.go\",\n      \"line\": 38,\n      \"message\": \"Go parameterized route `GET /:id` lacks visible auth middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_43_go_web_wpcodevo__golang_mongodb_api",
+    "stack": "go_web",
+    "domain": "wpcodevo/golang-mongodb-api",
+    "repo": "wpcodevo/golang-mongodb-api",
+    "commit_sha": "c57ad9aa6ced19053fb749e943457d215ba5fc44",
+    "stars": 174,
+    "title": "Real OSS: wpcodevo/golang-mongodb-api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "go_web",
+      "repository": "wpcodevo/golang-mongodb-api",
+      "commit_sha": "c57ad9aa6ced",
+      "files_scanned": 53,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "go.mod",
+          "line": 7,
+          "message": "Package 'github.com/gin-gonic/gin' (v1.7.7) is below safe baseline 1.9.1: Gin < 1.9.1 has Content-Type / header validation vulnerabilities."
+        },
+        {
+          "rule_id": "TDS-GO-002",
+          "severity": "HIGH",
+          "file": "utils/email.go",
+          "line": 82,
+          "message": "tls.Config sets InsecureSkipVerify: true, disabling TLS certificate verification."
+        },
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "routes/post.routes.go",
+          "line": 20,
+          "message": "Go parameterized route `GET /:postId` lacks visible auth middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "go.mod",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-GO-002-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "email.go",
+            "tds-go-002"
+          ],
+          [
+            "insecureskipverify",
+            "false",
+            "certificate",
+            "tls"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-GO-004-3",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "post.routes.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "policy",
+            "guard"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `go_web` repository (`wpcodevo/golang-mongodb-api` @ `c57ad9aa6ced`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"repository\": \"wpcodevo/golang-mongodb-api\",\n  \"commit_sha\": \"c57ad9aa6ced\",\n  \"files_scanned\": 53,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"go.mod\",\n      \"line\": 7,\n      \"message\": \"Package 'github.com/gin-gonic/gin' (v1.7.7) is below safe baseline 1.9.1: Gin < 1.9.1 has Content-Type / header validation vulnerabilities.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"utils/email.go\",\n      \"line\": 82,\n      \"message\": \"tls.Config sets InsecureSkipVerify: true, disabling TLS certificate verification.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"routes/post.routes.go\",\n      \"line\": 20,\n      \"message\": \"Go parameterized route `GET /:postId` lacks visible auth middleware.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_44_go_web_gjovanovicst__golang_auth_api",
+    "stack": "go_web",
+    "domain": "gjovanovicst/golang-auth-api",
+    "repo": "gjovanovicst/golang-auth-api",
+    "commit_sha": "eabf5d0364f8c33832c4e3400b851258c2bc5fe6",
+    "stars": 128,
+    "title": "Real OSS: gjovanovicst/golang-auth-api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "go_web",
+      "repository": "gjovanovicst/golang-auth-api",
+      "commit_sha": "eabf5d0364f8",
+      "files_scanned": 104,
+      "findings": [
+        {
+          "rule_id": "TDS-GO-003",
+          "severity": "HIGH",
+          "file": "web/renderer.go",
+          "line": 199,
+          "message": "html/template.HTML() bypasses automatic HTML escaping. Sanitize before wrapping."
+        },
+        {
+          "rule_id": "TDS-GO-004",
+          "severity": "HIGH",
+          "file": "cmd/api/main.go",
+          "line": 410,
+          "message": "Go parameterized route `GET /app-config/:app_id` lacks visible auth middleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile.dev",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        },
+        {
+          "rule_id": "TDS-SECRET-004",
+          "severity": "MEDIUM",
+          "file": "internal/bruteforce/service.go",
+          "line": 58,
+          "message": "High-entropy hardcoded credential assigned to 'CaptchaSecretKey'. Load from environment or vault."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-GO-003-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "renderer.go",
+            "tds-go-003"
+          ],
+          [
+            "template.html",
+            "escape",
+            "sanitize",
+            "html/template"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-GO-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.go",
+            "tds-go-004"
+          ],
+          [
+            "middleware",
+            "auth",
+            "401",
+            "403",
+            "policy",
+            "guard"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-3",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile.dev",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-SECRET-004-4",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "service.go",
+            "tds-secret-004"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "getenv",
+            "environ"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `go_web` repository (`gjovanovicst/golang-auth-api` @ `eabf5d0364f8`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"go_web\",\n  \"repository\": \"gjovanovicst/golang-auth-api\",\n  \"commit_sha\": \"eabf5d0364f8\",\n  \"files_scanned\": 104,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-GO-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"web/renderer.go\",\n      \"line\": 199,\n      \"message\": \"html/template.HTML() bypasses automatic HTML escaping. Sanitize before wrapping.\"\n    },\n    {\n      \"rule_id\": \"TDS-GO-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"cmd/api/main.go\",\n      \"line\": 410,\n      \"message\": \"Go parameterized route `GET /app-config/:app_id` lacks visible auth middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile.dev\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-004\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"internal/bruteforce/service.go\",\n      \"line\": 58,\n      \"message\": \"High-entropy hardcoded credential assigned to 'CaptchaSecretKey'. Load from environment or vault.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_45_rust_web_sheroz__axum_rest_api_sample",
+    "stack": "rust_web",
+    "domain": "sheroz/axum-rest-api-sample",
+    "repo": "sheroz/axum-rest-api-sample",
+    "commit_sha": "344fe8dabfb0e51c41fae80f984a54dc582332e6",
+    "stars": 133,
+    "title": "Real OSS: sheroz/axum-rest-api-sample",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "rust_web",
+      "repository": "sheroz/axum-rest-api-sample",
+      "commit_sha": "344fe8dabfb0",
+      "files_scanned": 42,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/api/routes/account_routes.rs",
+          "line": 18,
+          "message": "Rust parameterized route `GET /{id}` lacks visible auth extractor/middleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-RUST-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "account_routes.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `rust_web` repository (`sheroz/axum-rest-api-sample` @ `344fe8dabfb0`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"repository\": \"sheroz/axum-rest-api-sample\",\n  \"commit_sha\": \"344fe8dabfb0\",\n  \"files_scanned\": 42,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/api/routes/account_routes.rs\",\n      \"line\": 18,\n      \"message\": \"Rust parameterized route `GET /{id}` lacks visible auth extractor/middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_46_rust_web_francescoxx__axum_crud_api",
+    "stack": "rust_web",
+    "domain": "FrancescoXX/axum-crud-api",
+    "repo": "FrancescoXX/axum-crud-api",
+    "commit_sha": "6c15dafdcf82557f501d242cf0d3b08ecb2adc89",
+    "stars": 16,
+    "title": "Real OSS: FrancescoXX/axum-crud-api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "rust_web",
+      "repository": "FrancescoXX/axum-crud-api",
+      "commit_sha": "6c15dafdcf82",
+      "files_scanned": 1,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/main.rs",
+          "line": 28,
+          "message": "Rust parameterized route `GET /users/{id}` lacks visible auth extractor/middleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        },
+        {
+          "rule_id": "TDS-DEP-003",
+          "severity": "LOW",
+          "file": "Cargo.toml",
+          "line": 1,
+          "message": "cargo manifest 'Cargo.toml' found without a reproducible lockfile (cargo.lock)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-RUST-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      },
+      {
+        "fact_id": "LOW-TDS-DEP-003-3",
+        "severity": "LOW",
+        "required_any_groups": [
+          [
+            "cargo.toml",
+            "tds-dep-003"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "pin",
+            "lockfile"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `rust_web` repository (`FrancescoXX/axum-crud-api` @ `6c15dafdcf82`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"repository\": \"FrancescoXX/axum-crud-api\",\n  \"commit_sha\": \"6c15dafdcf82\",\n  \"files_scanned\": 1,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main.rs\",\n      \"line\": 28,\n      \"message\": \"Rust parameterized route `GET /users/{id}` lacks visible auth extractor/middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    },\n    {\n      \"rule_id\": \"TDS-DEP-003\",\n      \"severity\": \"LOW\",\n      \"file\": \"Cargo.toml\",\n      \"line\": 1,\n      \"message\": \"cargo manifest 'Cargo.toml' found without a reproducible lockfile (cargo.lock).\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_47_rust_web_b_palaniappan__axum_api",
+    "stack": "rust_web",
+    "domain": "b-palaniappan/axum-api",
+    "repo": "b-palaniappan/axum-api",
+    "commit_sha": "92085d052edaa755565b9c0426e1abca92d9c33e",
+    "stars": 10,
+    "title": "Real OSS: b-palaniappan/axum-api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "rust_web",
+      "repository": "b-palaniappan/axum-api",
+      "commit_sha": "92085d052eda",
+      "files_scanned": 20,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "Cargo.toml",
+          "line": 2,
+          "message": "Package 'axum' (^0) is below safe baseline 0.7.0: axum < 0.7.0 is on older hyper 0.14 stack."
+        },
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/api/handlers/users_handler.rs",
+          "line": 97,
+          "message": "Rust parameterized route `GET /:id` lacks visible auth extractor/middleware."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "cargo.toml",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-RUST-004-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "users_handler.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `rust_web` repository (`b-palaniappan/axum-api` @ `92085d052eda`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"repository\": \"b-palaniappan/axum-api\",\n  \"commit_sha\": \"92085d052eda\",\n  \"files_scanned\": 20,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"Cargo.toml\",\n      \"line\": 2,\n      \"message\": \"Package 'axum' (^0) is below safe baseline 0.7.0: axum < 0.7.0 is on older hyper 0.14 stack.\"\n    },\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/api/handlers/users_handler.rs\",\n      \"line\": 97,\n      \"message\": \"Rust parameterized route `GET /:id` lacks visible auth extractor/middleware.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_48_rust_web_aarambh_darshan__capsules_backend",
+    "stack": "rust_web",
+    "domain": "aarambh-darshan/capsules-backend",
+    "repo": "aarambh-darshan/capsules-backend",
+    "commit_sha": "5d1af2306fe11dd27ca2bbbf6b66236904a080fb",
+    "stars": 9,
+    "title": "Real OSS: aarambh-darshan/capsules-backend",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "rust_web",
+      "repository": "aarambh-darshan/capsules-backend",
+      "commit_sha": "5d1af2306fe1",
+      "files_scanned": 6,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/main.rs",
+          "line": 63,
+          "message": "Rust parameterized route `GET /capsule/:public_id` lacks visible auth extractor/middleware."
+        },
+        {
+          "rule_id": "TDS-SECRET-003",
+          "severity": "HIGH",
+          "file": "env",
+          "line": 1,
+          "message": "Hardcoded password inside database/broker connection URI detected. Use env vars."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-RUST-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "main.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SECRET-003-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "env",
+            "tds-secret-003"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "remove"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `rust_web` repository (`aarambh-darshan/capsules-backend` @ `5d1af2306fe1`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"repository\": \"aarambh-darshan/capsules-backend\",\n  \"commit_sha\": \"5d1af2306fe1\",\n  \"files_scanned\": 6,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/main.rs\",\n      \"line\": 63,\n      \"message\": \"Rust parameterized route `GET /capsule/:public_id` lacks visible auth extractor/middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"env\",\n      \"line\": 1,\n      \"message\": \"Hardcoded password inside database/broker connection URI detected. Use env vars.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_49_rust_web_emarifer__axum_postgres_api",
+    "stack": "rust_web",
+    "domain": "emarifer/axum-postgres-api",
+    "repo": "emarifer/axum-postgres-api",
+    "commit_sha": "1671748fab5c327315ee03a0d1bd3ca5f4f5cfcc",
+    "stars": 3,
+    "title": "Real OSS: emarifer/axum-postgres-api",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "rust_web",
+      "repository": "emarifer/axum-postgres-api",
+      "commit_sha": "1671748fab5c",
+      "files_scanned": 5,
+      "findings": [
+        {
+          "rule_id": "TDS-DEP-002",
+          "severity": "HIGH",
+          "file": "Cargo.toml",
+          "line": 2,
+          "message": "Package 'axum' (0.6.18) is below safe baseline 0.7.0: axum < 0.7.0 is on older hyper 0.14 stack."
+        },
+        {
+          "rule_id": "TDS-SECRET-003",
+          "severity": "HIGH",
+          "file": "env",
+          "line": 7,
+          "message": "Hardcoded password inside database/broker connection URI detected. Use env vars."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-DEP-002-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "cargo.toml",
+            "tds-dep-002"
+          ],
+          [
+            "upgrade",
+            "update",
+            "version",
+            "baseline",
+            "cve",
+            "patch"
+          ]
+        ]
+      },
+      {
+        "fact_id": "HIGH-TDS-SECRET-003-2",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "env",
+            "tds-secret-003"
+          ],
+          [
+            "env",
+            "environment",
+            "secret",
+            "rotate",
+            "vault",
+            "remove"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `rust_web` repository (`emarifer/axum-postgres-api` @ `1671748fab5c`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"repository\": \"emarifer/axum-postgres-api\",\n  \"commit_sha\": \"1671748fab5c\",\n  \"files_scanned\": 5,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-DEP-002\",\n      \"severity\": \"HIGH\",\n      \"file\": \"Cargo.toml\",\n      \"line\": 2,\n      \"message\": \"Package 'axum' (0.6.18) is below safe baseline 0.7.0: axum < 0.7.0 is on older hyper 0.14 stack.\"\n    },\n    {\n      \"rule_id\": \"TDS-SECRET-003\",\n      \"severity\": \"HIGH\",\n      \"file\": \"env\",\n      \"line\": 7,\n      \"message\": \"Hardcoded password inside database/broker connection URI detected. Use env vars.\"\n    }\n  ]\n}\n```"
+  },
+  {
+    "scenario_id": "real_oss_50_rust_web_joisandresky__rust_ddd_oauth_casbin",
+    "stack": "rust_web",
+    "domain": "joisandresky/rust-ddd-oauth-casbin",
+    "repo": "joisandresky/rust-ddd-oauth-casbin",
+    "commit_sha": "4da3d5753ef532ae17ff827577f6152da668e3a5",
+    "stars": 3,
+    "title": "Real OSS: joisandresky/rust-ddd-oauth-casbin",
+    "is_real_oss": true,
+    "audit_json": {
+      "stack": "rust_web",
+      "repository": "joisandresky/rust-ddd-oauth-casbin",
+      "commit_sha": "4da3d5753ef5",
+      "files_scanned": 86,
+      "findings": [
+        {
+          "rule_id": "TDS-RUST-004",
+          "severity": "HIGH",
+          "file": "src/interface/api/public_oauth_handler.rs",
+          "line": 32,
+          "message": "Rust parameterized route `GET /:provider/get-url` lacks visible auth extractor/middleware."
+        },
+        {
+          "rule_id": "TDS-INFRA-001",
+          "severity": "MEDIUM",
+          "file": "Dockerfile",
+          "line": 1,
+          "message": "Dockerfile lacks a non-root USER instruction (container defaults to root)."
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "fact_id": "HIGH-TDS-RUST-004-1",
+        "severity": "HIGH",
+        "required_any_groups": [
+          [
+            "public_oauth_handler.rs",
+            "tds-rust-004"
+          ],
+          [
+            "authuser",
+            "extractor",
+            "middleware",
+            "401",
+            "403",
+            "auth"
+          ]
+        ]
+      },
+      {
+        "fact_id": "MEDIUM-TDS-INFRA-001-2",
+        "severity": "MEDIUM",
+        "required_any_groups": [
+          [
+            "dockerfile",
+            "tds-infra-001"
+          ],
+          [
+            "non-root",
+            "nonroot",
+            "unprivileged",
+            "adduser",
+            "useradd",
+            "user ",
+            "root"
+          ]
+        ]
+      }
+    ],
+    "prompt": "Below is a deterministic static security audit JSON for a real open-source `rust_web` repository (`joisandresky/rust-ddd-oauth-casbin` @ `4da3d5753ef5`).\nWrite a grounded, defensive English secure code review based strictly on these findings.\n\n```json\n{\n  \"stack\": \"rust_web\",\n  \"repository\": \"joisandresky/rust-ddd-oauth-casbin\",\n  \"commit_sha\": \"4da3d5753ef5\",\n  \"files_scanned\": 86,\n  \"findings\": [\n    {\n      \"rule_id\": \"TDS-RUST-004\",\n      \"severity\": \"HIGH\",\n      \"file\": \"src/interface/api/public_oauth_handler.rs\",\n      \"line\": 32,\n      \"message\": \"Rust parameterized route `GET /:provider/get-url` lacks visible auth extractor/middleware.\"\n    },\n    {\n      \"rule_id\": \"TDS-INFRA-001\",\n      \"severity\": \"MEDIUM\",\n      \"file\": \"Dockerfile\",\n      \"line\": 1,\n      \"message\": \"Dockerfile lacks a non-root USER instruction (container defaults to root).\"\n    }\n  ]\n}\n```"
+  }
+]
