@@ -16,7 +16,7 @@ from pathlib import Path
 PAPER_DIR = Path(__file__).resolve().parent
 MD_PATH = PAPER_DIR / "paper.md"
 HTML_PATH = PAPER_DIR / "paper_print.html"
-PDF_PATH = PAPER_DIR / "defensive_tds_rlaif_paper.pdf"
+PDF_PATH = PAPER_DIR / "manuscript_en.pdf"
 
 
 def _find_chrome() -> str:
@@ -546,9 +546,8 @@ def main() -> int:
     _assert_no_raw_latex(html_out, "manuscript_en")
     HTML_PATH.write_text(html_out, encoding="utf-8")
     _chrome_print(HTML_PATH, PDF_PATH)
-    manuscript_copy = PAPER_DIR / "manuscript_en.pdf"
-    manuscript_copy.write_bytes(PDF_PATH.read_bytes())
-    print(f"[render_pdf] Wrote {PDF_PATH.name} & {manuscript_copy.name} ({PDF_PATH.stat().st_size / 1024.0:.1f} KB).")
+    HTML_PATH.unlink(missing_ok=True)
+    print(f"[render_pdf] Wrote {PDF_PATH.name} ({PDF_PATH.stat().st_size / 1024.0:.1f} KB).")
 
     ko_md = PAPER_DIR / "summary_ko.md"
     if ko_md.exists():

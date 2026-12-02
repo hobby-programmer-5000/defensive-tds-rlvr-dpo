@@ -86,8 +86,7 @@ python paper_study/eval_v2_all.py --kind local --tag M5_selfplay_exec_dpo_15b --
   title        = {Closing the Edge--Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories},
   year         = {2026},
   version      = {2.0.0},
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24720841},
-  url          = {https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo}
+  howpublished = {GitHub Release v2.0.0},
+  url          = {https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo/releases/tag/v2.0.0}
 }
 ```

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark, or preprint, please cite it as below."
+title: "Closing the Edge–Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories"
+type: software
+version: "2.0.0"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo"
+url: "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo/releases/tag/v2.0.0"
+authors:
+  - name: "hobby-programmer-5000"
+    email: "hobbyprogrammer5000@gmail.com"
+    affiliation: "Independent Researcher"
+  - name: "Antigravity (Google DeepMind AI Assistant)"
+    affiliation: "AI Co-Author (Google DeepMind Antigravity)"
+keywords:
+  - defensive application security
+  - execution-verified RLVR
+  - self-play iterative RPO
+  - Direct Preference Optimization
+  - on-policy preference alignment
+  - small language models
+  - on-premise code review
+  - static analysis
+abstract: >-
+  Strictly defensive Test-Driven Security (TDS) polyglot static-analysis platform,
+  50-repository real public GitHub benchmark (50 unique commit SHAs across 8 backend
+  stacks, 0% synthetic held-out leakage), 16-task live runnable security-patch
+  Execution Pass@1 suite, and reproducible 8 GB consumer-GPU pure pi_SFT self-play
+  execution-verified RPO-DPO alignment pipeline across Qwen2.5-Coder-1.5B (3 seeds)
+  and DeepSeek-Coder-1.3B against local 7B and three Google hosted Gemini API tiers.
