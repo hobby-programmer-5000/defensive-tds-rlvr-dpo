@@ -1,8 +1,12 @@
-# Defensive TDS: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories (v2.0.0)
+# Defensive TDS: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories (v2.0)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24739787.svg)](https://doi.org/10.5281/zenodo.24739787)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24717733.svg)](https://doi.org/10.5281/zenodo.24717733)
 
 **Closing the Edge–Frontier Gap in Defensive Code Review on a Single 8 GB Consumer GPU**
 
 - **Authors:** `hobby-programmer-5000` (`hobbyprogrammer5000@gmail.com`, Independent Researcher) & `Antigravity` (AI Co-Author, Google DeepMind AI Assistant) — full CRediT roles in [CONTRIBUTORS.md](CONTRIBUTORS.md)
+- **Zenodo Preprint Archive (Permanent DOI):** https://doi.org/10.5281/zenodo.24739787 (Version `2.0.1`) · Concept DOI (all versions): https://doi.org/10.5281/zenodo.24717733
 - **Paper PDFs (v2.0.0):** [manuscript_en.pdf](paper_study/paper/manuscript_en.pdf) · [executive_summary_ko.pdf](paper_study/paper/executive_summary_ko.pdf)
 - **LaTeX & BibTeX:** [paper_study/paper/paper.tex](paper_study/paper/paper.tex) · [paper_study/paper/references.bib](paper_study/paper/references.bib) (14/14 verified DOIs)
 - **Markdown Sources:** [paper_study/paper/paper.md](paper_study/paper/paper.md) · [paper_study/paper/summary_ko.md](paper_study/paper/summary_ko.md)
@@ -85,8 +89,9 @@ python paper_study/eval_v2_all.py --kind local --tag M5_selfplay_exec_dpo_15b --
   author       = {hobby-programmer-5000 and Antigravity (Google DeepMind AI Assistant)},
   title        = {Closing the Edge--Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories},
   year         = {2026},
-  version      = {2.0.0},
-  howpublished = {GitHub Release v2.0.0},
-  url          = {https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo/releases/tag/v2.0.0}
+  version      = {2.0.1},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24739787},
+  url          = {https://doi.org/10.5281/zenodo.24739787}
 }
 ```

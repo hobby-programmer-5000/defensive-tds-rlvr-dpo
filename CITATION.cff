@@ -2,11 +2,19 @@ cff-version: 1.2.0
 message: "If you use this software, benchmark, or preprint, please cite it as below."
 title: "Closing the Edge–Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Preference Alignment Across 50 Real Open-Source Repositories"
 type: software
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-02"
+doi: "10.5281/zenodo.24739787"
 license: MIT
 repository-code: "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo"
-url: "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo/releases/tag/v2.0.0"
+url: "https://doi.org/10.5281/zenodo.24739787"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24739787"
+    description: "Zenodo Preprint & Full Archival Bundle (Version 2.0.1)"
+  - type: doi
+    value: "10.5281/zenodo.24717733"
+    description: "Zenodo Concept DOI (always resolves to latest version)"
 authors:
   - name: "hobby-programmer-5000"
     email: "hobbyprogrammer5000@gmail.com"
