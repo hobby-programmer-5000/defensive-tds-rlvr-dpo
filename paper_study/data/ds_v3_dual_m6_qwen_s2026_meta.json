@@ -1,0 +1,10 @@
+{
+  "tag": "m6_qwen_s2026",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "sft_adapter": "M6_multitask_sft_15b_s2026",
+  "total_pairs": 122,
+  "pure_selfplay_review_pairs": 92,
+  "pure_selfplay_patch_pairs": 15,
+  "sft_ref_vs_onpolicy_patch_pairs": 15,
+  "extra_api_cost_usd": 0.0
+}

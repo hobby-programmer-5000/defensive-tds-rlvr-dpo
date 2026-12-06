@@ -1,0 +1,60 @@
+{
+  "tag": "dp2_deepseek_s42",
+  "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "sft_adapter": "DP1_deepseek_patch_sft",
+  "k_patch": 8,
+  "max_pairs_per_task": 2,
+  "patch_token_share_pct": 100.0,
+  "disjoint_from_exec16": true,
+  "extra_api_cost_usd": 0.0,
+  "total_pairs": 47,
+  "pure_selfplay_patch_pairs": 35,
+  "sft_ref_vs_onpolicy_patch_pairs": 12,
+  "tasks_any_pass": 20,
+  "tasks_all_pass": 2,
+  "total_candidates_executed": 256,
+  "cand_compile_rate": 0.875,
+  "cand_exec_rate": 0.293,
+  "by_stack": {
+    "fastapi": {
+      "n": 32,
+      "compile": 30,
+      "exec": 3
+    },
+    "django": {
+      "n": 32,
+      "compile": 31,
+      "exec": 19
+    },
+    "flask": {
+      "n": 32,
+      "compile": 32,
+      "exec": 6
+    },
+    "express_nestjs": {
+      "n": 32,
+      "compile": 32,
+      "exec": 13
+    },
+    "nextjs": {
+      "n": 32,
+      "compile": 30,
+      "exec": 11
+    },
+    "spring_boot": {
+      "n": 32,
+      "compile": 16,
+      "exec": 6
+    },
+    "go_web": {
+      "n": 32,
+      "compile": 32,
+      "exec": 7
+    },
+    "rust_web": {
+      "n": 32,
+      "compile": 21,
+      "exec": 10
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "model_tag": "DP2_deepseek_patch_exec_rpo",
+  "n_tasks": 16,
+  "compile_passed": 13,
+  "exec_passed": 3,
+  "compile_pass_at_1": 0.8125,
+  "exec_pass_at_1": 0.1875,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 1,
+      "exec": 1
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 0,
+      "exec": 0
+    }
+  },
+  "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "adapter": "DP2_deepseek_patch_exec_rpo",
+  "wall_time_s": 130.72,
+  "peak_vram_mib": 3350.0
+}

@@ -1,0 +1,55 @@
+{
+  "model_tag": "A3_gemini4_neon",
+  "n_tasks": 16,
+  "compile_passed": 15,
+  "exec_passed": 14,
+  "compile_pass_at_1": 0.9375,
+  "exec_pass_at_1": 0.875,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 1,
+      "exec": 1
+    }
+  },
+  "profile": "gemini_neon",
+  "model": "gemini-4-neon",
+  "wall_time_s": 148.21,
+  "stage_cost_usd": 0.427497,
+  "cumulative_api_usd": 4.763658
+}

@@ -1,0 +1,60 @@
+{
+  "tag": "p2_qwen_s42",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "sft_adapter": "P1_patch_sft_15b",
+  "k_patch": 8,
+  "max_pairs_per_task": 2,
+  "patch_token_share_pct": 100.0,
+  "disjoint_from_exec16": true,
+  "extra_api_cost_usd": 0.0,
+  "total_pairs": 48,
+  "pure_selfplay_patch_pairs": 34,
+  "sft_ref_vs_onpolicy_patch_pairs": 14,
+  "tasks_any_pass": 18,
+  "tasks_all_pass": 1,
+  "total_candidates_executed": 256,
+  "cand_compile_rate": 0.7969,
+  "cand_exec_rate": 0.1641,
+  "by_stack": {
+    "fastapi": {
+      "n": 32,
+      "compile": 31,
+      "exec": 4
+    },
+    "django": {
+      "n": 32,
+      "compile": 32,
+      "exec": 7
+    },
+    "flask": {
+      "n": 32,
+      "compile": 32,
+      "exec": 10
+    },
+    "express_nestjs": {
+      "n": 32,
+      "compile": 32,
+      "exec": 9
+    },
+    "nextjs": {
+      "n": 32,
+      "compile": 30,
+      "exec": 3
+    },
+    "spring_boot": {
+      "n": 32,
+      "compile": 11,
+      "exec": 4
+    },
+    "go_web": {
+      "n": 32,
+      "compile": 29,
+      "exec": 2
+    },
+    "rust_web": {
+      "n": 32,
+      "compile": 7,
+      "exec": 3
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "model_tag": "U1_frontier_hydrogen",
+  "n_tasks": 16,
+  "compile_passed": 15,
+  "exec_passed": 14,
+  "compile_pass_at_1": 0.9375,
+  "exec_pass_at_1": 0.875,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 1,
+      "exec": 1
+    }
+  },
+  "profile": "gemini_hydrogen",
+  "model": "gemini-4-hydrogen",
+  "stage_cost_usd": 0.071199,
+  "wall_time_s": 168.11,
+  "rescored_v3_harness": true,
+  "changed_tasks": [
+    [
+      "exec_11_spring_auth",
+      "False->True"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "d6_deepseek_s42",
+  "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "sft_adapter": "D6_deepseek_multitask_sft",
+  "total_pairs": 72,
+  "pure_selfplay_review_pairs": 44,
+  "pure_selfplay_patch_pairs": 12,
+  "sft_ref_vs_onpolicy_patch_pairs": 16,
+  "extra_api_cost_usd": 0.0
+}

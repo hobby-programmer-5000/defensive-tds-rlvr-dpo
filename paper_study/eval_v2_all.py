@@ -59,10 +59,10 @@ def _run_exec_task_safe(task: ExecTask, candidate_code: str) -> dict[str, Any]:
         (d / task.filename).write_text(candidate_code, encoding="utf-8")
         (d / task.test_filename).write_text(task.test_code, encoding="utf-8")
         try:
-            c = subprocess.run([str(VENV_PY), "-m", "py_compile", str(d / task.filename)], capture_output=True, text=True, timeout=15)
+            c = subprocess.run([str(VENV_PY), "-m", "py_compile", str(d / task.filename)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
             if c.returncode != 0:
                 return {"task_id": task.task_id, "stack": task.stack, "compile_pass": False, "exec_pass": False, "error": c.stderr.strip()[:200]}
-            r = subprocess.run([str(VENV_PY), "-m", "pytest", "-q", str(d / task.test_filename)], cwd=str(d), capture_output=True, text=True, timeout=20)
+            r = subprocess.run([str(VENV_PY), "-m", "pytest", "-q", str(d / task.test_filename)], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
             return {
                 "task_id": task.task_id,
                 "stack": task.stack,
@@ -248,45 +248,62 @@ def eval_local_target(
     import torch
 
     RESULTS_V2_DIR.mkdir(parents=True, exist_ok=True)
+    run_tag = f"{tag}{suffix}"
+    need_oss50 = ("oss50" in suites) and not (RESULTS_V2_DIR / f"oss50_{run_tag}_meta.json").exists()
+    need_exec16 = ("exec16" in suites) and not (RESULTS_V2_DIR / f"exec16_{run_tag}_meta.json").exists()
+    if not need_oss50 and not need_exec16:
+        print(f"[cache-hit] Both requested suites already cached on disk for {run_tag}; skipping.", flush=True)
+        return
+
     adapter_dir = (MODELS_DIR / adapter_name) if adapter_name else None
     model, tokenizer, eff_base = _load_local_model(base_model, adapter_dir)
-    run_tag = f"{tag}{suffix}"
 
-    if "oss50" in suites:
+    if need_oss50:
         heldout = json.loads((DATA_DIR / "heldout_50_real_oss.json").read_text(encoding="utf-8"))
-        t0 = time.perf_counter()
-        gens, peak_mb = _local_generate_batch(
-            model,
-            tokenizer,
-            [s["prompt"] for s in heldout],
-            TEACHER_SYSTEM_PROMPT_EN,
-            batch_size=batch_size,
-            max_new_tokens=max_new_tokens,
-        )
-        rows = []
-        for s, (resp, p_tok, o_tok, dt) in zip(heldout, gens, strict=True):
-            rlvr = score_rlvr_en(resp, s)
-            ex = verify_review_code_blocks(resp, s["stack"])
-            rows.append(
-                {
-                    "scenario_id": s["scenario_id"],
-                    "stack": s["stack"],
-                    "repo": s["repo"],
-                    "commit_sha": s["commit_sha"],
-                    "is_real_oss": True,
-                    "model_tag": run_tag,
-                    "response": resp,
-                    "prompt_tokens": p_tok,
-                    "output_tokens": o_tok,
-                    "elapsed_s": dt,
-                    "rlvr": rlvr.to_dict(),
-                    "exec_audit": ex.to_dict(),
-                }
-            )
         out_p = RESULTS_V2_DIR / f"oss50_{run_tag}.jsonl"
-        with out_p.open("w", encoding="utf-8") as f:
-            for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        done_map: dict[str, dict[str, Any]] = {}
+        if out_p.exists():
+            for line in out_p.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    obj = json.loads(line)
+                    done_map[obj["scenario_id"]] = obj
+        todo = [s for s in heldout if s["scenario_id"] not in done_map]
+        t0 = time.perf_counter()
+        peak_mb = 0.0
+        with out_p.open("a", encoding="utf-8") as fout:
+            for start in range(0, len(todo), batch_size):
+                chunk = todo[start : start + batch_size]
+                gens, c_peak = _local_generate_batch(
+                    model,
+                    tokenizer,
+                    [s["prompt"] for s in chunk],
+                    TEACHER_SYSTEM_PROMPT_EN,
+                    batch_size=len(chunk),
+                    max_new_tokens=max_new_tokens,
+                )
+                peak_mb = max(peak_mb, c_peak)
+                for s, (resp, p_tok, o_tok, dt) in zip(chunk, gens, strict=True):
+                    rlvr = score_rlvr_en(resp, s)
+                    ex = verify_review_code_blocks(resp, s["stack"])
+                    row = {
+                        "scenario_id": s["scenario_id"],
+                        "stack": s["stack"],
+                        "repo": s["repo"],
+                        "commit_sha": s["commit_sha"],
+                        "is_real_oss": True,
+                        "model_tag": run_tag,
+                        "response": resp,
+                        "prompt_tokens": p_tok,
+                        "output_tokens": o_tok,
+                        "elapsed_s": dt,
+                        "rlvr": rlvr.to_dict(),
+                        "exec_audit": ex.to_dict(),
+                    }
+                    fout.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    fout.flush()
+                    done_map[s["scenario_id"]] = row
+                print(f"  [oss50:{run_tag}] cached {len(done_map)}/{len(heldout)} ({time.perf_counter() - t0:.1f}s)", flush=True)
+        rows = [done_map[s["scenario_id"]] for s in heldout if s["scenario_id"] in done_map]
         meta = _summarize_oss50(
             run_tag,
             rows,
@@ -301,7 +318,7 @@ def eval_local_target(
         (RESULTS_V2_DIR / f"oss50_{run_tag}_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         print(f"[oss50:{run_tag}]", json.dumps(meta), flush=True)
 
-    if "exec16" in suites:
+    if need_exec16:
         tasks = get_exec_tasks()
         t0 = time.perf_counter()
         gens, peak_mb = _local_generate_batch(

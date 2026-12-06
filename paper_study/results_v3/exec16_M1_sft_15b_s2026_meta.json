@@ -1,0 +1,55 @@
+{
+  "model_tag": "M1_sft_15b_s2026",
+  "n_tasks": 16,
+  "compile_passed": 12,
+  "exec_passed": 4,
+  "compile_pass_at_1": 0.75,
+  "exec_pass_at_1": 0.25,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 1,
+      "exec": 1
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 0,
+      "exec": 0
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 1,
+      "exec": 0
+    }
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter": "M1_sft_15b_s2026",
+  "wall_time_s": 52.34,
+  "rescored_v3_harness": true,
+  "changed_tasks": []
+}

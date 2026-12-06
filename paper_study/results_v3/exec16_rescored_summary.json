@@ -1,0 +1,181 @@
+{
+  "A1_gemma4_26b_free": {
+    "compile_passed": 16,
+    "exec_passed": 14,
+    "compile_pass_at_1": 1.0,
+    "exec_pass_at_1": 0.875,
+    "changed": [
+      [
+        "exec_10_nextjs_auth_headers",
+        "False->True"
+      ],
+      [
+        "exec_13_go_auth_middleware",
+        "False->True"
+      ],
+      [
+        "exec_14_go_tls",
+        "False->True"
+      ],
+      [
+        "exec_15_rust_cors",
+        "False->True"
+      ]
+    ]
+  },
+  "A2_gemini38_flash": {
+    "compile_passed": 16,
+    "exec_passed": 15,
+    "compile_pass_at_1": 1.0,
+    "exec_pass_at_1": 0.9375,
+    "changed": [
+      [
+        "exec_11_spring_auth",
+        "False->True"
+      ],
+      [
+        "exec_12_spring_actuator",
+        "False->True"
+      ]
+    ]
+  },
+  "A3_gemini4_neon": {
+    "compile_passed": 15,
+    "exec_passed": 15,
+    "compile_pass_at_1": 0.9375,
+    "exec_pass_at_1": 0.9375,
+    "changed": [
+      [
+        "exec_13_go_auth_middleware",
+        "False->True"
+      ]
+    ]
+  },
+  "B1_ollama_7b": {
+    "compile_passed": 15,
+    "exec_passed": 8,
+    "compile_pass_at_1": 0.9375,
+    "exec_pass_at_1": 0.5,
+    "changed": []
+  },
+  "D0_deepseek_base": {
+    "compile_passed": 15,
+    "exec_passed": 7,
+    "compile_pass_at_1": 0.9375,
+    "exec_pass_at_1": 0.4375,
+    "changed": []
+  },
+  "D1_deepseek_sft": {
+    "compile_passed": 14,
+    "exec_passed": 5,
+    "compile_pass_at_1": 0.875,
+    "exec_pass_at_1": 0.3125,
+    "changed": [
+      [
+        "exec_11_spring_auth",
+        "False->False"
+      ]
+    ]
+  },
+  "D5_deepseek_iter_exec_dpo": {
+    "compile_passed": 14,
+    "exec_passed": 5,
+    "compile_pass_at_1": 0.875,
+    "exec_pass_at_1": 0.3125,
+    "changed": [
+      [
+        "exec_11_spring_auth",
+        "False->False"
+      ]
+    ]
+  },
+  "M0_base_15b": {
+    "compile_passed": 15,
+    "exec_passed": 6,
+    "compile_pass_at_1": 0.9375,
+    "exec_pass_at_1": 0.375,
+    "changed": []
+  },
+  "M1_sft_15b": {
+    "compile_passed": 12,
+    "exec_passed": 4,
+    "compile_pass_at_1": 0.75,
+    "exec_pass_at_1": 0.25,
+    "changed": []
+  },
+  "M1_sft_15b_s1337": {
+    "compile_passed": 11,
+    "exec_passed": 3,
+    "compile_pass_at_1": 0.6875,
+    "exec_pass_at_1": 0.1875,
+    "changed": []
+  },
+  "M1_sft_15b_s2026": {
+    "compile_passed": 12,
+    "exec_passed": 4,
+    "compile_pass_at_1": 0.75,
+    "exec_pass_at_1": 0.25,
+    "changed": []
+  },
+  "M2_synth_dpo_15b": {
+    "compile_passed": 15,
+    "exec_passed": 6,
+    "compile_pass_at_1": 0.9375,
+    "exec_pass_at_1": 0.375,
+    "changed": []
+  },
+  "M3_onpolicy_dpo_15b": {
+    "compile_passed": 15,
+    "exec_passed": 6,
+    "compile_pass_at_1": 0.9375,
+    "exec_pass_at_1": 0.375,
+    "changed": []
+  },
+  "M4_sft_dpo_15b": {
+    "compile_passed": 11,
+    "exec_passed": 5,
+    "compile_pass_at_1": 0.6875,
+    "exec_pass_at_1": 0.3125,
+    "changed": []
+  },
+  "M5_iter_exec_dpo_15b": {
+    "compile_passed": 11,
+    "exec_passed": 4,
+    "compile_pass_at_1": 0.6875,
+    "exec_pass_at_1": 0.25,
+    "changed": []
+  },
+  "M5_selfplay_exec_dpo_15b": {
+    "compile_passed": 12,
+    "exec_passed": 4,
+    "compile_pass_at_1": 0.75,
+    "exec_pass_at_1": 0.25,
+    "changed": []
+  },
+  "M5_selfplay_exec_dpo_15b_s1337": {
+    "compile_passed": 11,
+    "exec_passed": 3,
+    "compile_pass_at_1": 0.6875,
+    "exec_pass_at_1": 0.1875,
+    "changed": []
+  },
+  "M5_selfplay_exec_dpo_15b_s2026": {
+    "compile_passed": 12,
+    "exec_passed": 3,
+    "compile_pass_at_1": 0.75,
+    "exec_pass_at_1": 0.1875,
+    "changed": []
+  },
+  "U1_frontier_hydrogen": {
+    "compile_passed": 15,
+    "exec_passed": 14,
+    "compile_pass_at_1": 0.9375,
+    "exec_pass_at_1": 0.875,
+    "changed": [
+      [
+        "exec_11_spring_auth",
+        "False->True"
+      ]
+    ]
+  }
+}

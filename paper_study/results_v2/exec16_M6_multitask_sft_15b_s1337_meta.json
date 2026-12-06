@@ -1,0 +1,54 @@
+{
+  "model_tag": "M6_multitask_sft_15b_s1337",
+  "n_tasks": 16,
+  "compile_passed": 12,
+  "exec_passed": 2,
+  "compile_pass_at_1": 0.75,
+  "exec_pass_at_1": 0.125,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 1,
+      "exec": 0
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 0,
+      "exec": 0
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 1,
+      "exec": 0
+    }
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter": "M6_multitask_sft_15b_s1337",
+  "wall_time_s": 70.31,
+  "peak_vram_mib": 3177.3
+}

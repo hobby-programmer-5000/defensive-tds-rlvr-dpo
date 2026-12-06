@@ -86,13 +86,13 @@ def _supports_system_role(tokenizer: Any) -> bool:
         return False
 
 
-def _make_prompt_msgs(user_prompt: str, supports_sys: bool) -> list[dict[str, str]]:
+def _make_prompt_msgs(user_prompt: str, supports_sys: bool, system_prompt: str = TEACHER_SYSTEM_PROMPT_EN) -> list[dict[str, str]]:
     if supports_sys:
         return [
-            {"role": "system", "content": TEACHER_SYSTEM_PROMPT_EN},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ]
-    return [{"role": "user", "content": f"{TEACHER_SYSTEM_PROMPT_EN}\n\n{user_prompt}"}]
+    return [{"role": "user", "content": f"{system_prompt}\n\n{user_prompt}"}]
 
 
 def train_sft(
@@ -121,7 +121,7 @@ def train_sft(
 
     formatted = [
         {
-            "prompt": _make_prompt_msgs(r["prompt"], supports_sys),
+            "prompt": _make_prompt_msgs(r["prompt"], supports_sys, r.get("system_prompt") or TEACHER_SYSTEM_PROMPT_EN),
             "completion": [{"role": "assistant", "content": r["completion"]}],
         }
         for r in rows
@@ -149,7 +149,9 @@ def train_sft(
         "bf16": use_bf16,
         "fp16": has_cuda and not use_bf16,
         "logging_steps": 5,
-        "save_strategy": "no",
+        "save_strategy": "steps",
+        "save_steps": 15,
+        "save_total_limit": 2,
         "seed": seed,
         "data_seed": seed,
         "warmup_steps": 3,
@@ -177,12 +179,19 @@ def train_sft(
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.perf_counter()
-    result = trainer.train()
+    ckpts = sorted(out_dir.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[-1]) if p.name.split("-")[-1].isdigit() else -1)
+    resume_ckpt = str(ckpts[-1]) if ckpts else None
+    if resume_ckpt:
+        print(f"[resume] Resuming SFT from disk checkpoint: {resume_ckpt}", flush=True)
+    result = trainer.train(resume_from_checkpoint=resume_ckpt)
     elapsed = time.perf_counter() - t0
     peak_vram_mib = torch.cuda.max_memory_allocated() / (1024 * 1024)
 
     trainer.save_model(str(out_dir))
     tokenizer.save_pretrained(str(out_dir))
+    import shutil as _shutil
+    for _ck in out_dir.glob("checkpoint-*"):
+        _shutil.rmtree(_ck, ignore_errors=True)
     (out_dir / "tds_stage_meta.json").write_text(
         json.dumps({"base_model": base_model, "init_adapter": None, "method": "SFT", "seed": seed}, indent=2),
         encoding="utf-8",
@@ -242,7 +251,7 @@ def train_rpo_dpo(
 
     formatted = [
         {
-            "prompt": _make_prompt_msgs(r["prompt"], supports_sys),
+            "prompt": _make_prompt_msgs(r["prompt"], supports_sys, r.get("system_prompt") or TEACHER_SYSTEM_PROMPT_EN),
             "chosen": [{"role": "assistant", "content": r["chosen"]}],
             "rejected": [{"role": "assistant", "content": r["rejected"]}],
         }
@@ -277,7 +286,9 @@ def train_rpo_dpo(
         "bf16": use_bf16,
         "fp16": has_cuda and not use_bf16,
         "logging_steps": 5,
-        "save_strategy": "no",
+        "save_strategy": "steps",
+        "save_steps": 15,
+        "save_total_limit": 2,
         "seed": seed,
         "data_seed": seed,
         "warmup_steps": 3,
@@ -304,12 +315,19 @@ def train_rpo_dpo(
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.perf_counter()
-    result = trainer.train()
+    ckpts = sorted(out_dir.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[-1]) if p.name.split("-")[-1].isdigit() else -1)
+    resume_ckpt = str(ckpts[-1]) if ckpts else None
+    if resume_ckpt:
+        print(f"[resume] Resuming SFT from disk checkpoint: {resume_ckpt}", flush=True)
+    result = trainer.train(resume_from_checkpoint=resume_ckpt)
     elapsed = time.perf_counter() - t0
     peak_vram_mib = torch.cuda.max_memory_allocated() / (1024 * 1024)
 
     trainer.save_model(str(out_dir))
     tokenizer.save_pretrained(str(out_dir))
+    import shutil as _shutil
+    for _ck in out_dir.glob("checkpoint-*"):
+        _shutil.rmtree(_ck, ignore_errors=True)
     (out_dir / "tds_stage_meta.json").write_text(
         json.dumps(
             {

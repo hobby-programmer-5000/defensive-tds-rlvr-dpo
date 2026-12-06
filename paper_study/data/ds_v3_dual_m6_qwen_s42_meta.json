@@ -1,0 +1,10 @@
+{
+  "tag": "m6_qwen_s42",
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "sft_adapter": "M6_multitask_sft_15b",
+  "total_pairs": 138,
+  "pure_selfplay_review_pairs": 107,
+  "pure_selfplay_patch_pairs": 14,
+  "sft_ref_vs_onpolicy_patch_pairs": 17,
+  "extra_api_cost_usd": 0.0
+}

@@ -1,0 +1,54 @@
+{
+  "model_tag": "P2_patch_exec_rpo_15b",
+  "n_tasks": 16,
+  "compile_passed": 13,
+  "exec_passed": 3,
+  "compile_pass_at_1": 0.8125,
+  "exec_pass_at_1": 0.1875,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 1,
+      "exec": 1
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 0
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 0,
+      "exec": 0
+    }
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter": "P2_patch_exec_rpo_15b",
+  "wall_time_s": 41.49,
+  "peak_vram_mib": 3177.4
+}

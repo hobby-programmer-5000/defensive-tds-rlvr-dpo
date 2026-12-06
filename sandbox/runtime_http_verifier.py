@@ -231,7 +231,12 @@ def verify_http_service(
     checks_executed = 0
     checks_passed = 0
 
-    client_kwargs: dict[str, Any] = {"base_url": clean_base, "timeout": timeout_s, "follow_redirects": False}
+    client_kwargs: dict[str, Any] = {
+        "base_url": clean_base,
+        "timeout": timeout_s,
+        "follow_redirects": False,
+        "trust_env": bool(allow_remote),
+    }
     if transport is not None:
         client_kwargs["transport"] = transport
 

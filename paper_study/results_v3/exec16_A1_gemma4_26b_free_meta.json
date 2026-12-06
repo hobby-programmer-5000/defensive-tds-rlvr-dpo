@@ -1,0 +1,73 @@
+{
+  "model_tag": "A1_gemma4_26b_free",
+  "n_tasks": 16,
+  "compile_passed": 16,
+  "exec_passed": 14,
+  "compile_pass_at_1": 1.0,
+  "exec_pass_at_1": 0.875,
+  "by_stack": {
+    "fastapi": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "django": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "flask": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "express_nestjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 1
+    },
+    "nextjs": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "spring_boot": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "go_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    },
+    "rust_web": {
+      "n": 2,
+      "compile": 2,
+      "exec": 2
+    }
+  },
+  "profile": "gemma4_26b_free",
+  "model": "gemma-4-26b-a4b-it",
+  "stage_cost_usd": 0.0,
+  "wall_time_s": 613.94,
+  "rescored_v3_harness": true,
+  "changed_tasks": [
+    [
+      "exec_10_nextjs_auth_headers",
+      "False->True"
+    ],
+    [
+      "exec_13_go_auth_middleware",
+      "False->True"
+    ],
+    [
+      "exec_14_go_tls",
+      "False->True"
+    ],
+    [
+      "exec_15_rust_cors",
+      "False->True"
+    ]
+  ]
+}

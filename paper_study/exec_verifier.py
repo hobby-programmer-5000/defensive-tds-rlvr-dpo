@@ -96,7 +96,7 @@ def _check_ts_js(code: str, lang_hint: str) -> tuple[bool, str]:
     with tempfile.TemporaryDirectory() as td:
         p = Path(td) / ("blk.ts" if is_ts else "blk.js")
         p.write_text(code_clean, encoding="utf-8")
-        r = subprocess.run(["node", "--no-warnings", "-e", script, str(p), "ts" if is_ts else "js"], capture_output=True, text=True, timeout=10)
+        r = subprocess.run(["node", "--no-warnings", "-e", script, str(p), "ts" if is_ts else "js"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
         if r.returncode == 0:
             return True, ""
         return False, (r.stderr or r.stdout).strip()[:160]
@@ -114,7 +114,7 @@ def _check_go(code: str) -> tuple[bool, str]:
         last_err = ""
         for cand in candidates:
             p.write_text(cand, encoding="utf-8")
-            r = subprocess.run(["gofmt", "-e", str(p)], capture_output=True, text=True, timeout=10)
+            r = subprocess.run(["gofmt", "-e", str(p)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
             if r.returncode == 0:
                 return True, ""
             last_err = r.stderr.strip()[:160]
@@ -140,7 +140,7 @@ def _check_java(code: str) -> tuple[bool, str]:
                 src = f"{imports}\nclass Snippet {{ void _m() {{\n{rest}\n}} }}\n"
         jf = d / "Snippet.java"
         jf.write_text(src, encoding="utf-8")
-        r = subprocess.run(["javac", "-Xmaxerrs", "5", "-d", str(d), str(jf)], capture_output=True, text=True, timeout=15)
+        r = subprocess.run(["javac", "-Xmaxerrs", "5", "-d", str(d), str(jf)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
         if r.returncode == 0:
             return True, ""
         err = r.stderr
@@ -171,7 +171,7 @@ def _check_rust(code: str) -> tuple[bool, str]:
             rf.write_text(cand, encoding="utf-8")
             r = subprocess.run(
                 ["rustc", "--edition", "2021", "--crate-type", "lib", "--emit=metadata", "-o", str(d / "libblk.rmeta"), str(rf)],
-                capture_output=True, text=True, timeout=15,
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45,
             )
             if r.returncode == 0:
                 return True, ""

@@ -1,0 +1,11 @@
+{
+  "dataset": "ds_sft_multitask_v3.jsonl",
+  "total_rows": 264,
+  "review_rows": 200,
+  "standalone_patch_rows": 64,
+  "unique_train_patch_tasks": 32,
+  "patch_repeat": 2,
+  "seed": 42,
+  "disjoint_from_exec16": true,
+  "extra_api_cost_usd": 0.0
+}

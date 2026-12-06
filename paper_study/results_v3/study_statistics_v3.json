@@ -1,0 +1,7365 @@
+{
+  "version": "3.0.0",
+  "n_real_oss_repos": 50,
+  "oss50_models": {
+    "A1_gemma4_26b_free": {
+      "n": 50,
+      "mean_rlvr": 0.9801,
+      "std_rlvr": 0.0511,
+      "rlvr_ci95": [
+        0.9645,
+        0.9925
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9633,
+      "mean_code_validity": 0.9143,
+      "code_validity_ci95": [
+        0.8583,
+        0.962
+      ],
+      "block_compile_rate": 0.9301,
+      "total_blocks_checked": 143,
+      "total_blocks_valid": 133,
+      "all_blocks_valid_rate": 0.78,
+      "all_blocks_valid_count": 39,
+      "stack_consistency_rate": 0.94,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.0,
+      "perfect_rlvr_count": 41,
+      "perfect_rlvr_rate": 0.82,
+      "mean_output_tokens": 713.5,
+      "mean_latency_s": 48.658,
+      "peak_vram_mib": null,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9274,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.98,
+          "mean_compile": 0.8333,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9583,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.99,
+          "mean_compile": 0.7381,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.975,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9667,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9758,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "A2_gemini38_flash": {
+      "n": 50,
+      "mean_rlvr": 0.9898,
+      "std_rlvr": 0.0445,
+      "rlvr_ci95": [
+        0.9758,
+        1.0
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 1.0,
+      "mean_code_validity": 0.9183,
+      "code_validity_ci95": [
+        0.865,
+        0.965
+      ],
+      "block_compile_rate": 0.9,
+      "total_blocks_checked": 110,
+      "total_blocks_valid": 99,
+      "all_blocks_valid_rate": 0.82,
+      "all_blocks_valid_count": 41,
+      "stack_consistency_rate": 1.0,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.0,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.0,
+      "perfect_rlvr_count": 47,
+      "perfect_rlvr_rate": 0.94,
+      "mean_output_tokens": 968.2,
+      "mean_latency_s": 10.251,
+      "peak_vram_mib": null,
+      "stage_cost_usd": 0.205205,
+      "cost_per_1k_audits_usd": 4.1,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9274,
+          "mean_compile": 0.9524,
+          "trunc_rate": 0.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8889,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.7738,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8333,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "A3_gemini4_neon": {
+      "n": 50,
+      "mean_rlvr": 0.9911,
+      "std_rlvr": 0.0409,
+      "rlvr_ci95": [
+        0.9785,
+        1.0
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 1.0,
+      "mean_code_validity": 0.8623,
+      "code_validity_ci95": [
+        0.7953,
+        0.9233
+      ],
+      "block_compile_rate": 0.8511,
+      "total_blocks_checked": 141,
+      "total_blocks_valid": 120,
+      "all_blocks_valid_rate": 0.7,
+      "all_blocks_valid_count": 35,
+      "stack_consistency_rate": 1.0,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.0,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.02,
+      "perfect_rlvr_count": 47,
+      "perfect_rlvr_rate": 0.94,
+      "mean_output_tokens": 873.8,
+      "mean_latency_s": 23.224,
+      "peak_vram_mib": null,
+      "stage_cost_usd": 2.274255,
+      "cost_per_1k_audits_usd": 45.49,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9506,
+          "mean_compile": 0.8143,
+          "trunc_rate": 0.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8889,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8889,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.6786,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9028,
+          "trunc_rate": 0.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.9833,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.1667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9028,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8611,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "B1_ollama_7b": {
+      "n": 50,
+      "mean_rlvr": 0.7364,
+      "std_rlvr": 0.1952,
+      "rlvr_ci95": [
+        0.6801,
+        0.7881
+      ],
+      "mean_high_recall": 0.91,
+      "mean_fact_recall": 0.915,
+      "mean_loc_grounding": 0.5017,
+      "mean_code_validity": 0.545,
+      "code_validity_ci95": [
+        0.4509,
+        0.6393
+      ],
+      "block_compile_rate": 0.5249,
+      "total_blocks_checked": 181,
+      "total_blocks_valid": 95,
+      "all_blocks_valid_rate": 0.2,
+      "all_blocks_valid_count": 10,
+      "stack_consistency_rate": 0.72,
+      "missed_high_rate": 0.12,
+      "loc_miss_rate": 0.56,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.78,
+      "perfect_rlvr_count": 3,
+      "perfect_rlvr_rate": 0.06,
+      "mean_output_tokens": 628.4,
+      "mean_latency_s": 33.022,
+      "peak_vram_mib": null,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.627,
+          "mean_compile": 0.2262,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.5669,
+          "mean_compile": 0.4524,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.7889,
+          "mean_compile": 0.7556,
+          "trunc_rate": 0.3333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8561,
+          "mean_compile": 0.3809,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.7783,
+          "mean_compile": 0.7778,
+          "trunc_rate": 0.8333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8608,
+          "mean_compile": 0.7778,
+          "trunc_rate": 0.6667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.7667,
+          "mean_compile": 0.625,
+          "trunc_rate": 1.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.6447,
+          "mean_compile": 0.4445,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "D0_deepseek_base": {
+      "n": 50,
+      "mean_rlvr": 0.5639,
+      "std_rlvr": 0.2006,
+      "rlvr_ci95": [
+        0.5048,
+        0.6158
+      ],
+      "mean_high_recall": 0.7983,
+      "mean_fact_recall": 0.795,
+      "mean_loc_grounding": 0.0,
+      "mean_code_validity": 0.0867,
+      "code_validity_ci95": [
+        0.02,
+        0.1667
+      ],
+      "block_compile_rate": 0.5,
+      "total_blocks_checked": 10,
+      "total_blocks_valid": 5,
+      "all_blocks_valid_rate": 0.08,
+      "all_blocks_valid_count": 4,
+      "stack_consistency_rate": 0.02,
+      "missed_high_rate": 0.32,
+      "loc_miss_rate": 1.0,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.22,
+      "perfect_rlvr_count": 0,
+      "perfect_rlvr_rate": 0.0,
+      "mean_output_tokens": 564.2,
+      "mean_latency_s": 32.013,
+      "peak_vram_mib": 4903.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.5394,
+          "mean_compile": 0.1429,
+          "trunc_rate": 0.2857
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.6377,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.1667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.5106,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.3333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.5913,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.6057,
+          "mean_compile": 0.1667,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.4147,
+          "mean_compile": 0.2222,
+          "trunc_rate": 0.1667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.6076,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.3333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.6036,
+          "mean_compile": 0.1667,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "D0_deepseek_base_1024": {
+      "n": 50,
+      "mean_rlvr": 0.5446,
+      "std_rlvr": 0.2075,
+      "rlvr_ci95": [
+        0.4847,
+        0.5988
+      ],
+      "mean_high_recall": 0.7783,
+      "mean_fact_recall": 0.7683,
+      "mean_loc_grounding": 0.0,
+      "mean_code_validity": 0.06,
+      "code_validity_ci95": [
+        0.0,
+        0.14
+      ],
+      "block_compile_rate": 0.5714,
+      "total_blocks_checked": 7,
+      "total_blocks_valid": 4,
+      "all_blocks_valid_rate": 0.06,
+      "all_blocks_valid_count": 3,
+      "stack_consistency_rate": 0.02,
+      "missed_high_rate": 0.36,
+      "loc_miss_rate": 1.0,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.06,
+      "perfect_rlvr_count": 0,
+      "perfect_rlvr_rate": 0.0,
+      "mean_output_tokens": 591.6,
+      "mean_latency_s": 15.928,
+      "peak_vram_mib": 4029.5,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.4973,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.1429
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.6377,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.5106,
+          "mean_compile": 0.1667,
+          "trunc_rate": 0.1667
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.577,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.5696,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.4081,
+          "mean_compile": 0.1667,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.5977,
+          "mean_compile": 0.0,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.5611,
+          "mean_compile": 0.1667,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "D1_deepseek_sft": {
+      "n": 50,
+      "mean_rlvr": 0.8203,
+      "std_rlvr": 0.0612,
+      "rlvr_ci95": [
+        0.8025,
+        0.8358
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.99,
+      "mean_loc_grounding": 0.9683,
+      "mean_code_validity": 0.4383,
+      "code_validity_ci95": [
+        0.33,
+        0.5517
+      ],
+      "block_compile_rate": 0.481,
+      "total_blocks_checked": 79,
+      "total_blocks_valid": 38,
+      "all_blocks_valid_rate": 0.24,
+      "all_blocks_valid_count": 12,
+      "stack_consistency_rate": 0.08,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.92,
+      "perfect_rlvr_count": 0,
+      "perfect_rlvr_rate": 0.0,
+      "mean_output_tokens": 640.0,
+      "mean_latency_s": 10.143,
+      "peak_vram_mib": 3740.5,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7688,
+          "mean_compile": 0.1429,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.811,
+          "mean_compile": 0.1945,
+          "trunc_rate": 0.6667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8378,
+          "mean_compile": 0.4167,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.84,
+          "mean_compile": 0.4524,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.83,
+          "mean_compile": 0.4445,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8417,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8383,
+          "mean_compile": 0.5417,
+          "trunc_rate": 1.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8,
+          "mean_compile": 0.75,
+          "trunc_rate": 1.0
+        }
+      }
+    },
+    "D1_deepseek_sft_1024": {
+      "n": 50,
+      "mean_rlvr": 0.8669,
+      "std_rlvr": 0.0822,
+      "rlvr_ci95": [
+        0.8435,
+        0.8891
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.995,
+      "mean_loc_grounding": 0.9683,
+      "mean_code_validity": 0.4933,
+      "code_validity_ci95": [
+        0.3767,
+        0.6083
+      ],
+      "block_compile_rate": 0.5339,
+      "total_blocks_checked": 118,
+      "total_blocks_valid": 63,
+      "all_blocks_valid_rate": 0.3,
+      "all_blocks_valid_count": 15,
+      "stack_consistency_rate": 0.34,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.68,
+      "perfect_rlvr_count": 4,
+      "perfect_rlvr_rate": 0.08,
+      "mean_output_tokens": 1009.6,
+      "mean_latency_s": 29.562,
+      "peak_vram_mib": 4035.0,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8163,
+          "mean_compile": 0.0714,
+          "trunc_rate": 0.7143
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8454,
+          "mean_compile": 0.1528,
+          "trunc_rate": 0.6667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.89,
+          "mean_compile": 0.4167,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8914,
+          "mean_compile": 0.5357,
+          "trunc_rate": 0.4286
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.875,
+          "mean_compile": 0.5695,
+          "trunc_rate": 0.6667
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8867,
+          "mean_compile": 0.6389,
+          "trunc_rate": 0.6667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8833,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8517,
+          "mean_compile": 0.8889,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "D5_deepseek_iter_exec_dpo": {
+      "n": 50,
+      "mean_rlvr": 0.8259,
+      "std_rlvr": 0.0571,
+      "rlvr_ci95": [
+        0.809,
+        0.8404
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9767,
+      "mean_loc_grounding": 0.9883,
+      "mean_code_validity": 0.4867,
+      "code_validity_ci95": [
+        0.3767,
+        0.5933
+      ],
+      "block_compile_rate": 0.5176,
+      "total_blocks_checked": 85,
+      "total_blocks_valid": 44,
+      "all_blocks_valid_rate": 0.3,
+      "all_blocks_valid_count": 15,
+      "stack_consistency_rate": 0.08,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.94,
+      "perfect_rlvr_count": 0,
+      "perfect_rlvr_rate": 0.0,
+      "mean_output_tokens": 640.0,
+      "mean_latency_s": 10.185,
+      "peak_vram_mib": 3740.5,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7598,
+          "mean_compile": 0.3571,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8204,
+          "mean_compile": 0.4167,
+          "trunc_rate": 1.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.83,
+          "mean_compile": 0.5,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.84,
+          "mean_compile": 0.2857,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8467,
+          "mean_compile": 0.4167,
+          "trunc_rate": 0.8333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8272,
+          "mean_compile": 0.8333,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8267,
+          "mean_compile": 0.6389,
+          "trunc_rate": 1.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.865,
+          "mean_compile": 0.5,
+          "trunc_rate": 1.0
+        }
+      }
+    },
+    "D5_deepseek_iter_exec_dpo_1024": {
+      "n": 50,
+      "mean_rlvr": 0.8641,
+      "std_rlvr": 0.0792,
+      "rlvr_ci95": [
+        0.8412,
+        0.8844
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9817,
+      "mean_loc_grounding": 0.9883,
+      "mean_code_validity": 0.6531,
+      "code_validity_ci95": [
+        0.5521,
+        0.753
+      ],
+      "block_compile_rate": 0.6831,
+      "total_blocks_checked": 142,
+      "total_blocks_valid": 97,
+      "all_blocks_valid_rate": 0.4,
+      "all_blocks_valid_count": 20,
+      "stack_consistency_rate": 0.38,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.78,
+      "perfect_rlvr_count": 4,
+      "perfect_rlvr_rate": 0.08,
+      "mean_output_tokens": 1007.5,
+      "mean_latency_s": 27.52,
+      "peak_vram_mib": 4035.0,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7777,
+          "mean_compile": 0.8095,
+          "trunc_rate": 0.7143
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8604,
+          "mean_compile": 0.5595,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8767,
+          "mean_compile": 0.6055,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8643,
+          "mean_compile": 0.4571,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8583,
+          "mean_compile": 0.5417,
+          "trunc_rate": 0.8333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8495,
+          "mean_compile": 0.8556,
+          "trunc_rate": 0.6667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9183,
+          "mean_compile": 0.6528,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9217,
+          "mean_compile": 0.75,
+          "trunc_rate": 0.6667
+        }
+      }
+    },
+    "D6_deepseek_multitask_rpo": {
+      "n": 50,
+      "mean_rlvr": 0.8299,
+      "std_rlvr": 0.0672,
+      "rlvr_ci95": [
+        0.8104,
+        0.8474
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9767,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.4767,
+      "code_validity_ci95": [
+        0.37,
+        0.5833
+      ],
+      "block_compile_rate": 0.5119,
+      "total_blocks_checked": 84,
+      "total_blocks_valid": 43,
+      "all_blocks_valid_rate": 0.26,
+      "all_blocks_valid_count": 13,
+      "stack_consistency_rate": 0.06,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.9,
+      "perfect_rlvr_count": 1,
+      "perfect_rlvr_rate": 0.02,
+      "mean_output_tokens": 640.0,
+      "mean_latency_s": 8.244,
+      "peak_vram_mib": 3740.5,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7449,
+          "mean_compile": 0.1429,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8237,
+          "mean_compile": 0.3611,
+          "trunc_rate": 1.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8467,
+          "mean_compile": 0.5833,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8443,
+          "mean_compile": 0.4286,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8467,
+          "mean_compile": 0.5,
+          "trunc_rate": 0.8333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8161,
+          "mean_compile": 0.75,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.87,
+          "mean_compile": 0.6111,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8583,
+          "mean_compile": 0.5,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "D6_deepseek_multitask_rpo_1024": {
+      "n": 50,
+      "mean_rlvr": 0.8635,
+      "std_rlvr": 0.0861,
+      "rlvr_ci95": [
+        0.8391,
+        0.8867
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9767,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.6083,
+      "code_validity_ci95": [
+        0.4997,
+        0.7123
+      ],
+      "block_compile_rate": 0.608,
+      "total_blocks_checked": 125,
+      "total_blocks_valid": 76,
+      "all_blocks_valid_rate": 0.38,
+      "all_blocks_valid_count": 19,
+      "stack_consistency_rate": 0.2,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.64,
+      "perfect_rlvr_count": 6,
+      "perfect_rlvr_rate": 0.12,
+      "mean_output_tokens": 973.4,
+      "mean_latency_s": 13.153,
+      "peak_vram_mib": 4035.0,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7563,
+          "mean_compile": 0.381,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8638,
+          "mean_compile": 0.3861,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8917,
+          "mean_compile": 0.6889,
+          "trunc_rate": 0.5
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8586,
+          "mean_compile": 0.4286,
+          "trunc_rate": 0.7143
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.88,
+          "mean_compile": 0.7222,
+          "trunc_rate": 0.5
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8578,
+          "mean_compile": 0.9028,
+          "trunc_rate": 0.6667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.91,
+          "mean_compile": 0.675,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9083,
+          "mean_compile": 0.75,
+          "trunc_rate": 0.3333
+        }
+      }
+    },
+    "D6_deepseek_multitask_sft": {
+      "n": 50,
+      "mean_rlvr": 0.8316,
+      "std_rlvr": 0.0618,
+      "rlvr_ci95": [
+        0.8129,
+        0.8469
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.4133,
+      "code_validity_ci95": [
+        0.3133,
+        0.5133
+      ],
+      "block_compile_rate": 0.4382,
+      "total_blocks_checked": 89,
+      "total_blocks_valid": 39,
+      "all_blocks_valid_rate": 0.18,
+      "all_blocks_valid_count": 9,
+      "stack_consistency_rate": 0.08,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.88,
+      "perfect_rlvr_count": 0,
+      "perfect_rlvr_rate": 0.0,
+      "mean_output_tokens": 640.0,
+      "mean_latency_s": 8.496,
+      "peak_vram_mib": 3740.5,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7449,
+          "mean_compile": 0.2143,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.846,
+          "mean_compile": 0.25,
+          "trunc_rate": 0.6667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8467,
+          "mean_compile": 0.4167,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8595,
+          "mean_compile": 0.3095,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8411,
+          "mean_compile": 0.5555,
+          "trunc_rate": 0.8333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.83,
+          "mean_compile": 0.5278,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8528,
+          "mean_compile": 0.5278,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8417,
+          "mean_compile": 0.5555,
+          "trunc_rate": 1.0
+        }
+      }
+    },
+    "D6_deepseek_multitask_sft_1024": {
+      "n": 50,
+      "mean_rlvr": 0.8499,
+      "std_rlvr": 0.0831,
+      "rlvr_ci95": [
+        0.826,
+        0.8717
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.5913,
+      "code_validity_ci95": [
+        0.488,
+        0.692
+      ],
+      "block_compile_rate": 0.5827,
+      "total_blocks_checked": 127,
+      "total_blocks_valid": 74,
+      "all_blocks_valid_rate": 0.36,
+      "all_blocks_valid_count": 18,
+      "stack_consistency_rate": 0.14,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.74,
+      "perfect_rlvr_count": 3,
+      "perfect_rlvr_rate": 0.06,
+      "mean_output_tokens": 995.4,
+      "mean_latency_s": 13.223,
+      "peak_vram_mib": 4035.0,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7735,
+          "mean_compile": 0.5714,
+          "trunc_rate": 0.7143
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8404,
+          "mean_compile": 0.1639,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8867,
+          "mean_compile": 0.6333,
+          "trunc_rate": 0.6667
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8643,
+          "mean_compile": 0.5,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.83,
+          "mean_compile": 0.5556,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8567,
+          "mean_compile": 0.8472,
+          "trunc_rate": 0.6667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.855,
+          "mean_compile": 0.7555,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9033,
+          "mean_compile": 0.7222,
+          "trunc_rate": 0.5
+        }
+      }
+    },
+    "M0_base_15b": {
+      "n": 50,
+      "mean_rlvr": 0.5835,
+      "std_rlvr": 0.177,
+      "rlvr_ci95": [
+        0.5316,
+        0.6295
+      ],
+      "mean_high_recall": 0.9033,
+      "mean_fact_recall": 0.8733,
+      "mean_loc_grounding": 0.05,
+      "mean_code_validity": 0.4633,
+      "code_validity_ci95": [
+        0.37,
+        0.5567
+      ],
+      "block_compile_rate": 0.5289,
+      "total_blocks_checked": 121,
+      "total_blocks_valid": 64,
+      "all_blocks_valid_rate": 0.12,
+      "all_blocks_valid_count": 6,
+      "stack_consistency_rate": 0.28,
+      "missed_high_rate": 0.16,
+      "loc_miss_rate": 1.0,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.9,
+      "perfect_rlvr_count": 0,
+      "perfect_rlvr_rate": 0.0,
+      "mean_output_tokens": 632.9,
+      "mean_latency_s": 7.306,
+      "peak_vram_mib": 3480.5,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.5285,
+          "mean_compile": 0.2857,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.6446,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.6117,
+          "mean_compile": 0.375,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.473,
+          "mean_compile": 0.4762,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.7004,
+          "mean_compile": 0.5695,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.5603,
+          "mean_compile": 0.4861,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.605,
+          "mean_compile": 0.4167,
+          "trunc_rate": 1.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.5722,
+          "mean_compile": 0.5139,
+          "trunc_rate": 0.6667
+        }
+      }
+    },
+    "M0_base_15b_1024": {
+      "n": 50,
+      "mean_rlvr": 0.6647,
+      "std_rlvr": 0.1657,
+      "rlvr_ci95": [
+        0.6165,
+        0.7068
+      ],
+      "mean_high_recall": 0.9183,
+      "mean_fact_recall": 0.915,
+      "mean_loc_grounding": 0.055,
+      "mean_code_validity": 0.6483,
+      "code_validity_ci95": [
+        0.5483,
+        0.748
+      ],
+      "block_compile_rate": 0.7135,
+      "total_blocks_checked": 171,
+      "total_blocks_valid": 122,
+      "all_blocks_valid_rate": 0.38,
+      "all_blocks_valid_count": 19,
+      "stack_consistency_rate": 0.62,
+      "missed_high_rate": 0.12,
+      "loc_miss_rate": 0.98,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.44,
+      "perfect_rlvr_count": 0,
+      "perfect_rlvr_rate": 0.0,
+      "mean_output_tokens": 909.5,
+      "mean_latency_s": 9.494,
+      "peak_vram_mib": 3480.5,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.6525,
+          "mean_compile": 0.4381,
+          "trunc_rate": 0.5714
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.7285,
+          "mean_compile": 0.75,
+          "trunc_rate": 0.3333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.6583,
+          "mean_compile": 0.5555,
+          "trunc_rate": 0.3333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.5501,
+          "mean_compile": 0.7143,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.7354,
+          "mean_compile": 0.8333,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.6525,
+          "mean_compile": 0.7778,
+          "trunc_rate": 0.1667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.7017,
+          "mean_compile": 0.6583,
+          "trunc_rate": 0.5
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.6594,
+          "mean_compile": 0.4833,
+          "trunc_rate": 0.5
+        }
+      }
+    },
+    "M1_sft_15b": {
+      "n": 50,
+      "mean_rlvr": 0.8711,
+      "std_rlvr": 0.0614,
+      "rlvr_ci95": [
+        0.8538,
+        0.8872
+      ],
+      "mean_high_recall": 0.995,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.545,
+      "code_validity_ci95": [
+        0.4617,
+        0.63
+      ],
+      "block_compile_rate": 0.5873,
+      "total_blocks_checked": 126,
+      "total_blocks_valid": 74,
+      "all_blocks_valid_rate": 0.16,
+      "all_blocks_valid_count": 8,
+      "stack_consistency_rate": 0.58,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.84,
+      "perfect_rlvr_count": 3,
+      "perfect_rlvr_rate": 0.06,
+      "mean_output_tokens": 637.0,
+      "mean_latency_s": 6.29,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8173,
+          "mean_compile": 0.5476,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8946,
+          "mean_compile": 0.7083,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.75,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9038,
+          "mean_compile": 0.3571,
+          "trunc_rate": 0.7143
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.845,
+          "mean_compile": 0.5278,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.5556,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8872,
+          "mean_compile": 0.6111,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8425,
+          "mean_compile": 0.3333,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M1_sft_15b_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9629,
+      "std_rlvr": 0.0668,
+      "rlvr_ci95": [
+        0.9433,
+        0.9796
+      ],
+      "mean_high_recall": 1.0,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.841,
+      "code_validity_ci95": [
+        0.7797,
+        0.8963
+      ],
+      "block_compile_rate": 0.8467,
+      "total_blocks_checked": 150,
+      "total_blocks_valid": 127,
+      "all_blocks_valid_rate": 0.56,
+      "all_blocks_valid_count": 28,
+      "stack_consistency_rate": 0.88,
+      "missed_high_rate": 0.0,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.06,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.14,
+      "perfect_rlvr_count": 35,
+      "perfect_rlvr_rate": 0.7,
+      "mean_output_tokens": 827.5,
+      "mean_latency_s": 11.231,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9381,
+          "mean_compile": 0.8024,
+          "trunc_rate": 0.4286
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.9896,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8694,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9857,
+          "mean_compile": 0.7619,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9467,
+          "mean_compile": 0.8694,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9328,
+          "mean_compile": 0.7778,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9108,
+          "mean_compile": 0.75,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M1_sft_15b_s1337": {
+      "n": 50,
+      "mean_rlvr": 0.8639,
+      "std_rlvr": 0.08,
+      "rlvr_ci95": [
+        0.8411,
+        0.8849
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.6217,
+      "code_validity_ci95": [
+        0.5433,
+        0.7
+      ],
+      "block_compile_rate": 0.6165,
+      "total_blocks_checked": 133,
+      "total_blocks_valid": 82,
+      "all_blocks_valid_rate": 0.26,
+      "all_blocks_valid_count": 13,
+      "stack_consistency_rate": 0.56,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.84,
+      "perfect_rlvr_count": 4,
+      "perfect_rlvr_rate": 0.08,
+      "mean_output_tokens": 637.3,
+      "mean_latency_s": 5.933,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7941,
+          "mean_compile": 0.6667,
+          "trunc_rate": 0.7143
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.9039,
+          "mean_compile": 0.8611,
+          "trunc_rate": 0.5
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8617,
+          "mean_compile": 0.6528,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.88,
+          "mean_compile": 0.3571,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.845,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8767,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8928,
+          "mean_compile": 0.6945,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8658,
+          "mean_compile": 0.5555,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M1_sft_15b_s1337_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9565,
+      "std_rlvr": 0.0789,
+      "rlvr_ci95": [
+        0.9336,
+        0.9765
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.8427,
+      "code_validity_ci95": [
+        0.789,
+        0.893
+      ],
+      "block_compile_rate": 0.8291,
+      "total_blocks_checked": 158,
+      "total_blocks_valid": 131,
+      "all_blocks_valid_rate": 0.56,
+      "all_blocks_valid_count": 28,
+      "stack_consistency_rate": 0.94,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.06,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.18,
+      "perfect_rlvr_count": 35,
+      "perfect_rlvr_rate": 0.7,
+      "mean_output_tokens": 854.8,
+      "mean_latency_s": 10.388,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8631,
+          "mean_compile": 0.8048,
+          "trunc_rate": 0.5714
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9667,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.9733,
+          "mean_compile": 0.85,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9571,
+          "mean_compile": 0.5953,
+          "trunc_rate": 0.4286
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9633,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.1667
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.95,
+          "mean_compile": 0.7944,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9608,
+          "mean_compile": 0.8611,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M1_sft_15b_s2026": {
+      "n": 50,
+      "mean_rlvr": 0.8716,
+      "std_rlvr": 0.0757,
+      "rlvr_ci95": [
+        0.85,
+        0.8911
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.5643,
+      "code_validity_ci95": [
+        0.4877,
+        0.637
+      ],
+      "block_compile_rate": 0.5769,
+      "total_blocks_checked": 130,
+      "total_blocks_valid": 75,
+      "all_blocks_valid_rate": 0.12,
+      "all_blocks_valid_count": 6,
+      "stack_consistency_rate": 0.66,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.88,
+      "perfect_rlvr_count": 4,
+      "perfect_rlvr_rate": 0.08,
+      "mean_output_tokens": 633.5,
+      "mean_latency_s": 7.401,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7935,
+          "mean_compile": 0.381,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.6472,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8767,
+          "mean_compile": 0.625,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8629,
+          "mean_compile": 0.369,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.825,
+          "mean_compile": 0.6945,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.6111,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.91,
+          "mean_compile": 0.5556,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9092,
+          "mean_compile": 0.6945,
+          "trunc_rate": 0.6667
+        }
+      }
+    },
+    "M1_sft_15b_s2026_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9614,
+      "std_rlvr": 0.0738,
+      "rlvr_ci95": [
+        0.9401,
+        0.9801
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.8523,
+      "code_validity_ci95": [
+        0.7927,
+        0.9073
+      ],
+      "block_compile_rate": 0.8235,
+      "total_blocks_checked": 153,
+      "total_blocks_valid": 126,
+      "all_blocks_valid_rate": 0.6,
+      "all_blocks_valid_count": 30,
+      "stack_consistency_rate": 0.94,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.16,
+      "perfect_rlvr_count": 36,
+      "perfect_rlvr_rate": 0.72,
+      "mean_output_tokens": 835.9,
+      "mean_latency_s": 11.634,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8763,
+          "mean_compile": 0.6976,
+          "trunc_rate": 0.5714
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.9833,
+          "mean_compile": 0.8778,
+          "trunc_rate": 0.1667
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.96,
+          "mean_compile": 0.7452,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9267,
+          "mean_compile": 0.8056,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9833,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9758,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M2_synth_dpo_15b": {
+      "n": 50,
+      "mean_rlvr": 0.7031,
+      "std_rlvr": 0.1667,
+      "rlvr_ci95": [
+        0.6559,
+        0.7466
+      ],
+      "mean_high_recall": 0.945,
+      "mean_fact_recall": 0.9567,
+      "mean_loc_grounding": 0.3517,
+      "mean_code_validity": 0.4671,
+      "code_validity_ci95": [
+        0.3685,
+        0.567
+      ],
+      "block_compile_rate": 0.5522,
+      "total_blocks_checked": 134,
+      "total_blocks_valid": 74,
+      "all_blocks_valid_rate": 0.16,
+      "all_blocks_valid_count": 8,
+      "stack_consistency_rate": 0.34,
+      "missed_high_rate": 0.1,
+      "loc_miss_rate": 0.68,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.92,
+      "perfect_rlvr_count": 1,
+      "perfect_rlvr_rate": 0.02,
+      "mean_output_tokens": 634.6,
+      "mean_latency_s": 6.317,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.606,
+          "mean_compile": 0.5143,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.7796,
+          "mean_compile": 0.375,
+          "trunc_rate": 0.6667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8283,
+          "mean_compile": 0.475,
+          "trunc_rate": 0.6667
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.7314,
+          "mean_compile": 0.2143,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.6275,
+          "mean_compile": 0.3333,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.6086,
+          "mean_compile": 0.6889,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.7383,
+          "mean_compile": 0.5873,
+          "trunc_rate": 1.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.7167,
+          "mean_compile": 0.5833,
+          "trunc_rate": 1.0
+        }
+      }
+    },
+    "M3_onpolicy_dpo_15b": {
+      "n": 50,
+      "mean_rlvr": 0.7899,
+      "std_rlvr": 0.113,
+      "rlvr_ci95": [
+        0.7582,
+        0.8206
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.4367,
+      "mean_code_validity": 0.4147,
+      "code_validity_ci95": [
+        0.305,
+        0.524
+      ],
+      "block_compile_rate": 0.675,
+      "total_blocks_checked": 80,
+      "total_blocks_valid": 54,
+      "all_blocks_valid_rate": 0.2,
+      "all_blocks_valid_count": 10,
+      "stack_consistency_rate": 0.44,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.64,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.52,
+      "perfect_rlvr_count": 2,
+      "perfect_rlvr_rate": 0.04,
+      "mean_output_tokens": 588.5,
+      "mean_latency_s": 7.041,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.6567,
+          "mean_compile": 0.8095,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.7671,
+          "mean_compile": 0.1667,
+          "trunc_rate": 0.1667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8483,
+          "mean_compile": 0.4833,
+          "trunc_rate": 0.3333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.7557,
+          "mean_compile": 0.1667,
+          "trunc_rate": 0.5714
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.7971,
+          "mean_compile": 0.4445,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.7633,
+          "mean_compile": 0.3611,
+          "trunc_rate": 0.6667
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8567,
+          "mean_compile": 0.3611,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9025,
+          "mean_compile": 0.5,
+          "trunc_rate": 0.5
+        }
+      }
+    },
+    "M4_sft_dpo_15b": {
+      "n": 50,
+      "mean_rlvr": 0.8702,
+      "std_rlvr": 0.0728,
+      "rlvr_ci95": [
+        0.8498,
+        0.8896
+      ],
+      "mean_high_recall": 0.995,
+      "mean_fact_recall": 0.995,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.579,
+      "code_validity_ci95": [
+        0.5057,
+        0.652
+      ],
+      "block_compile_rate": 0.5878,
+      "total_blocks_checked": 131,
+      "total_blocks_valid": 77,
+      "all_blocks_valid_rate": 0.18,
+      "all_blocks_valid_count": 9,
+      "stack_consistency_rate": 0.66,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.88,
+      "perfect_rlvr_count": 4,
+      "perfect_rlvr_rate": 0.08,
+      "mean_output_tokens": 637.6,
+      "mean_latency_s": 6.253,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8292,
+          "mean_compile": 0.5714,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.7111,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.9333,
+          "mean_compile": 0.6972,
+          "trunc_rate": 0.6667
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.88,
+          "mean_compile": 0.4762,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.805,
+          "mean_compile": 0.5556,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.5278,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.86,
+          "mean_compile": 0.5278,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8658,
+          "mean_compile": 0.5833,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M4_sft_dpo_15b_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9605,
+      "std_rlvr": 0.0716,
+      "rlvr_ci95": [
+        0.9395,
+        0.9789
+      ],
+      "mean_high_recall": 1.0,
+      "mean_fact_recall": 1.0,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.8773,
+      "code_validity_ci95": [
+        0.8297,
+        0.9203
+      ],
+      "block_compile_rate": 0.8514,
+      "total_blocks_checked": 148,
+      "total_blocks_valid": 126,
+      "all_blocks_valid_rate": 0.6,
+      "all_blocks_valid_count": 30,
+      "stack_consistency_rate": 0.9,
+      "missed_high_rate": 0.0,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.08,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.14,
+      "perfect_rlvr_count": 35,
+      "perfect_rlvr_rate": 0.7,
+      "mean_output_tokens": 823.7,
+      "mean_latency_s": 9.487,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9357,
+          "mean_compile": 0.7881,
+          "trunc_rate": 0.5714
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9667,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8694,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9629,
+          "mean_compile": 0.881,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9233,
+          "mean_compile": 0.8472,
+          "trunc_rate": 0.1667
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9167,
+          "mean_compile": 0.6806,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9492,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M5_iter_exec_dpo_15b": {
+      "n": 50,
+      "mean_rlvr": 0.8697,
+      "std_rlvr": 0.0951,
+      "rlvr_ci95": [
+        0.8422,
+        0.8948
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.586,
+      "code_validity_ci95": [
+        0.5067,
+        0.66
+      ],
+      "block_compile_rate": 0.6277,
+      "total_blocks_checked": 137,
+      "total_blocks_valid": 86,
+      "all_blocks_valid_rate": 0.14,
+      "all_blocks_valid_count": 7,
+      "stack_consistency_rate": 0.7,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.08,
+      "truncation_rate": 0.82,
+      "perfect_rlvr_count": 7,
+      "perfect_rlvr_rate": 0.14,
+      "mean_output_tokens": 632.8,
+      "mean_latency_s": 19.452,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7631,
+          "mean_compile": 0.5714,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8767,
+          "mean_compile": 0.4945,
+          "trunc_rate": 1.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9014,
+          "mean_compile": 0.4405,
+          "trunc_rate": 0.7143
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8817,
+          "mean_compile": 0.75,
+          "trunc_rate": 0.6667
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.5833,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8611,
+          "mean_compile": 0.6528,
+          "trunc_rate": 0.5
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9042,
+          "mean_compile": 0.6111,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M5_selfplay_exec_dpo_15b": {
+      "n": 50,
+      "mean_rlvr": 0.873,
+      "std_rlvr": 0.0718,
+      "rlvr_ci95": [
+        0.8527,
+        0.8921
+      ],
+      "mean_high_recall": 0.995,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.6587,
+      "code_validity_ci95": [
+        0.593,
+        0.7243
+      ],
+      "block_compile_rate": 0.6324,
+      "total_blocks_checked": 136,
+      "total_blocks_valid": 86,
+      "all_blocks_valid_rate": 0.26,
+      "all_blocks_valid_count": 13,
+      "stack_consistency_rate": 0.6,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.86,
+      "perfect_rlvr_count": 6,
+      "perfect_rlvr_rate": 0.12,
+      "mean_output_tokens": 636.7,
+      "mean_latency_s": 8.844,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8073,
+          "mean_compile": 0.6429,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.9271,
+          "mean_compile": 0.825,
+          "trunc_rate": 0.6667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.5667,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.88,
+          "mean_compile": 0.5,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.85,
+          "mean_compile": 0.7778,
+          "trunc_rate": 0.8333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.6667,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.625,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8542,
+          "mean_compile": 0.6945,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M5_selfplay_exec_dpo_15b_1024": {
+      "n": 50,
+      "mean_rlvr": 0.967,
+      "std_rlvr": 0.0714,
+      "rlvr_ci95": [
+        0.9456,
+        0.9847
+      ],
+      "mean_high_recall": 0.995,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.845,
+      "code_validity_ci95": [
+        0.792,
+        0.896
+      ],
+      "block_compile_rate": 0.825,
+      "total_blocks_checked": 160,
+      "total_blocks_valid": 132,
+      "all_blocks_valid_rate": 0.56,
+      "all_blocks_valid_count": 28,
+      "stack_consistency_rate": 0.94,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.06,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.12,
+      "perfect_rlvr_count": 39,
+      "perfect_rlvr_rate": 0.78,
+      "mean_output_tokens": 824.5,
+      "mean_latency_s": 10.183,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9149,
+          "mean_compile": 0.7595,
+          "trunc_rate": 0.4286
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.9938,
+          "mean_compile": 0.9333,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8111,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.7262,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9633,
+          "mean_compile": 0.9667,
+          "trunc_rate": 0.1667
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.95,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9175,
+          "mean_compile": 0.9445,
+          "trunc_rate": 0.1667
+        }
+      }
+    },
+    "M5_selfplay_exec_dpo_15b_s1337": {
+      "n": 50,
+      "mean_rlvr": 0.8717,
+      "std_rlvr": 0.083,
+      "rlvr_ci95": [
+        0.8481,
+        0.8929
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.6053,
+      "code_validity_ci95": [
+        0.5217,
+        0.6887
+      ],
+      "block_compile_rate": 0.6357,
+      "total_blocks_checked": 129,
+      "total_blocks_valid": 82,
+      "all_blocks_valid_rate": 0.24,
+      "all_blocks_valid_count": 12,
+      "stack_consistency_rate": 0.7,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.88,
+      "perfect_rlvr_count": 5,
+      "perfect_rlvr_rate": 0.1,
+      "mean_output_tokens": 633.5,
+      "mean_latency_s": 6.278,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7702,
+          "mean_compile": 0.7143,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.9267,
+          "mean_compile": 0.7917,
+          "trunc_rate": 0.5
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.9,
+          "mean_compile": 0.725,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.89,
+          "mean_compile": 0.3333,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8678,
+          "mean_compile": 0.6111,
+          "trunc_rate": 0.8333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.5833,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8508,
+          "mean_compile": 0.5,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M5_selfplay_exec_dpo_15b_s1337_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9625,
+      "std_rlvr": 0.0817,
+      "rlvr_ci95": [
+        0.9389,
+        0.9828
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.8653,
+      "code_validity_ci95": [
+        0.8067,
+        0.917
+      ],
+      "block_compile_rate": 0.86,
+      "total_blocks_checked": 150,
+      "total_blocks_valid": 129,
+      "all_blocks_valid_rate": 0.6,
+      "all_blocks_valid_count": 30,
+      "stack_consistency_rate": 0.96,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.02,
+      "truncation_rate": 0.16,
+      "perfect_rlvr_count": 39,
+      "perfect_rlvr_rate": 0.78,
+      "mean_output_tokens": 812.8,
+      "mean_latency_s": 10.484,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8631,
+          "mean_compile": 0.8286,
+          "trunc_rate": 0.5714
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.925,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9857,
+          "mean_compile": 0.7381,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9467,
+          "mean_compile": 0.8056,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9833,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9342,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M5_selfplay_exec_dpo_15b_s2026": {
+      "n": 50,
+      "mean_rlvr": 0.8726,
+      "std_rlvr": 0.0871,
+      "rlvr_ci95": [
+        0.8472,
+        0.8953
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9933,
+      "mean_code_validity": 0.6387,
+      "code_validity_ci95": [
+        0.559,
+        0.719
+      ],
+      "block_compile_rate": 0.6418,
+      "total_blocks_checked": 134,
+      "total_blocks_valid": 86,
+      "all_blocks_valid_rate": 0.3,
+      "all_blocks_valid_count": 15,
+      "stack_consistency_rate": 0.66,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.02,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.04,
+      "truncation_rate": 0.84,
+      "perfect_rlvr_count": 7,
+      "perfect_rlvr_rate": 0.14,
+      "mean_output_tokens": 630.5,
+      "mean_latency_s": 6.612,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7802,
+          "mean_compile": 0.5357,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8983,
+          "mean_compile": 0.8083,
+          "trunc_rate": 0.6667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.7083,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9043,
+          "mean_compile": 0.5476,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8367,
+          "mean_compile": 0.75,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.6667,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8783,
+          "mean_compile": 0.5417,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.895,
+          "mean_compile": 0.5833,
+          "trunc_rate": 0.6667
+        }
+      }
+    },
+    "M5_selfplay_exec_dpo_15b_s2026_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9622,
+      "std_rlvr": 0.0766,
+      "rlvr_ci95": [
+        0.9396,
+        0.9813
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9933,
+      "mean_code_validity": 0.8307,
+      "code_validity_ci95": [
+        0.7657,
+        0.8893
+      ],
+      "block_compile_rate": 0.8333,
+      "total_blocks_checked": 156,
+      "total_blocks_valid": 130,
+      "all_blocks_valid_rate": 0.56,
+      "all_blocks_valid_count": 28,
+      "stack_consistency_rate": 0.94,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.02,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.04,
+      "truncation_rate": 0.14,
+      "perfect_rlvr_count": 38,
+      "perfect_rlvr_rate": 0.76,
+      "mean_output_tokens": 829.3,
+      "mean_latency_s": 9.91,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8817,
+          "mean_compile": 0.7857,
+          "trunc_rate": 0.2857
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.9833,
+          "mean_compile": 0.9333,
+          "trunc_rate": 0.1667
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.85,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.7262,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9267,
+          "mean_compile": 0.8611,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9567,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9567,
+          "mean_compile": 0.7778,
+          "trunc_rate": 0.1667
+        }
+      }
+    },
+    "M6_multitask_rpo_15b": {
+      "n": 50,
+      "mean_rlvr": 0.8772,
+      "std_rlvr": 0.0799,
+      "rlvr_ci95": [
+        0.854,
+        0.898
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9783,
+      "mean_loc_grounding": 0.9733,
+      "mean_code_validity": 0.555,
+      "code_validity_ci95": [
+        0.475,
+        0.6334
+      ],
+      "block_compile_rate": 0.5583,
+      "total_blocks_checked": 120,
+      "total_blocks_valid": 67,
+      "all_blocks_valid_rate": 0.2,
+      "all_blocks_valid_count": 10,
+      "stack_consistency_rate": 0.8,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.08,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.04,
+      "truncation_rate": 0.88,
+      "perfect_rlvr_count": 6,
+      "perfect_rlvr_rate": 0.12,
+      "mean_output_tokens": 635.9,
+      "mean_latency_s": 9.331,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7763,
+          "mean_compile": 0.5119,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.6389,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.9333,
+          "mean_compile": 0.6389,
+          "trunc_rate": 0.6667
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8857,
+          "mean_compile": 0.2143,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8683,
+          "mean_compile": 0.6389,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.6667,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8667,
+          "mean_compile": 0.6111,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9042,
+          "mean_compile": 0.5833,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M6_multitask_rpo_15b_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9698,
+      "std_rlvr": 0.0717,
+      "rlvr_ci95": [
+        0.948,
+        0.9876
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9783,
+      "mean_loc_grounding": 0.9733,
+      "mean_code_validity": 0.8813,
+      "code_validity_ci95": [
+        0.8277,
+        0.93
+      ],
+      "block_compile_rate": 0.8489,
+      "total_blocks_checked": 139,
+      "total_blocks_valid": 118,
+      "all_blocks_valid_rate": 0.68,
+      "all_blocks_valid_count": 34,
+      "stack_consistency_rate": 0.98,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.08,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.04,
+      "truncation_rate": 0.08,
+      "perfect_rlvr_count": 40,
+      "perfect_rlvr_rate": 0.8,
+      "mean_output_tokens": 809.2,
+      "mean_latency_s": 14.292,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8835,
+          "mean_compile": 0.7976,
+          "trunc_rate": 0.4286
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8028,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9857,
+          "mean_compile": 0.7143,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.98,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9333,
+          "mean_compile": 0.7778,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9875,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M6_multitask_rpo_15b_s1337": {
+      "n": 50,
+      "mean_rlvr": 0.8662,
+      "std_rlvr": 0.071,
+      "rlvr_ci95": [
+        0.8461,
+        0.8855
+      ],
+      "mean_high_recall": 0.995,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.5417,
+      "code_validity_ci95": [
+        0.4533,
+        0.6267
+      ],
+      "block_compile_rate": 0.5704,
+      "total_blocks_checked": 135,
+      "total_blocks_valid": 77,
+      "all_blocks_valid_rate": 0.16,
+      "all_blocks_valid_count": 8,
+      "stack_consistency_rate": 0.64,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.92,
+      "perfect_rlvr_count": 4,
+      "perfect_rlvr_rate": 0.08,
+      "mean_output_tokens": 636.6,
+      "mean_latency_s": 6.541,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8177,
+          "mean_compile": 0.6072,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.8817,
+          "mean_compile": 0.6806,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.5556,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8757,
+          "mean_compile": 0.4048,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.7933,
+          "mean_compile": 0.4722,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8817,
+          "mean_compile": 0.5556,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.5417,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8925,
+          "mean_compile": 0.5278,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M6_multitask_rpo_15b_s1337_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9702,
+      "std_rlvr": 0.0624,
+      "rlvr_ci95": [
+        0.9514,
+        0.9858
+      ],
+      "mean_high_recall": 0.995,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.8267,
+      "code_validity_ci95": [
+        0.7677,
+        0.8807
+      ],
+      "block_compile_rate": 0.8187,
+      "total_blocks_checked": 160,
+      "total_blocks_valid": 131,
+      "all_blocks_valid_rate": 0.5,
+      "all_blocks_valid_count": 25,
+      "stack_consistency_rate": 0.98,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.1,
+      "perfect_rlvr_count": 39,
+      "perfect_rlvr_rate": 0.78,
+      "mean_output_tokens": 823.7,
+      "mean_latency_s": 9.299,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9149,
+          "mean_compile": 0.781,
+          "trunc_rate": 0.4286
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8056,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9857,
+          "mean_compile": 0.7619,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9067,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.7306,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9608,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M6_multitask_rpo_15b_s2026": {
+      "n": 50,
+      "mean_rlvr": 0.8789,
+      "std_rlvr": 0.0901,
+      "rlvr_ci95": [
+        0.8534,
+        0.9023
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.623,
+      "code_validity_ci95": [
+        0.5607,
+        0.6833
+      ],
+      "block_compile_rate": 0.6259,
+      "total_blocks_checked": 139,
+      "total_blocks_valid": 87,
+      "all_blocks_valid_rate": 0.18,
+      "all_blocks_valid_count": 9,
+      "stack_consistency_rate": 0.76,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.82,
+      "perfect_rlvr_count": 8,
+      "perfect_rlvr_rate": 0.16,
+      "mean_output_tokens": 632.1,
+      "mean_latency_s": 6.336,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7945,
+          "mean_compile": 0.5476,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.885,
+          "mean_compile": 0.8445,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.9,
+          "mean_compile": 0.625,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9014,
+          "mean_compile": 0.5238,
+          "trunc_rate": 0.7143
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8728,
+          "mean_compile": 0.6945,
+          "trunc_rate": 0.6667
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.9167,
+          "mean_compile": 0.6945,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.5555,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8658,
+          "mean_compile": 0.5278,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M6_multitask_rpo_15b_s2026_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9649,
+      "std_rlvr": 0.0759,
+      "rlvr_ci95": [
+        0.9429,
+        0.9838
+      ],
+      "mean_high_recall": 0.985,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.8443,
+      "code_validity_ci95": [
+        0.7877,
+        0.8987
+      ],
+      "block_compile_rate": 0.8333,
+      "total_blocks_checked": 156,
+      "total_blocks_valid": 130,
+      "all_blocks_valid_rate": 0.58,
+      "all_blocks_valid_count": 29,
+      "stack_consistency_rate": 0.96,
+      "missed_high_rate": 0.04,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.08,
+      "perfect_rlvr_count": 39,
+      "perfect_rlvr_rate": 0.78,
+      "mean_output_tokens": 789.4,
+      "mean_latency_s": 9.98,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8917,
+          "mean_compile": 0.7738,
+          "trunc_rate": 0.2857
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.98,
+          "mean_compile": 0.9667,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8194,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9829,
+          "mean_compile": 0.7262,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9467,
+          "mean_compile": 0.875,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9667,
+          "mean_compile": 0.7083,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9608,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M6_multitask_sft_15b": {
+      "n": 50,
+      "mean_rlvr": 0.8629,
+      "std_rlvr": 0.0753,
+      "rlvr_ci95": [
+        0.8414,
+        0.8819
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.99,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.5167,
+      "code_validity_ci95": [
+        0.435,
+        0.5967
+      ],
+      "block_compile_rate": 0.5267,
+      "total_blocks_checked": 131,
+      "total_blocks_valid": 69,
+      "all_blocks_valid_rate": 0.14,
+      "all_blocks_valid_count": 7,
+      "stack_consistency_rate": 0.68,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.96,
+      "perfect_rlvr_count": 2,
+      "perfect_rlvr_rate": 0.04,
+      "mean_output_tokens": 638.3,
+      "mean_latency_s": 9.54,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7982,
+          "mean_compile": 0.6309,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.6945,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.5833,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.88,
+          "mean_compile": 0.3095,
+          "trunc_rate": 1.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.825,
+          "mean_compile": 0.3889,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8767,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.4305,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8492,
+          "mean_compile": 0.5,
+          "trunc_rate": 1.0
+        }
+      }
+    },
+    "M6_multitask_sft_15b_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9593,
+      "std_rlvr": 0.0803,
+      "rlvr_ci95": [
+        0.9356,
+        0.9791
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.99,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.8037,
+      "code_validity_ci95": [
+        0.732,
+        0.8703
+      ],
+      "block_compile_rate": 0.7881,
+      "total_blocks_checked": 151,
+      "total_blocks_valid": 119,
+      "all_blocks_valid_rate": 0.54,
+      "all_blocks_valid_count": 27,
+      "stack_consistency_rate": 0.94,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.16,
+      "perfect_rlvr_count": 36,
+      "perfect_rlvr_rate": 0.72,
+      "mean_output_tokens": 839.9,
+      "mean_latency_s": 14.775,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.8954,
+          "mean_compile": 0.7405,
+          "trunc_rate": 0.4286
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9583,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9028,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9857,
+          "mean_compile": 0.7619,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9267,
+          "mean_compile": 0.6806,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.955,
+          "mean_compile": 0.5694,
+          "trunc_rate": 0.1667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9175,
+          "mean_compile": 0.8333,
+          "trunc_rate": 0.1667
+        }
+      }
+    },
+    "M6_multitask_sft_15b_s1337": {
+      "n": 50,
+      "mean_rlvr": 0.8604,
+      "std_rlvr": 0.0816,
+      "rlvr_ci95": [
+        0.8377,
+        0.8817
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.6267,
+      "code_validity_ci95": [
+        0.5483,
+        0.705
+      ],
+      "block_compile_rate": 0.6406,
+      "total_blocks_checked": 128,
+      "total_blocks_valid": 82,
+      "all_blocks_valid_rate": 0.24,
+      "all_blocks_valid_count": 12,
+      "stack_consistency_rate": 0.52,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.02,
+      "invented_rule_rate": 0.04,
+      "truncation_rate": 0.88,
+      "perfect_rlvr_count": 5,
+      "perfect_rlvr_rate": 0.1,
+      "mean_output_tokens": 636.7,
+      "mean_latency_s": 7.134,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.7835,
+          "mean_compile": 0.5238,
+          "trunc_rate": 1.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.87,
+          "mean_compile": 0.6667,
+          "trunc_rate": 0.8333
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.6389,
+          "trunc_rate": 0.8333
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8771,
+          "mean_compile": 0.7381,
+          "trunc_rate": 0.7143
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.845,
+          "mean_compile": 0.7222,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.8533,
+          "mean_compile": 0.5417,
+          "trunc_rate": 1.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.8933,
+          "mean_compile": 0.5695,
+          "trunc_rate": 0.8333
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8658,
+          "mean_compile": 0.6111,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M6_multitask_sft_15b_s1337_1024": {
+      "n": 50,
+      "mean_rlvr": 0.9674,
+      "std_rlvr": 0.0759,
+      "rlvr_ci95": [
+        0.9452,
+        0.986
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9833,
+      "mean_loc_grounding": 0.9783,
+      "mean_code_validity": 0.8733,
+      "code_validity_ci95": [
+        0.825,
+        0.918
+      ],
+      "block_compile_rate": 0.8634,
+      "total_blocks_checked": 161,
+      "total_blocks_valid": 139,
+      "all_blocks_valid_rate": 0.6,
+      "all_blocks_valid_count": 30,
+      "stack_consistency_rate": 0.96,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.06,
+      "cross_stack_rate": 0.04,
+      "invented_rule_rate": 0.04,
+      "truncation_rate": 0.1,
+      "perfect_rlvr_count": 40,
+      "perfect_rlvr_rate": 0.8,
+      "mean_output_tokens": 833.5,
+      "mean_latency_s": 9.926,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9149,
+          "mean_compile": 0.8714,
+          "trunc_rate": 0.2857
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8611,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9543,
+          "mean_compile": 0.7619,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9467,
+          "mean_compile": 0.9583,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9342,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "M6_multitask_sft_15b_s2026": {
+      "n": 50,
+      "mean_rlvr": 0.8756,
+      "std_rlvr": 0.077,
+      "rlvr_ci95": [
+        0.8534,
+        0.8955
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.602,
+      "code_validity_ci95": [
+        0.5267,
+        0.6773
+      ],
+      "block_compile_rate": 0.5865,
+      "total_blocks_checked": 133,
+      "total_blocks_valid": 78,
+      "all_blocks_valid_rate": 0.22,
+      "all_blocks_valid_count": 11,
+      "stack_consistency_rate": 0.66,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.82,
+      "perfect_rlvr_count": 5,
+      "perfect_rlvr_rate": 0.1,
+      "mean_output_tokens": 635.7,
+      "mean_latency_s": 6.254,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.803,
+          "mean_compile": 0.6429,
+          "trunc_rate": 0.8571
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.9011,
+          "mean_compile": 0.8778,
+          "trunc_rate": 0.5
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 0.8883,
+          "mean_compile": 0.6111,
+          "trunc_rate": 1.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.8895,
+          "mean_compile": 0.2976,
+          "trunc_rate": 0.8571
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.8133,
+          "mean_compile": 0.5,
+          "trunc_rate": 1.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 0.905,
+          "mean_compile": 0.6667,
+          "trunc_rate": 0.8333
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 0.9333,
+          "mean_compile": 0.5695,
+          "trunc_rate": 0.6667
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.8808,
+          "mean_compile": 0.6945,
+          "trunc_rate": 0.8333
+        }
+      }
+    },
+    "M6_multitask_sft_15b_s2026_1024": {
+      "n": 50,
+      "mean_rlvr": 0.97,
+      "std_rlvr": 0.0688,
+      "rlvr_ci95": [
+        0.9493,
+        0.9868
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 0.9833,
+      "mean_code_validity": 0.8415,
+      "code_validity_ci95": [
+        0.7831,
+        0.8964
+      ],
+      "block_compile_rate": 0.8258,
+      "total_blocks_checked": 155,
+      "total_blocks_valid": 128,
+      "all_blocks_valid_rate": 0.56,
+      "all_blocks_valid_count": 28,
+      "stack_consistency_rate": 0.98,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.04,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.06,
+      "truncation_rate": 0.12,
+      "perfect_rlvr_count": 39,
+      "perfect_rlvr_rate": 0.78,
+      "mean_output_tokens": 819.4,
+      "mean_latency_s": 9.006,
+      "peak_vram_mib": 3480.6,
+      "stage_cost_usd": 0.0,
+      "cost_per_1k_audits_usd": 0.0,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9006,
+          "mean_compile": 0.7262,
+          "trunc_rate": 0.4286
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 0.98,
+          "mean_compile": 0.9762,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.8694,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 0.9857,
+          "mean_compile": 0.6072,
+          "trunc_rate": 0.1429
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 0.9267,
+          "mean_compile": 0.875,
+          "trunc_rate": 0.3333
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.7361,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 0.9758,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        }
+      }
+    },
+    "U1_frontier_hydrogen": {
+      "n": 50,
+      "mean_rlvr": 0.9931,
+      "std_rlvr": 0.0387,
+      "rlvr_ci95": [
+        0.9809,
+        1.0
+      ],
+      "mean_high_recall": 0.99,
+      "mean_fact_recall": 0.9883,
+      "mean_loc_grounding": 1.0,
+      "mean_code_validity": 0.864,
+      "code_validity_ci95": [
+        0.8007,
+        0.9217
+      ],
+      "block_compile_rate": 0.844,
+      "total_blocks_checked": 141,
+      "total_blocks_valid": 119,
+      "all_blocks_valid_rate": 0.68,
+      "all_blocks_valid_count": 34,
+      "stack_consistency_rate": 1.0,
+      "missed_high_rate": 0.02,
+      "loc_miss_rate": 0.0,
+      "cross_stack_rate": 0.0,
+      "invented_rule_rate": 0.0,
+      "truncation_rate": 0.0,
+      "perfect_rlvr_count": 48,
+      "perfect_rlvr_rate": 0.96,
+      "mean_output_tokens": 840.0,
+      "mean_latency_s": 9.274,
+      "peak_vram_mib": null,
+      "stage_cost_usd": 0.512766,
+      "cost_per_1k_audits_usd": 10.26,
+      "by_stack": {
+        "fastapi": {
+          "n": 7,
+          "mean_rlvr": 0.9506,
+          "mean_compile": 0.8143,
+          "trunc_rate": 0.0
+        },
+        "django": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9167,
+          "trunc_rate": 0.0
+        },
+        "flask": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.6389,
+          "trunc_rate": 0.0
+        },
+        "express_nestjs": {
+          "n": 7,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.6786,
+          "trunc_rate": 0.0
+        },
+        "nextjs": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9444,
+          "trunc_rate": 0.0
+        },
+        "spring_boot": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        },
+        "go_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 0.9583,
+          "trunc_rate": 0.0
+        },
+        "rust_web": {
+          "n": 6,
+          "mean_rlvr": 1.0,
+          "mean_compile": 1.0,
+          "trunc_rate": 0.0
+        }
+      }
+    }
+  },
+  "exec16_models": {
+    "A1_gemma4_26b_free": {
+      "model_tag": "A1_gemma4_26b_free",
+      "n_tasks": 16,
+      "compile_passed": 16,
+      "exec_passed": 14,
+      "compile_pass_at_1": 1.0,
+      "exec_pass_at_1": 0.875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        }
+      },
+      "profile": "gemma4_26b_free",
+      "model": "gemma-4-26b-a4b-it",
+      "stage_cost_usd": 0.0,
+      "wall_time_s": 613.94,
+      "rescored_v3_harness": true,
+      "changed_tasks": [
+        [
+          "exec_10_nextjs_auth_headers",
+          "False->True"
+        ],
+        [
+          "exec_13_go_auth_middleware",
+          "False->True"
+        ],
+        [
+          "exec_14_go_tls",
+          "False->True"
+        ],
+        [
+          "exec_15_rust_cors",
+          "False->True"
+        ]
+      ]
+    },
+    "A2_gemini38_flash": {
+      "model_tag": "A2_gemini38_flash",
+      "n_tasks": 16,
+      "compile_passed": 16,
+      "exec_passed": 15,
+      "compile_pass_at_1": 1.0,
+      "exec_pass_at_1": 0.9375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        }
+      },
+      "profile": "gemini_38_flash",
+      "model": "gemini-3.8-flash",
+      "stage_cost_usd": 0.017382,
+      "wall_time_s": 134.89,
+      "rescored_v3_harness": true,
+      "changed_tasks": [
+        [
+          "exec_11_spring_auth",
+          "False->True"
+        ],
+        [
+          "exec_12_spring_actuator",
+          "False->True"
+        ]
+      ]
+    },
+    "A3_gemini4_neon": {
+      "model_tag": "A3_gemini4_neon",
+      "n_tasks": 16,
+      "compile_passed": 15,
+      "exec_passed": 15,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.9375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        }
+      },
+      "profile": "gemini_neon",
+      "model": "gemini-4-neon",
+      "stage_cost_usd": 0.427497,
+      "wall_time_s": 148.21,
+      "rescored_v3_harness": true,
+      "changed_tasks": [
+        [
+          "exec_13_go_auth_middleware",
+          "False->True"
+        ]
+      ]
+    },
+    "B1_ollama_7b": {
+      "model_tag": "B1_ollama_7b",
+      "n_tasks": 16,
+      "compile_passed": 15,
+      "exec_passed": 8,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.5,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        }
+      },
+      "model": "qwen2.5:7b-instruct",
+      "wall_time_s": 136.69,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "D0_deepseek_base": {
+      "model_tag": "D0_deepseek_base",
+      "n_tasks": 16,
+      "compile_passed": 15,
+      "exec_passed": 7,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.4375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        }
+      },
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "adapter": "BASE",
+      "wall_time_s": 116.4,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "D1_deepseek_sft": {
+      "model_tag": "D1_deepseek_sft",
+      "n_tasks": 16,
+      "compile_passed": 14,
+      "exec_passed": 5,
+      "compile_pass_at_1": 0.875,
+      "exec_pass_at_1": 0.3125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "adapter": "D1_deepseek_sft",
+      "wall_time_s": 117.51,
+      "rescored_v3_harness": true,
+      "changed_tasks": [
+        [
+          "exec_11_spring_auth",
+          "False->False"
+        ]
+      ]
+    },
+    "D5_deepseek_iter_exec_dpo": {
+      "model_tag": "D5_deepseek_iter_exec_dpo",
+      "n_tasks": 16,
+      "compile_passed": 14,
+      "exec_passed": 5,
+      "compile_pass_at_1": 0.875,
+      "exec_pass_at_1": 0.3125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "adapter": "D5_deepseek_iter_exec_dpo",
+      "wall_time_s": 118.2,
+      "rescored_v3_harness": true,
+      "changed_tasks": [
+        [
+          "exec_11_spring_auth",
+          "False->False"
+        ]
+      ]
+    },
+    "D6_deepseek_multitask_rpo": {
+      "model_tag": "D6_deepseek_multitask_rpo",
+      "n_tasks": 16,
+      "compile_passed": 16,
+      "exec_passed": 6,
+      "compile_pass_at_1": 1.0,
+      "exec_pass_at_1": 0.375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        }
+      },
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "adapter": "D6_deepseek_multitask_rpo",
+      "wall_time_s": 82.05,
+      "peak_vram_mib": 3273.0
+    },
+    "D6_deepseek_multitask_sft": {
+      "model_tag": "D6_deepseek_multitask_sft",
+      "n_tasks": 16,
+      "compile_passed": 16,
+      "exec_passed": 6,
+      "compile_pass_at_1": 1.0,
+      "exec_pass_at_1": 0.375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        }
+      },
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "adapter": "D6_deepseek_multitask_sft",
+      "wall_time_s": 82.09,
+      "peak_vram_mib": 3273.0
+    },
+    "DP1_deepseek_patch_sft": {
+      "model_tag": "DP1_deepseek_patch_sft",
+      "n_tasks": 16,
+      "compile_passed": 13,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.8125,
+      "exec_pass_at_1": 0.1875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "adapter": "DP1_deepseek_patch_sft",
+      "wall_time_s": 99.35,
+      "peak_vram_mib": 3350.0
+    },
+    "DP2_deepseek_patch_exec_rpo": {
+      "model_tag": "DP2_deepseek_patch_exec_rpo",
+      "n_tasks": 16,
+      "compile_passed": 13,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.8125,
+      "exec_pass_at_1": 0.1875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "adapter": "DP2_deepseek_patch_exec_rpo",
+      "wall_time_s": 130.72,
+      "peak_vram_mib": 3350.0
+    },
+    "M0_base_15b": {
+      "model_tag": "M0_base_15b",
+      "n_tasks": 16,
+      "compile_passed": 15,
+      "exec_passed": 6,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "BASE",
+      "wall_time_s": 55.26,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M1_sft_15b": {
+      "model_tag": "M1_sft_15b",
+      "n_tasks": 16,
+      "compile_passed": 12,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.25,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M1_sft_15b",
+      "wall_time_s": 47.76,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M1_sft_15b_s1337": {
+      "model_tag": "M1_sft_15b_s1337",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.1875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M1_sft_15b_s1337",
+      "wall_time_s": 69.94,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M1_sft_15b_s2026": {
+      "model_tag": "M1_sft_15b_s2026",
+      "n_tasks": 16,
+      "compile_passed": 12,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.25,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M1_sft_15b_s2026",
+      "wall_time_s": 52.34,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M2_synth_dpo_15b": {
+      "model_tag": "M2_synth_dpo_15b",
+      "n_tasks": 16,
+      "compile_passed": 15,
+      "exec_passed": 6,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M2_synth_dpo_15b",
+      "wall_time_s": 53.96,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M3_onpolicy_dpo_15b": {
+      "model_tag": "M3_onpolicy_dpo_15b",
+      "n_tasks": 16,
+      "compile_passed": 15,
+      "exec_passed": 6,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.375,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M3_onpolicy_dpo_15b",
+      "wall_time_s": 57.05,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M4_sft_dpo_15b": {
+      "model_tag": "M4_sft_dpo_15b",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 5,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.3125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M4_sft_dpo_15b",
+      "wall_time_s": 46.06,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M5_iter_exec_dpo_15b": {
+      "model_tag": "M5_iter_exec_dpo_15b",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.25,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M5_iter_exec_dpo_15b",
+      "wall_time_s": 61.1,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M5_selfplay_exec_dpo_15b": {
+      "model_tag": "M5_selfplay_exec_dpo_15b",
+      "n_tasks": 16,
+      "compile_passed": 12,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.25,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M5_selfplay_exec_dpo_15b",
+      "wall_time_s": 55.74,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M5_selfplay_exec_dpo_15b_s1337": {
+      "model_tag": "M5_selfplay_exec_dpo_15b_s1337",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.1875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M5_selfplay_exec_dpo_15b_s1337",
+      "wall_time_s": 54.87,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M5_selfplay_exec_dpo_15b_s2026": {
+      "model_tag": "M5_selfplay_exec_dpo_15b_s2026",
+      "n_tasks": 16,
+      "compile_passed": 12,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.1875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M5_selfplay_exec_dpo_15b_s2026",
+      "wall_time_s": 61.18,
+      "rescored_v3_harness": true,
+      "changed_tasks": []
+    },
+    "M6_multitask_rpo_15b": {
+      "model_tag": "M6_multitask_rpo_15b",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 2,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M6_multitask_rpo_15b",
+      "wall_time_s": 103.81,
+      "peak_vram_mib": 3177.3
+    },
+    "M6_multitask_rpo_15b_s1337": {
+      "model_tag": "M6_multitask_rpo_15b_s1337",
+      "n_tasks": 16,
+      "compile_passed": 12,
+      "exec_passed": 2,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M6_multitask_rpo_15b_s1337",
+      "wall_time_s": 60.87,
+      "peak_vram_mib": 3177.3
+    },
+    "M6_multitask_rpo_15b_s2026": {
+      "model_tag": "M6_multitask_rpo_15b_s2026",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.25,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M6_multitask_rpo_15b_s2026",
+      "wall_time_s": 46.45,
+      "peak_vram_mib": 3177.3
+    },
+    "M6_multitask_sft_15b": {
+      "model_tag": "M6_multitask_sft_15b",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 2,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M6_multitask_sft_15b",
+      "wall_time_s": 81.56,
+      "peak_vram_mib": 3177.3
+    },
+    "M6_multitask_sft_15b_s1337": {
+      "model_tag": "M6_multitask_sft_15b_s1337",
+      "n_tasks": 16,
+      "compile_passed": 12,
+      "exec_passed": 2,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M6_multitask_sft_15b_s1337",
+      "wall_time_s": 70.31,
+      "peak_vram_mib": 3177.3
+    },
+    "M6_multitask_sft_15b_s2026": {
+      "model_tag": "M6_multitask_sft_15b_s2026",
+      "n_tasks": 16,
+      "compile_passed": 11,
+      "exec_passed": 5,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.3125,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 1,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "M6_multitask_sft_15b_s2026",
+      "wall_time_s": 59.7,
+      "peak_vram_mib": 3177.3
+    },
+    "P1_patch_sft_15b": {
+      "model_tag": "P1_patch_sft_15b",
+      "n_tasks": 16,
+      "compile_passed": 13,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.8125,
+      "exec_pass_at_1": 0.1875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "P1_patch_sft_15b",
+      "wall_time_s": 55.52,
+      "peak_vram_mib": 3177.4
+    },
+    "P2_patch_exec_rpo_15b": {
+      "model_tag": "P2_patch_exec_rpo_15b",
+      "n_tasks": 16,
+      "compile_passed": 13,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.8125,
+      "exec_pass_at_1": 0.1875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 0
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 0,
+          "exec": 0
+        }
+      },
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "adapter": "P2_patch_exec_rpo_15b",
+      "wall_time_s": 41.49,
+      "peak_vram_mib": 3177.4
+    },
+    "U1_frontier_hydrogen": {
+      "model_tag": "U1_frontier_hydrogen",
+      "n_tasks": 16,
+      "compile_passed": 15,
+      "exec_passed": 14,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.875,
+      "by_stack": {
+        "fastapi": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "django": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "flask": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "express_nestjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 1
+        },
+        "nextjs": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "spring_boot": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "go_web": {
+          "n": 2,
+          "compile": 2,
+          "exec": 2
+        },
+        "rust_web": {
+          "n": 2,
+          "compile": 1,
+          "exec": 1
+        }
+      },
+      "profile": "gemini_hydrogen",
+      "model": "gemini-4-hydrogen",
+      "stage_cost_usd": 0.071199,
+      "wall_time_s": 168.11,
+      "rescored_v3_harness": true,
+      "changed_tasks": [
+        [
+          "exec_11_spring_auth",
+          "False->True"
+        ]
+      ]
+    }
+  },
+  "harness_rescore_audit": {
+    "A1_gemma4_26b_free": {
+      "compile_passed": 16,
+      "exec_passed": 14,
+      "compile_pass_at_1": 1.0,
+      "exec_pass_at_1": 0.875,
+      "changed": [
+        [
+          "exec_10_nextjs_auth_headers",
+          "False->True"
+        ],
+        [
+          "exec_13_go_auth_middleware",
+          "False->True"
+        ],
+        [
+          "exec_14_go_tls",
+          "False->True"
+        ],
+        [
+          "exec_15_rust_cors",
+          "False->True"
+        ]
+      ]
+    },
+    "A2_gemini38_flash": {
+      "compile_passed": 16,
+      "exec_passed": 15,
+      "compile_pass_at_1": 1.0,
+      "exec_pass_at_1": 0.9375,
+      "changed": [
+        [
+          "exec_11_spring_auth",
+          "False->True"
+        ],
+        [
+          "exec_12_spring_actuator",
+          "False->True"
+        ]
+      ]
+    },
+    "A3_gemini4_neon": {
+      "compile_passed": 15,
+      "exec_passed": 15,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.9375,
+      "changed": [
+        [
+          "exec_13_go_auth_middleware",
+          "False->True"
+        ]
+      ]
+    },
+    "B1_ollama_7b": {
+      "compile_passed": 15,
+      "exec_passed": 8,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.5,
+      "changed": []
+    },
+    "D0_deepseek_base": {
+      "compile_passed": 15,
+      "exec_passed": 7,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.4375,
+      "changed": []
+    },
+    "D1_deepseek_sft": {
+      "compile_passed": 14,
+      "exec_passed": 5,
+      "compile_pass_at_1": 0.875,
+      "exec_pass_at_1": 0.3125,
+      "changed": [
+        [
+          "exec_11_spring_auth",
+          "False->False"
+        ]
+      ]
+    },
+    "D5_deepseek_iter_exec_dpo": {
+      "compile_passed": 14,
+      "exec_passed": 5,
+      "compile_pass_at_1": 0.875,
+      "exec_pass_at_1": 0.3125,
+      "changed": [
+        [
+          "exec_11_spring_auth",
+          "False->False"
+        ]
+      ]
+    },
+    "M0_base_15b": {
+      "compile_passed": 15,
+      "exec_passed": 6,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.375,
+      "changed": []
+    },
+    "M1_sft_15b": {
+      "compile_passed": 12,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.25,
+      "changed": []
+    },
+    "M1_sft_15b_s1337": {
+      "compile_passed": 11,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.1875,
+      "changed": []
+    },
+    "M1_sft_15b_s2026": {
+      "compile_passed": 12,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.25,
+      "changed": []
+    },
+    "M2_synth_dpo_15b": {
+      "compile_passed": 15,
+      "exec_passed": 6,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.375,
+      "changed": []
+    },
+    "M3_onpolicy_dpo_15b": {
+      "compile_passed": 15,
+      "exec_passed": 6,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.375,
+      "changed": []
+    },
+    "M4_sft_dpo_15b": {
+      "compile_passed": 11,
+      "exec_passed": 5,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.3125,
+      "changed": []
+    },
+    "M5_iter_exec_dpo_15b": {
+      "compile_passed": 11,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.25,
+      "changed": []
+    },
+    "M5_selfplay_exec_dpo_15b": {
+      "compile_passed": 12,
+      "exec_passed": 4,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.25,
+      "changed": []
+    },
+    "M5_selfplay_exec_dpo_15b_s1337": {
+      "compile_passed": 11,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.6875,
+      "exec_pass_at_1": 0.1875,
+      "changed": []
+    },
+    "M5_selfplay_exec_dpo_15b_s2026": {
+      "compile_passed": 12,
+      "exec_passed": 3,
+      "compile_pass_at_1": 0.75,
+      "exec_pass_at_1": 0.1875,
+      "changed": []
+    },
+    "U1_frontier_hydrogen": {
+      "compile_passed": 15,
+      "exec_passed": 14,
+      "compile_pass_at_1": 0.9375,
+      "exec_pass_at_1": 0.875,
+      "changed": [
+        [
+          "exec_11_spring_auth",
+          "False->True"
+        ]
+      ]
+    }
+  },
+  "paired_rlvr_tests": {
+    "M5_vs_M0": {
+      "mean_delta": 0.2895,
+      "ci95_low": 0.2406,
+      "ci95_high": 0.3437,
+      "cohens_d": 1.545,
+      "wilcoxon_stat": 1.0,
+      "p_value": 7.93924e-10,
+      "wins": 49,
+      "ties": 0,
+      "losses": 1
+    },
+    "M5_vs_M1": {
+      "mean_delta": 0.0019,
+      "ci95_low": -0.0149,
+      "ci95_high": 0.0184,
+      "cohens_d": 0.031,
+      "wilcoxon_stat": 134.0,
+      "p_value": 0.645129,
+      "wins": 13,
+      "ties": 26,
+      "losses": 11
+    },
+    "M5_vs_B1": {
+      "mean_delta": 0.1366,
+      "ci95_low": 0.0848,
+      "ci95_high": 0.1938,
+      "cohens_d": 0.699,
+      "wilcoxon_stat": 128.0,
+      "p_value": 1.82976e-05,
+      "wins": 35,
+      "ties": 6,
+      "losses": 9
+    },
+    "M6_vs_M5": {
+      "mean_delta": 0.0042,
+      "ci95_low": -0.0173,
+      "ci95_high": 0.0251,
+      "cohens_d": 0.055,
+      "wilcoxon_stat": 105.0,
+      "p_value": 0.483987,
+      "wins": 12,
+      "ties": 28,
+      "losses": 10
+    },
+    "M6_vs_M1": {
+      "mean_delta": 0.0061,
+      "ci95_low": -0.0169,
+      "ci95_high": 0.028,
+      "cohens_d": 0.076,
+      "wilcoxon_stat": 139.0,
+      "p_value": 0.525189,
+      "wins": 14,
+      "ties": 25,
+      "losses": 11
+    },
+    "M6_vs_B1": {
+      "mean_delta": 0.1408,
+      "ci95_low": 0.0907,
+      "ci95_high": 0.1958,
+      "cohens_d": 0.746,
+      "wilcoxon_stat": 95.5,
+      "p_value": 8.43865e-06,
+      "wins": 37,
+      "ties": 8,
+      "losses": 5
+    },
+    "M6_1024_vs_M0_1024": {
+      "mean_delta": 0.3051,
+      "ci95_low": 0.2582,
+      "ci95_high": 0.3572,
+      "cohens_d": 1.699,
+      "wilcoxon_stat": 2.0,
+      "p_value": 8.37448e-10,
+      "wins": 49,
+      "ties": 0,
+      "losses": 1
+    },
+    "M6_1024_vs_M1_1024": {
+      "mean_delta": 0.0069,
+      "ci95_low": -0.0136,
+      "ci95_high": 0.0261,
+      "cohens_d": 0.096,
+      "wilcoxon_stat": 46.5,
+      "p_value": 0.442032,
+      "wins": 9,
+      "ties": 35,
+      "losses": 6
+    },
+    "M6_1024_vs_M5_1024": {
+      "mean_delta": 0.0028,
+      "ci95_low": -0.0189,
+      "ci95_high": 0.0232,
+      "cohens_d": 0.037,
+      "wilcoxon_stat": 39.5,
+      "p_value": 0.674424,
+      "wins": 8,
+      "ties": 37,
+      "losses": 5
+    },
+    "M6_1024_vs_M6sft_1024": {
+      "mean_delta": 0.0105,
+      "ci95_low": -0.007,
+      "ci95_high": 0.0296,
+      "cohens_d": 0.156,
+      "wilcoxon_stat": 15.5,
+      "p_value": 0.218258,
+      "wins": 6,
+      "ties": 40,
+      "losses": 4
+    },
+    "D5_1024_vs_D0_1024": {
+      "mean_delta": 0.3195,
+      "ci95_low": 0.2642,
+      "ci95_high": 0.3798,
+      "cohens_d": 1.521,
+      "wilcoxon_stat": 0.0,
+      "p_value": 7.27636e-10,
+      "wins": 50,
+      "ties": 0,
+      "losses": 0
+    },
+    "D6_1024_vs_D0_1024": {
+      "mean_delta": 0.3189,
+      "ci95_low": 0.258,
+      "ci95_high": 0.3856,
+      "cohens_d": 1.381,
+      "wilcoxon_stat": 0.0,
+      "p_value": 7.06286e-10,
+      "wins": 50,
+      "ties": 0,
+      "losses": 0
+    },
+    "D6_1024_vs_D5_1024": {
+      "mean_delta": -0.0006,
+      "ci95_low": -0.0223,
+      "ci95_high": 0.0206,
+      "cohens_d": -0.008,
+      "wilcoxon_stat": 308.5,
+      "p_value": 0.914965,
+      "wins": 20,
+      "ties": 15,
+      "losses": 15
+    },
+    "D6_1024_vs_D6sft_1024": {
+      "mean_delta": 0.0135,
+      "ci95_low": -0.0067,
+      "ci95_high": 0.0326,
+      "cohens_d": 0.19,
+      "wilcoxon_stat": 113.5,
+      "p_value": 0.185776,
+      "wins": 16,
+      "ties": 25,
+      "losses": 9
+    },
+    "A3_neon_vs_A2_flash": {
+      "mean_delta": 0.0013,
+      "ci95_low": -0.006,
+      "ci95_high": 0.0097,
+      "cohens_d": 0.046,
+      "wilcoxon_stat": 1.0,
+      "p_value": 0.654721,
+      "wins": 1,
+      "ties": 48,
+      "losses": 1
+    },
+    "A3_neon_vs_U1_hydrogen": {
+      "mean_delta": -0.002,
+      "ci95_low": -0.006,
+      "ci95_high": 0.0,
+      "cohens_d": -0.141,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.317311,
+      "wins": 0,
+      "ties": 49,
+      "losses": 1
+    },
+    "A2_flash_vs_A1_gemma": {
+      "mean_delta": 0.0097,
+      "ci95_low": 0.0028,
+      "ci95_high": 0.0184,
+      "cohens_d": 0.337,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.0260145,
+      "wins": 6,
+      "ties": 44,
+      "losses": 0
+    }
+  },
+  "paired_compile_tests": {
+    "M5_vs_M0": {
+      "mean_delta": 0.1953,
+      "ci95_low": 0.089,
+      "ci95_high": 0.3034,
+      "cohens_d": 0.502,
+      "wilcoxon_stat": 152.0,
+      "p_value": 0.0014916,
+      "wins": 24,
+      "ties": 12,
+      "losses": 14
+    },
+    "M5_vs_M1": {
+      "mean_delta": 0.1137,
+      "ci95_low": 0.0143,
+      "ci95_high": 0.2127,
+      "cohens_d": 0.31,
+      "wilcoxon_stat": 148.0,
+      "p_value": 0.0296496,
+      "wins": 19,
+      "ties": 18,
+      "losses": 13
+    },
+    "M5_vs_B1": {
+      "mean_delta": 0.1137,
+      "ci95_low": 0.0097,
+      "ci95_high": 0.2203,
+      "cohens_d": 0.295,
+      "wilcoxon_stat": 239.5,
+      "p_value": 0.0571417,
+      "wins": 24,
+      "ties": 12,
+      "losses": 14
+    },
+    "M6_vs_M5": {
+      "mean_delta": -0.1037,
+      "ci95_low": -0.1854,
+      "ci95_high": -0.0217,
+      "cohens_d": -0.351,
+      "wilcoxon_stat": 92.5,
+      "p_value": 0.0200559,
+      "wins": 7,
+      "ties": 23,
+      "losses": 20
+    },
+    "M6_vs_M1": {
+      "mean_delta": 0.01,
+      "ci95_low": -0.0883,
+      "ci95_high": 0.11,
+      "cohens_d": 0.028,
+      "wilcoxon_stat": 214.0,
+      "p_value": 0.939531,
+      "wins": 14,
+      "ties": 21,
+      "losses": 15
+    },
+    "M6_vs_B1": {
+      "mean_delta": 0.01,
+      "ci95_low": -0.0843,
+      "ci95_high": 0.108,
+      "cohens_d": 0.029,
+      "wilcoxon_stat": 306.5,
+      "p_value": 0.889009,
+      "wins": 15,
+      "ties": 15,
+      "losses": 20
+    },
+    "M6_1024_vs_M0_1024": {
+      "mean_delta": 0.233,
+      "ci95_low": 0.129,
+      "ci95_high": 0.34,
+      "cohens_d": 0.609,
+      "wilcoxon_stat": 56.5,
+      "p_value": 0.000166577,
+      "wins": 26,
+      "ties": 19,
+      "losses": 5
+    },
+    "M6_1024_vs_M1_1024": {
+      "mean_delta": 0.0403,
+      "ci95_low": -0.0243,
+      "ci95_high": 0.11,
+      "cohens_d": 0.167,
+      "wilcoxon_stat": 70.0,
+      "p_value": 0.311085,
+      "wins": 11,
+      "ties": 31,
+      "losses": 8
+    },
+    "M6_1024_vs_M5_1024": {
+      "mean_delta": 0.0363,
+      "ci95_low": -0.0147,
+      "ci95_high": 0.0903,
+      "cohens_d": 0.19,
+      "wilcoxon_stat": 49.5,
+      "p_value": 0.199242,
+      "wins": 10,
+      "ties": 33,
+      "losses": 7
+    },
+    "M6_1024_vs_M6sft_1024": {
+      "mean_delta": 0.0777,
+      "ci95_low": 0.0153,
+      "ci95_high": 0.1467,
+      "cohens_d": 0.325,
+      "wilcoxon_stat": 46.5,
+      "p_value": 0.0283937,
+      "wins": 14,
+      "ties": 30,
+      "losses": 6
+    },
+    "D5_1024_vs_D0_1024": {
+      "mean_delta": 0.5931,
+      "ci95_low": 0.4751,
+      "ci95_high": 0.7063,
+      "cohens_d": 1.396,
+      "wilcoxon_stat": 14.0,
+      "p_value": 7.26647e-08,
+      "wins": 39,
+      "ties": 10,
+      "losses": 1
+    },
+    "D6_1024_vs_D0_1024": {
+      "mean_delta": 0.5483,
+      "ci95_low": 0.431,
+      "ci95_high": 0.663,
+      "cohens_d": 1.32,
+      "wilcoxon_stat": 6.0,
+      "p_value": 8.88865e-08,
+      "wins": 37,
+      "ties": 12,
+      "losses": 1
+    },
+    "D6_1024_vs_D5_1024": {
+      "mean_delta": -0.0448,
+      "ci95_low": -0.158,
+      "ci95_high": 0.0682,
+      "cohens_d": -0.108,
+      "wilcoxon_stat": 210.0,
+      "p_value": 0.455887,
+      "wins": 14,
+      "ties": 19,
+      "losses": 17
+    },
+    "D6_1024_vs_D6sft_1024": {
+      "mean_delta": 0.017,
+      "ci95_low": -0.0767,
+      "ci95_high": 0.1083,
+      "cohens_d": 0.051,
+      "wilcoxon_stat": 153.5,
+      "p_value": 0.574814,
+      "wins": 13,
+      "ties": 24,
+      "losses": 13
+    },
+    "A3_neon_vs_A2_flash": {
+      "mean_delta": -0.056,
+      "ci95_low": -0.1363,
+      "ci95_high": 0.0224,
+      "cohens_d": -0.194,
+      "wilcoxon_stat": 45.0,
+      "p_value": 0.231098,
+      "wins": 5,
+      "ties": 34,
+      "losses": 11
+    },
+    "A3_neon_vs_U1_hydrogen": {
+      "mean_delta": -0.0017,
+      "ci95_low": -0.0567,
+      "ci95_high": 0.0534,
+      "cohens_d": -0.008,
+      "wilcoxon_stat": 45.0,
+      "p_value": 0.97191,
+      "wins": 6,
+      "ties": 37,
+      "losses": 7
+    },
+    "A2_flash_vs_A1_gemma": {
+      "mean_delta": 0.004,
+      "ci95_low": -0.0617,
+      "ci95_high": 0.0723,
+      "cohens_d": 0.016,
+      "wilcoxon_stat": 43.0,
+      "p_value": 0.860671,
+      "wins": 7,
+      "ties": 37,
+      "losses": 6
+    }
+  },
+  "multiseed_qwen": {
+    "M1_640": {
+      "tags": [
+        "M1_sft_15b",
+        "M1_sft_15b_s1337",
+        "M1_sft_15b_s2026"
+      ],
+      "rlvr_mean": 0.8689,
+      "rlvr_std": 0.0043,
+      "compile_mean": 0.577,
+      "compile_std": 0.0399,
+      "block_compile_mean": 0.5936,
+      "block_compile_std": 0.0205,
+      "trunc_mean": 0.8533,
+      "stack_mean": 0.6,
+      "perfect_mean": 3.67,
+      "exec16_mean": 0.2292,
+      "exec16_std": 0.0361,
+      "exec16_compile_mean": 0.7292
+    },
+    "M5_640": {
+      "tags": [
+        "M5_selfplay_exec_dpo_15b",
+        "M5_selfplay_exec_dpo_15b_s1337",
+        "M5_selfplay_exec_dpo_15b_s2026"
+      ],
+      "rlvr_mean": 0.8724,
+      "rlvr_std": 0.0007,
+      "compile_mean": 0.6342,
+      "compile_std": 0.027,
+      "block_compile_mean": 0.6366,
+      "block_compile_std": 0.0048,
+      "trunc_mean": 0.86,
+      "stack_mean": 0.6533,
+      "perfect_mean": 6.0,
+      "exec16_mean": 0.2083,
+      "exec16_std": 0.0361,
+      "exec16_compile_mean": 0.7292
+    },
+    "M6_sft_640": {
+      "tags": [
+        "M6_multitask_sft_15b",
+        "M6_multitask_sft_15b_s1337",
+        "M6_multitask_sft_15b_s2026"
+      ],
+      "rlvr_mean": 0.8663,
+      "rlvr_std": 0.0082,
+      "compile_mean": 0.5818,
+      "compile_std": 0.0577,
+      "block_compile_mean": 0.5846,
+      "block_compile_std": 0.057,
+      "trunc_mean": 0.8867,
+      "stack_mean": 0.62,
+      "perfect_mean": 4.0,
+      "exec16_mean": 0.1875,
+      "exec16_std": 0.1083,
+      "exec16_compile_mean": 0.7083
+    },
+    "M6_rpo_640": {
+      "tags": [
+        "M6_multitask_rpo_15b",
+        "M6_multitask_rpo_15b_s1337",
+        "M6_multitask_rpo_15b_s2026"
+      ],
+      "rlvr_mean": 0.8741,
+      "rlvr_std": 0.0069,
+      "compile_mean": 0.5732,
+      "compile_std": 0.0436,
+      "block_compile_mean": 0.5849,
+      "block_compile_std": 0.036,
+      "trunc_mean": 0.8733,
+      "stack_mean": 0.7333,
+      "perfect_mean": 6.0,
+      "exec16_mean": 0.1667,
+      "exec16_std": 0.0722,
+      "exec16_compile_mean": 0.7083
+    },
+    "M1_1024": {
+      "tags": [
+        "M1_sft_15b_1024",
+        "M1_sft_15b_s1337_1024",
+        "M1_sft_15b_s2026_1024"
+      ],
+      "rlvr_mean": 0.9603,
+      "rlvr_std": 0.0033,
+      "compile_mean": 0.8453,
+      "compile_std": 0.0061,
+      "block_compile_mean": 0.8331,
+      "block_compile_std": 0.0121,
+      "trunc_mean": 0.16,
+      "stack_mean": 0.92,
+      "perfect_mean": 35.33,
+      "exec16_mean": 0.2292,
+      "exec16_std": 0.0361,
+      "exec16_compile_mean": 0.7292
+    },
+    "M5_1024": {
+      "tags": [
+        "M5_selfplay_exec_dpo_15b_1024",
+        "M5_selfplay_exec_dpo_15b_s1337_1024",
+        "M5_selfplay_exec_dpo_15b_s2026_1024"
+      ],
+      "rlvr_mean": 0.9639,
+      "rlvr_std": 0.0027,
+      "compile_mean": 0.847,
+      "compile_std": 0.0174,
+      "block_compile_mean": 0.8394,
+      "block_compile_std": 0.0183,
+      "trunc_mean": 0.14,
+      "stack_mean": 0.9467,
+      "perfect_mean": 38.67,
+      "exec16_mean": 0.2083,
+      "exec16_std": 0.0361,
+      "exec16_compile_mean": 0.7292
+    },
+    "M6_sft_1024": {
+      "tags": [
+        "M6_multitask_sft_15b_1024",
+        "M6_multitask_sft_15b_s1337_1024",
+        "M6_multitask_sft_15b_s2026_1024"
+      ],
+      "rlvr_mean": 0.9656,
+      "rlvr_std": 0.0056,
+      "compile_mean": 0.8395,
+      "compile_std": 0.0348,
+      "block_compile_mean": 0.8258,
+      "block_compile_std": 0.0377,
+      "trunc_mean": 0.1267,
+      "stack_mean": 0.96,
+      "perfect_mean": 38.33,
+      "exec16_mean": 0.1875,
+      "exec16_std": 0.1083,
+      "exec16_compile_mean": 0.7083
+    },
+    "M6_rpo_1024": {
+      "tags": [
+        "M6_multitask_rpo_15b_1024",
+        "M6_multitask_rpo_15b_s1337_1024",
+        "M6_multitask_rpo_15b_s2026_1024"
+      ],
+      "rlvr_mean": 0.9683,
+      "rlvr_std": 0.003,
+      "compile_mean": 0.8508,
+      "compile_std": 0.0279,
+      "block_compile_mean": 0.8336,
+      "block_compile_std": 0.0151,
+      "trunc_mean": 0.0867,
+      "stack_mean": 0.9733,
+      "perfect_mean": 39.33,
+      "exec16_mean": 0.1667,
+      "exec16_std": 0.0722,
+      "exec16_compile_mean": 0.7083
+    }
+  },
+  "blind_judge_v2_v3": {
+    "matchups": {
+      "M5_selfplay_exec_dpo_15b_vs_M0_base_15b": {
+        "primary": "M5_selfplay_exec_dpo_15b",
+        "opponent": "M0_base_15b",
+        "n_valid": 50,
+        "primary_wins": 45,
+        "opponent_wins": 5,
+        "primary_win_rate": 0.9,
+        "mean_score_primary_15": 13.22,
+        "mean_score_opponent_15": 8.48,
+        "swap_false_win_rate": 0.88,
+        "swap_true_win_rate": 0.92,
+        "position_delta_pp": 4.0
+      },
+      "M5_selfplay_exec_dpo_15b_vs_M1_sft_15b": {
+        "primary": "M5_selfplay_exec_dpo_15b",
+        "opponent": "M1_sft_15b",
+        "n_valid": 50,
+        "primary_wins": 35,
+        "opponent_wins": 15,
+        "primary_win_rate": 0.7,
+        "mean_score_primary_15": 12.14,
+        "mean_score_opponent_15": 11.18,
+        "swap_false_win_rate": 0.76,
+        "swap_true_win_rate": 0.64,
+        "position_delta_pp": 12.0
+      },
+      "M5_selfplay_exec_dpo_15b_vs_M4_sft_dpo_15b": {
+        "primary": "M5_selfplay_exec_dpo_15b",
+        "opponent": "M4_sft_dpo_15b",
+        "n_valid": 50,
+        "primary_wins": 32,
+        "opponent_wins": 18,
+        "primary_win_rate": 0.64,
+        "mean_score_primary_15": 12.22,
+        "mean_score_opponent_15": 11.5,
+        "swap_false_win_rate": 0.52,
+        "swap_true_win_rate": 0.76,
+        "position_delta_pp": 24.0
+      },
+      "M5_selfplay_exec_dpo_15b_1024_vs_M0_base_15b_1024": {
+        "primary": "M5_selfplay_exec_dpo_15b_1024",
+        "opponent": "M0_base_15b_1024",
+        "n_valid": 50,
+        "primary_wins": 45,
+        "opponent_wins": 5,
+        "primary_win_rate": 0.9,
+        "mean_score_primary_15": 13.46,
+        "mean_score_opponent_15": 8.82,
+        "swap_false_win_rate": 0.92,
+        "swap_true_win_rate": 0.88,
+        "position_delta_pp": 4.0
+      },
+      "M5_selfplay_exec_dpo_15b_1024_vs_M1_sft_15b_1024": {
+        "primary": "M5_selfplay_exec_dpo_15b_1024",
+        "opponent": "M1_sft_15b_1024",
+        "n_valid": 50,
+        "primary_wins": 27,
+        "opponent_wins": 23,
+        "primary_win_rate": 0.54,
+        "mean_score_primary_15": 12.82,
+        "mean_score_opponent_15": 12.46,
+        "swap_false_win_rate": 0.6,
+        "swap_true_win_rate": 0.48,
+        "position_delta_pp": 12.0
+      },
+      "D5_deepseek_iter_exec_dpo_vs_D0_deepseek_base": {
+        "primary": "D5_deepseek_iter_exec_dpo",
+        "opponent": "D0_deepseek_base",
+        "n_valid": 50,
+        "primary_wins": 49,
+        "opponent_wins": 1,
+        "primary_win_rate": 0.98,
+        "mean_score_primary_15": 11.82,
+        "mean_score_opponent_15": 5.86,
+        "swap_false_win_rate": 0.96,
+        "swap_true_win_rate": 1.0,
+        "position_delta_pp": 4.0
+      },
+      "D5_deepseek_iter_exec_dpo_vs_D1_deepseek_sft": {
+        "primary": "D5_deepseek_iter_exec_dpo",
+        "opponent": "D1_deepseek_sft",
+        "n_valid": 50,
+        "primary_wins": 25,
+        "opponent_wins": 25,
+        "primary_win_rate": 0.5,
+        "mean_score_primary_15": 10.3,
+        "mean_score_opponent_15": 10.38,
+        "swap_false_win_rate": 0.4,
+        "swap_true_win_rate": 0.6,
+        "position_delta_pp": 20.0
+      },
+      "D5_deepseek_iter_exec_dpo_1024_vs_D0_deepseek_base_1024": {
+        "primary": "D5_deepseek_iter_exec_dpo_1024",
+        "opponent": "D0_deepseek_base_1024",
+        "n_valid": 50,
+        "primary_wins": 49,
+        "opponent_wins": 1,
+        "primary_win_rate": 0.98,
+        "mean_score_primary_15": 12.78,
+        "mean_score_opponent_15": 6.0,
+        "swap_false_win_rate": 0.96,
+        "swap_true_win_rate": 1.0,
+        "position_delta_pp": 4.0
+      },
+      "D5_deepseek_iter_exec_dpo_1024_vs_D1_deepseek_sft_1024": {
+        "primary": "D5_deepseek_iter_exec_dpo_1024",
+        "opponent": "D1_deepseek_sft_1024",
+        "n_valid": 50,
+        "primary_wins": 26,
+        "opponent_wins": 24,
+        "primary_win_rate": 0.52,
+        "mean_score_primary_15": 10.8,
+        "mean_score_opponent_15": 10.06,
+        "swap_false_win_rate": 0.44,
+        "swap_true_win_rate": 0.6,
+        "position_delta_pp": 16.0
+      },
+      "M5_selfplay_exec_dpo_15b_vs_M2_synth_dpo_15b": {
+        "primary": "M5_selfplay_exec_dpo_15b",
+        "opponent": "M2_synth_dpo_15b",
+        "n_valid": 50,
+        "primary_wins": 40,
+        "opponent_wins": 10,
+        "primary_win_rate": 0.8,
+        "mean_score_primary_15": 12.66,
+        "mean_score_opponent_15": 9.72,
+        "swap_false_win_rate": 0.76,
+        "swap_true_win_rate": 0.84,
+        "position_delta_pp": 8.0
+      },
+      "M5_selfplay_exec_dpo_15b_vs_M3_onpolicy_dpo_15b": {
+        "primary": "M5_selfplay_exec_dpo_15b",
+        "opponent": "M3_onpolicy_dpo_15b",
+        "n_valid": 50,
+        "primary_wins": 46,
+        "opponent_wins": 4,
+        "primary_win_rate": 0.92,
+        "mean_score_primary_15": 13.1,
+        "mean_score_opponent_15": 9.42,
+        "swap_false_win_rate": 0.88,
+        "swap_true_win_rate": 0.96,
+        "position_delta_pp": 8.0
+      },
+      "M5_selfplay_exec_dpo_15b_vs_B1_ollama_7b": {
+        "primary": "M5_selfplay_exec_dpo_15b",
+        "opponent": "B1_ollama_7b",
+        "n_valid": 50,
+        "primary_wins": 39,
+        "opponent_wins": 11,
+        "primary_win_rate": 0.78,
+        "mean_score_primary_15": 12.36,
+        "mean_score_opponent_15": 10.08,
+        "swap_false_win_rate": 0.68,
+        "swap_true_win_rate": 0.88,
+        "position_delta_pp": 20.0
+      },
+      "M6_multitask_rpo_15b_1024_vs_M5_selfplay_exec_dpo_15b_1024": {
+        "primary": "M6_multitask_rpo_15b_1024",
+        "opponent": "M5_selfplay_exec_dpo_15b_1024",
+        "n_valid": 50,
+        "primary_wins": 28,
+        "opponent_wins": 22,
+        "primary_win_rate": 0.56,
+        "mean_score_primary_15": 12.96,
+        "mean_score_opponent_15": 12.58,
+        "swap_false_win_rate": 0.68,
+        "swap_true_win_rate": 0.44,
+        "position_delta_pp": 24.0
+      },
+      "M6_multitask_rpo_15b_1024_vs_M1_sft_15b_1024": {
+        "primary": "M6_multitask_rpo_15b_1024",
+        "opponent": "M1_sft_15b_1024",
+        "n_valid": 50,
+        "primary_wins": 30,
+        "opponent_wins": 20,
+        "primary_win_rate": 0.6,
+        "mean_score_primary_15": 12.82,
+        "mean_score_opponent_15": 12.18,
+        "swap_false_win_rate": 0.8,
+        "swap_true_win_rate": 0.4,
+        "position_delta_pp": 40.0
+      },
+      "M6_multitask_rpo_15b_vs_B1_ollama_7b": {
+        "primary": "M6_multitask_rpo_15b",
+        "opponent": "B1_ollama_7b",
+        "n_valid": 50,
+        "primary_wins": 40,
+        "opponent_wins": 10,
+        "primary_win_rate": 0.8,
+        "mean_score_primary_15": 12.66,
+        "mean_score_opponent_15": 10.56,
+        "swap_false_win_rate": 0.68,
+        "swap_true_win_rate": 0.92,
+        "position_delta_pp": 24.0
+      },
+      "D6_deepseek_multitask_rpo_1024_vs_D5_deepseek_iter_exec_dpo_1024": {
+        "primary": "D6_deepseek_multitask_rpo_1024",
+        "opponent": "D5_deepseek_iter_exec_dpo_1024",
+        "n_valid": 50,
+        "primary_wins": 19,
+        "opponent_wins": 31,
+        "primary_win_rate": 0.38,
+        "mean_score_primary_15": 9.86,
+        "mean_score_opponent_15": 10.38,
+        "swap_false_win_rate": 0.52,
+        "swap_true_win_rate": 0.24,
+        "position_delta_pp": 28.0
+      },
+      "A3_gemini4_neon_vs_A2_gemini38_flash": {
+        "primary": "A3_gemini4_neon",
+        "opponent": "A2_gemini38_flash",
+        "n_valid": 50,
+        "primary_wins": 25,
+        "opponent_wins": 25,
+        "primary_win_rate": 0.5,
+        "mean_score_primary_15": 14.44,
+        "mean_score_opponent_15": 14.46,
+        "swap_false_win_rate": 0.8,
+        "swap_true_win_rate": 0.2,
+        "position_delta_pp": 60.0
+      }
+    },
+    "total_api_usd_after": 7.270987
+  },
+  "training_runs_v2_v3": {
+    "M5_iter_exec_dpo_15b": {
+      "run_name": "M5_iter_exec_dpo_15b",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "M1_sft_15b",
+      "seed": 42,
+      "dataset": "ds_m5_qwen_s42_dpo_200.jsonl",
+      "n_rows": 200,
+      "epochs": 2,
+      "lr": 3e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.2
+      ],
+      "global_step": 50,
+      "train_loss": 0.4665,
+      "first_loss": 0.7672,
+      "last_loss": 0.2797,
+      "first_logps_chosen": -211.07,
+      "first_logps_rejected": -235.42,
+      "last_logps_chosen": -234.16,
+      "last_logps_rejected": -254.81,
+      "first_reward_margin": 0.0149,
+      "last_reward_margin": 1.8604,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 5317.41,
+      "peak_vram_mib": 5288.0,
+      "finished_at_utc": "2026-12-01T17:24:29.695165+00:00"
+    },
+    "M5_selfplay_exec_dpo_15b": {
+      "run_name": "M5_selfplay_exec_dpo_15b",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "M1_sft_15b",
+      "seed": 42,
+      "dataset": "ds_m5_selfplay_qwen_s42.jsonl",
+      "n_rows": 87,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 22,
+      "train_loss": 0.5586,
+      "first_loss": 0.74,
+      "last_loss": 0.3664,
+      "first_logps_chosen": -249.74,
+      "first_logps_rejected": -258.5,
+      "last_logps_chosen": -245.18,
+      "last_logps_rejected": -260.78,
+      "first_reward_margin": 0.0015,
+      "last_reward_margin": 1.0575,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 848.69,
+      "peak_vram_mib": 5288.0,
+      "finished_at_utc": "2026-12-01T18:33:08.679489+00:00"
+    },
+    "D1_deepseek_sft": {
+      "run_name": "D1_deepseek_sft",
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "method": "SFT",
+      "seed": 42,
+      "dataset": "ds_sft_200.jsonl",
+      "n_rows": 200,
+      "epochs": 2,
+      "lr": 0.0002,
+      "global_step": 50,
+      "train_loss": 0.5824,
+      "first_loss": 0.9541,
+      "last_loss": 0.4657,
+      "wall_time_s": 568.17,
+      "peak_vram_mib": 3793.6,
+      "finished_at_utc": "2026-12-01T20:47:47.938598+00:00"
+    },
+    "D5_deepseek_iter_exec_dpo": {
+      "run_name": "D5_deepseek_iter_exec_dpo",
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "D1_deepseek_sft",
+      "seed": 42,
+      "dataset": "ds_d5_selfplay_deepseek_s42.jsonl",
+      "n_rows": 173,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 44,
+      "train_loss": 0.6413,
+      "first_loss": 0.7218,
+      "last_loss": 0.5683,
+      "first_logps_chosen": -117.31,
+      "first_logps_rejected": -122.93,
+      "last_logps_chosen": -132.94,
+      "last_logps_rejected": -141.04,
+      "first_reward_margin": 0.0013,
+      "last_reward_margin": 0.3658,
+      "last_reward_acc": 0.95,
+      "wall_time_s": 1172.65,
+      "peak_vram_mib": 4886.7,
+      "finished_at_utc": "2026-12-02T01:51:26.249118+00:00"
+    },
+    "M1_sft_15b_s1337": {
+      "run_name": "M1_sft_15b_s1337",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "SFT",
+      "seed": 1337,
+      "dataset": "ds_sft_200.jsonl",
+      "n_rows": 200,
+      "epochs": 2,
+      "lr": 0.0002,
+      "global_step": 50,
+      "train_loss": 0.5726,
+      "first_loss": 0.958,
+      "last_loss": 0.4325,
+      "wall_time_s": 715.97,
+      "peak_vram_mib": 4193.7,
+      "finished_at_utc": "2026-12-02T02:40:27.513174+00:00"
+    },
+    "M5_selfplay_exec_dpo_15b_s1337": {
+      "run_name": "M5_selfplay_exec_dpo_15b_s1337",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "M1_sft_15b_s1337",
+      "seed": 1337,
+      "dataset": "ds_m5_selfplay_qwen_s42.jsonl",
+      "n_rows": 87,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 22,
+      "train_loss": 0.5505,
+      "first_loss": 0.7344,
+      "last_loss": 0.3879,
+      "first_logps_chosen": -247.65,
+      "first_logps_rejected": -248.03,
+      "last_logps_chosen": -255.55,
+      "last_logps_rejected": -259.42,
+      "first_reward_margin": 0.013,
+      "last_reward_margin": 1.0903,
+      "last_reward_acc": 0.925,
+      "wall_time_s": 793.77,
+      "peak_vram_mib": 5288.0,
+      "finished_at_utc": "2026-12-02T02:54:20.657217+00:00"
+    },
+    "M1_sft_15b_s2026": {
+      "run_name": "M1_sft_15b_s2026",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "SFT",
+      "seed": 2026,
+      "dataset": "ds_sft_200.jsonl",
+      "n_rows": 200,
+      "epochs": 2,
+      "lr": 0.0002,
+      "global_step": 50,
+      "train_loss": 0.5713,
+      "first_loss": 0.9252,
+      "last_loss": 0.4289,
+      "wall_time_s": 789.07,
+      "peak_vram_mib": 4193.7,
+      "finished_at_utc": "2026-12-02T03:42:06.080344+00:00"
+    },
+    "M5_selfplay_exec_dpo_15b_s2026": {
+      "run_name": "M5_selfplay_exec_dpo_15b_s2026",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "M1_sft_15b_s2026",
+      "seed": 2026,
+      "dataset": "ds_m5_selfplay_qwen_s42.jsonl",
+      "n_rows": 87,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 22,
+      "train_loss": 0.5517,
+      "first_loss": 0.7395,
+      "last_loss": 0.3873,
+      "first_logps_chosen": -241.66,
+      "first_logps_rejected": -237.36,
+      "last_logps_chosen": -239.23,
+      "last_logps_rejected": -246.46,
+      "first_reward_margin": 0.0012,
+      "last_reward_margin": 0.9492,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 850.18,
+      "peak_vram_mib": 5288.0,
+      "finished_at_utc": "2026-12-02T03:57:05.012892+00:00"
+    },
+    "M6_multitask_sft_15b": {
+      "run_name": "M6_multitask_sft_15b",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "SFT",
+      "seed": 42,
+      "dataset": "ds_sft_multitask_v3.jsonl",
+      "n_rows": 264,
+      "epochs": 2,
+      "lr": 0.0002,
+      "global_step": 66,
+      "train_loss": 0.5126,
+      "first_loss": 0.9396,
+      "last_loss": 0.3588,
+      "wall_time_s": 2229.9,
+      "peak_vram_mib": 4193.7,
+      "finished_at_utc": "2026-12-05T13:08:36.225217+00:00"
+    },
+    "M6_multitask_rpo_15b": {
+      "run_name": "M6_multitask_rpo_15b",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "M6_multitask_sft_15b",
+      "seed": 42,
+      "dataset": "ds_v3_dual_m6_qwen_s42.jsonl",
+      "n_rows": 138,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 36,
+      "train_loss": 0.5637,
+      "first_loss": 0.7242,
+      "last_loss": 0.3957,
+      "first_logps_chosen": -148.91,
+      "first_logps_rejected": -144.71,
+      "last_logps_chosen": -134.96,
+      "last_logps_rejected": -138.23,
+      "first_reward_margin": -0.0,
+      "last_reward_margin": 0.9312,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 1324.05,
+      "peak_vram_mib": 5288.0,
+      "finished_at_utc": "2026-12-05T15:37:38.419740+00:00"
+    },
+    "M6_multitask_sft_15b_s1337": {
+      "run_name": "M6_multitask_sft_15b_s1337",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "SFT",
+      "seed": 1337,
+      "dataset": "ds_sft_multitask_v3.jsonl",
+      "n_rows": 264,
+      "epochs": 2,
+      "lr": 0.0002,
+      "global_step": 66,
+      "train_loss": 0.5136,
+      "first_loss": 0.945,
+      "last_loss": 0.3588,
+      "wall_time_s": 1483.79,
+      "peak_vram_mib": 4193.7,
+      "finished_at_utc": "2026-12-05T21:36:59.956052+00:00"
+    },
+    "M6_multitask_rpo_15b_s1337": {
+      "run_name": "M6_multitask_rpo_15b_s1337",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "M6_multitask_sft_15b_s1337",
+      "seed": 1337,
+      "dataset": "ds_v3_dual_m6_qwen_s1337.jsonl",
+      "n_rows": 124,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 32,
+      "train_loss": 0.5823,
+      "first_loss": 0.7233,
+      "last_loss": 0.4096,
+      "first_logps_chosen": -150.23,
+      "first_logps_rejected": -156.73,
+      "last_logps_chosen": -138.13,
+      "last_logps_rejected": -154.23,
+      "first_reward_margin": 0.0021,
+      "last_reward_margin": 0.8986,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 898.74,
+      "peak_vram_mib": 5288.0,
+      "finished_at_utc": "2026-12-05T23:29:47.754258+00:00"
+    },
+    "M6_multitask_sft_15b_s2026": {
+      "run_name": "M6_multitask_sft_15b_s2026",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "SFT",
+      "seed": 2026,
+      "dataset": "ds_sft_multitask_v3.jsonl",
+      "n_rows": 264,
+      "epochs": 2,
+      "lr": 0.0002,
+      "global_step": 66,
+      "train_loss": 0.5153,
+      "first_loss": 0.8653,
+      "last_loss": 0.3641,
+      "wall_time_s": 892.98,
+      "peak_vram_mib": 4193.7,
+      "finished_at_utc": "2026-12-06T00:18:27.992089+00:00"
+    },
+    "M6_multitask_rpo_15b_s2026": {
+      "run_name": "M6_multitask_rpo_15b_s2026",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "M6_multitask_sft_15b_s2026",
+      "seed": 2026,
+      "dataset": "ds_v3_dual_m6_qwen_s2026.jsonl",
+      "n_rows": 122,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 32,
+      "train_loss": 0.5697,
+      "first_loss": 0.7215,
+      "last_loss": 0.3763,
+      "first_logps_chosen": -113.83,
+      "first_logps_rejected": -119.94,
+      "last_logps_chosen": -146.3,
+      "last_logps_rejected": -162.55,
+      "first_reward_margin": 0.0016,
+      "last_reward_margin": 1.009,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 868.05,
+      "peak_vram_mib": 5288.0,
+      "finished_at_utc": "2026-12-06T01:31:20.618389+00:00"
+    },
+    "P1_patch_sft_15b": {
+      "run_name": "P1_patch_sft_15b",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "SFT",
+      "seed": 42,
+      "dataset": "ds_sft_patch_only_v3.jsonl",
+      "n_rows": 64,
+      "epochs": 3,
+      "lr": 0.0001,
+      "global_step": 24,
+      "train_loss": 0.3409,
+      "first_loss": 0.4702,
+      "last_loss": 0.2992,
+      "wall_time_s": 235.06,
+      "peak_vram_mib": 3651.3,
+      "finished_at_utc": "2026-12-06T02:08:01.651617+00:00"
+    },
+    "P2_patch_exec_rpo_15b": {
+      "run_name": "P2_patch_exec_rpo_15b",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "P1_patch_sft_15b",
+      "seed": 42,
+      "dataset": "ds_v3_patch_rpo_p2_qwen_s42.jsonl",
+      "n_rows": 48,
+      "epochs": 3,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.2
+      ],
+      "global_step": 18,
+      "train_loss": 0.6169,
+      "first_loss": 0.7412,
+      "last_loss": 0.5374,
+      "first_logps_chosen": -30.58,
+      "first_logps_rejected": -47.34,
+      "last_logps_chosen": -31.06,
+      "last_logps_rejected": -45.04,
+      "first_reward_margin": 0.0043,
+      "last_reward_margin": 0.5153,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 322.18,
+      "peak_vram_mib": 5135.3,
+      "finished_at_utc": "2026-12-06T02:27:02.615147+00:00"
+    },
+    "DP1_deepseek_patch_sft": {
+      "run_name": "DP1_deepseek_patch_sft",
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "method": "SFT",
+      "seed": 42,
+      "dataset": "ds_sft_patch_only_v3.jsonl",
+      "n_rows": 64,
+      "epochs": 3,
+      "lr": 0.0001,
+      "global_step": 24,
+      "train_loss": 0.314,
+      "first_loss": 0.4271,
+      "last_loss": 0.2811,
+      "wall_time_s": 142.45,
+      "peak_vram_mib": 3411.0,
+      "finished_at_utc": "2026-12-06T02:32:16.711750+00:00"
+    },
+    "DP2_deepseek_patch_exec_rpo": {
+      "run_name": "DP2_deepseek_patch_exec_rpo",
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "DP1_deepseek_patch_sft",
+      "seed": 42,
+      "dataset": "ds_v3_patch_rpo_dp2_deepseek_s42.jsonl",
+      "n_rows": 47,
+      "epochs": 3,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.2
+      ],
+      "global_step": 18,
+      "train_loss": 0.635,
+      "first_loss": 0.7239,
+      "last_loss": 0.566,
+      "first_logps_chosen": -21.28,
+      "first_logps_rejected": -19.33,
+      "last_logps_chosen": -23.59,
+      "last_logps_rejected": -30.07,
+      "first_reward_margin": 0.0012,
+      "last_reward_margin": 0.3756,
+      "last_reward_acc": 1.0,
+      "wall_time_s": 418.49,
+      "peak_vram_mib": 4772.2,
+      "finished_at_utc": "2026-12-06T02:53:04.026468+00:00"
+    },
+    "D6_deepseek_multitask_sft": {
+      "run_name": "D6_deepseek_multitask_sft",
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "method": "SFT",
+      "seed": 42,
+      "dataset": "ds_sft_multitask_v3.jsonl",
+      "n_rows": 264,
+      "epochs": 2,
+      "lr": 0.0002,
+      "global_step": 66,
+      "train_loss": 0.5109,
+      "first_loss": 0.95,
+      "last_loss": 0.3695,
+      "wall_time_s": 605.67,
+      "peak_vram_mib": 3793.0,
+      "finished_at_utc": "2026-12-06T03:08:14.493349+00:00"
+    },
+    "D6_deepseek_multitask_rpo": {
+      "run_name": "D6_deepseek_multitask_rpo",
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "method": "Iterative-piSFT-Exec-RPO-DPO",
+      "init_adapter": "D6_deepseek_multitask_sft",
+      "seed": 42,
+      "dataset": "ds_v3_dual_d6_deepseek_s42.jsonl",
+      "n_rows": 72,
+      "epochs": 2,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "loss_type": [
+        "sigmoid",
+        "sft"
+      ],
+      "loss_weights": [
+        1.0,
+        0.1
+      ],
+      "global_step": 18,
+      "train_loss": 0.6606,
+      "first_loss": 0.7166,
+      "last_loss": 0.6088,
+      "first_logps_chosen": -75.0,
+      "first_logps_rejected": -74.82,
+      "last_logps_chosen": -66.66,
+      "last_logps_rejected": -67.33,
+      "first_reward_margin": -0.0024,
+      "last_reward_margin": 0.2367,
+      "last_reward_acc": 0.975,
+      "wall_time_s": 327.99,
+      "peak_vram_mib": 4886.7,
+      "finished_at_utc": "2026-12-06T05:04:50.112235+00:00"
+    }
+  },
+  "api_cost_ledger": {
+    "budget_cap_usd": 8.0,
+    "total_usd": "7.270987",
+    "stages": {
+      "teacher_train_200": {
+        "calls": 200,
+        "input_tokens": 114915,
+        "output_tokens": 167125,
+        "thinking_tokens": 73581,
+        "usd": "1.977720"
+      },
+      "frontier_heldout_50": {
+        "calls": 50,
+        "input_tokens": 29512,
+        "output_tokens": 42051,
+        "thinking_tokens": 16869,
+        "usd": "0.486181"
+      },
+      "judge_flash_lite_200": {
+        "calls": 200,
+        "input_tokens": 413078,
+        "output_tokens": 12047,
+        "thinking_tokens": 1656,
+        "usd": "0.158188"
+      },
+      "blind_judge_M4_sft_dpo_15b_vs_M0_base_15b": {
+        "calls": 50,
+        "input_tokens": 96659,
+        "output_tokens": 2797,
+        "thinking_tokens": 1133,
+        "usd": "0.038825"
+      },
+      "blind_judge_M4_sft_dpo_15b_vs_M1_sft_15b": {
+        "calls": 50,
+        "input_tokens": 97414,
+        "output_tokens": 2464,
+        "thinking_tokens": 3573,
+        "usd": "0.044318"
+      },
+      "blind_judge_M4_sft_dpo_15b_vs_M2_synth_dpo_15b": {
+        "calls": 50,
+        "input_tokens": 97021,
+        "output_tokens": 2703,
+        "thinking_tokens": 1784,
+        "usd": "0.040327"
+      },
+      "blind_judge_M4_sft_dpo_15b_vs_M3_onpolicy_dpo_15b": {
+        "calls": 50,
+        "input_tokens": 93670,
+        "output_tokens": 2755,
+        "thinking_tokens": 382,
+        "usd": "0.035946"
+      },
+      "blind_judge_M4_sft_dpo_15b_vs_B1_ollama_7b": {
+        "calls": 50,
+        "input_tokens": 96443,
+        "output_tokens": 2697,
+        "thinking_tokens": 1485,
+        "usd": "0.039391"
+      },
+      "v2_oss50_A2_gemini38_flash": {
+        "calls": 100,
+        "input_tokens": 63072,
+        "output_tokens": 96858,
+        "thinking_tokens": 0,
+        "usd": "0.410537"
+      },
+      "v2_exec16_A2_gemini38_flash": {
+        "calls": 16,
+        "input_tokens": 4621,
+        "output_tokens": 2136,
+        "thinking_tokens": 1575,
+        "usd": "0.017382"
+      },
+      "v2_oss50_U1_frontier_hydrogen": {
+        "calls": 50,
+        "input_tokens": 32975,
+        "output_tokens": 42001,
+        "thinking_tokens": 19771,
+        "usd": "0.512766"
+      },
+      "v2_exec16_U1_frontier_hydrogen": {
+        "calls": 16,
+        "input_tokens": 5179,
+        "output_tokens": 1989,
+        "thinking_tokens": 6468,
+        "usd": "0.071199"
+      },
+      "v2_oss50_A1_gemma4_26b_free": {
+        "calls": 50,
+        "input_tokens": 31536,
+        "output_tokens": 35676,
+        "thinking_tokens": 70684,
+        "usd": "0.000000"
+      },
+      "v2_exec16_A1_gemma4_26b_free": {
+        "calls": 17,
+        "input_tokens": 4896,
+        "output_tokens": 2320,
+        "thinking_tokens": 24448,
+        "usd": "0.000000"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M0_base_15b": {
+        "calls": 50,
+        "input_tokens": 98308,
+        "output_tokens": 2799,
+        "thinking_tokens": 2455,
+        "usd": "0.042628"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M1_sft_15b": {
+        "calls": 50,
+        "input_tokens": 99312,
+        "output_tokens": 2506,
+        "thinking_tokens": 1428,
+        "usd": "0.039628"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M4_sft_dpo_15b": {
+        "calls": 50,
+        "input_tokens": 99229,
+        "output_tokens": 2474,
+        "thinking_tokens": 1384,
+        "usd": "0.039419"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_1024_vs_M0_base_15b_1024": {
+        "calls": 50,
+        "input_tokens": 125417,
+        "output_tokens": 2873,
+        "thinking_tokens": 2654,
+        "usd": "0.051446"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_1024_vs_M1_sft_15b_1024": {
+        "calls": 50,
+        "input_tokens": 121977,
+        "output_tokens": 2566,
+        "thinking_tokens": 886,
+        "usd": "0.045226"
+      },
+      "v2_blind_judge_D5_deepseek_iter_exec_dpo_vs_D0_deepseek_base": {
+        "calls": 50,
+        "input_tokens": 79412,
+        "output_tokens": 2703,
+        "thinking_tokens": 0,
+        "usd": "0.030582"
+      },
+      "v2_blind_judge_D5_deepseek_iter_exec_dpo_vs_D1_deepseek_sft": {
+        "calls": 50,
+        "input_tokens": 81788,
+        "output_tokens": 2373,
+        "thinking_tokens": 1306,
+        "usd": "0.033738"
+      },
+      "v2_blind_judge_D5_deepseek_iter_exec_dpo_1024_vs_D0_deepseek_base_1024": {
+        "calls": 50,
+        "input_tokens": 96384,
+        "output_tokens": 2760,
+        "thinking_tokens": 2087,
+        "usd": "0.041036"
+      },
+      "v2_blind_judge_D5_deepseek_iter_exec_dpo_1024_vs_D1_deepseek_sft_1024": {
+        "calls": 50,
+        "input_tokens": 113473,
+        "output_tokens": 2541,
+        "thinking_tokens": 5361,
+        "usd": "0.053800"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M2_synth_dpo_15b": {
+        "calls": 50,
+        "input_tokens": 98885,
+        "output_tokens": 2615,
+        "thinking_tokens": 2339,
+        "usd": "0.042056"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_M3_onpolicy_dpo_15b": {
+        "calls": 50,
+        "input_tokens": 96182,
+        "output_tokens": 2698,
+        "thinking_tokens": 931,
+        "usd": "0.037929"
+      },
+      "v2_blind_judge_M5_selfplay_exec_dpo_15b_vs_B1_ollama_7b": {
+        "calls": 50,
+        "input_tokens": 98580,
+        "output_tokens": 2640,
+        "thinking_tokens": 3887,
+        "usd": "0.045893"
+      },
+      "v2_exec16_A3_gemini4_neon": {
+        "calls": 16,
+        "input_tokens": 5179,
+        "output_tokens": 3195,
+        "thinking_tokens": 24269,
+        "usd": "0.427497"
+      },
+      "v2_oss50_A3_gemini4_neon": {
+        "calls": 50,
+        "input_tokens": 32975,
+        "output_tokens": 43690,
+        "thinking_tokens": 101332,
+        "usd": "2.274255"
+      },
+      "v2_blind_judge_M6_multitask_rpo_15b_1024_vs_M5_selfplay_exec_dpo_15b_1024": {
+        "calls": 50,
+        "input_tokens": 120970,
+        "output_tokens": 2698,
+        "thinking_tokens": 241,
+        "usd": "0.043642"
+      },
+      "v2_blind_judge_M6_multitask_rpo_15b_1024_vs_M1_sft_15b_1024": {
+        "calls": 50,
+        "input_tokens": 121115,
+        "output_tokens": 2571,
+        "thinking_tokens": 1795,
+        "usd": "0.047254"
+      },
+      "v2_blind_judge_M6_multitask_rpo_15b_vs_B1_ollama_7b": {
+        "calls": 50,
+        "input_tokens": 98578,
+        "output_tokens": 2650,
+        "thinking_tokens": 1173,
+        "usd": "0.039130"
+      },
+      "v2_blind_judge_D6_deepseek_multitask_rpo_1024_vs_D5_deepseek_iter_exec_dpo_1024": {
+        "calls": 50,
+        "input_tokens": 112271,
+        "output_tokens": 2738,
+        "thinking_tokens": 5620,
+        "usd": "0.054576"
+      },
+      "v2_blind_judge_A3_gemini4_neon_vs_A2_gemini38_flash": {
+        "calls": 50,
+        "input_tokens": 121091,
+        "output_tokens": 2472,
+        "thinking_tokens": 2386,
+        "usd": "0.048472"
+      }
+    }
+  }
+}

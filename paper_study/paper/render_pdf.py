@@ -388,7 +388,7 @@ def build_html(md_text: str) -> str:
         <div class="email">CRediT disclosure in CONTRIBUTORS.md</div>
       </div>
     </div>
-    <div style="font-size:7.9pt;color:#555;margin-top:4.5pt;">Preprint v2.0.0 &middot; Defensive TDS Polyglot Security Study &middot; MIT License &middot; Human&ndash;AI Co-Authored Open Artifact</div>
+    <div style="font-size:7.9pt;color:#555;margin-top:4.5pt;">Preprint v3.0.0 &middot; Defensive TDS Polyglot Security Study &middot; MIT License &middot; Human&ndash;AI Co-Authored Open Artifact</div>
   </header>
 
   <section class="abstract-box">
@@ -460,22 +460,27 @@ def build_ko_summary_html(md_text: str) -> str:
         i += 1
     flush_ul()
 
-    fig1_uri = _embed_img("../figures_v2/fig1_oss50_ablation_v2.png")
-    fig2_uri = _embed_img("../figures_v2/fig2_exec_pass1_and_multiseed.png")
+    fig1_uri = _embed_img("../figures_v3/fig1_oss50_ablation_v3.png")
+    fig2_uri = _embed_img("../figures_v3/fig2_exec16_harness_and_alignment_tax_v3.png")
+    fig5_uri = _embed_img("../figures_v3/fig5_pareto_economics_v3.png")
     blocks.append(
-        f'<figure><img src="{fig1_uri}" alt="50 Real OSS Ablation" />'
-        '<figcaption>그림 1. 50/50 실제 공개 GitHub 저장소(8개 웹 스택, 합성 누수 0%) 대상 RLVR 및 5개 언어 네이티브 컴파일러 코드 유효율 비교 (95% Bootstrap CI).</figcaption></figure>'
+        f'<figure><img src="{fig1_uri}" alt="50 Real OSS Ablation v3" />'
+        '<figcaption>그림 1. v3.0 50/50 실제 공개 GitHub 저장소(8개 웹 스택, 합성 누수 0%) 대상 RLVR 및 5개 언어 네이티브 컴파일러 코드 유효율 비교 (95% Bootstrap CI).</figcaption></figure>'
     )
     blocks.append(
-        f'<figure><img src="{fig2_uri}" alt="Execution Pass@1 and Cross-Family" />'
-        '<figcaption>그림 2. (a) 16개 실실행 패치 과제 Execution Pass@1 (pytest/node/javac/go/rustc), (b) Qwen 1.5B 3-시드 복제 및 DeepSeek-Coder-1.3B 2번째 아키텍처 실컴파일 유효율 향상.</figcaption></figure>'
+        f'<figure><img src="{fig2_uri}" alt="Execution Pass@1 and Alignment Tax Ablation v3" />'
+        '<figcaption>그림 2. (a) 강화 90초 UTF-8 하네스 기반 16개 실실행 패치 과제 Execution Pass@1, (b) Base → Review RPO → Multi-Task RPO → Patch-Only LoRA(N=32) → Zero-Tax PEFT 라우팅 대조 실험.</figcaption></figure>'
+    )
+    blocks.append(
+        f'<figure><img src="{fig5_uri}" alt="6-Tier Pareto Economics v3" />'
+        '<figcaption>그림 3. v3.0 6-Tier 엣지–클라우드 파레토 프런티어: (a) 지연 대비 50 실저장소 RLVR, (b) 1,000건 감사 단가 대비 강화 exec16 Pass@1 (Gemini 3.8 Flash가 11.1배 비싼 Neon을 엄격히 지배).</figcaption></figure>'
     )
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>Defensive TDS v2.0 Korean Executive Summary</title>
+<title>Defensive TDS v3.0 Korean Executive Summary</title>
 <style>
   @page {{
     size: A4;
@@ -510,7 +515,7 @@ def build_ko_summary_html(md_text: str) -> str:
 <body>
   <header>
     <h1>{title}</h1>
-    <div class="sub">Korean Executive Summary v2.0.0 &middot; hobby-programmer-5000 &amp; Antigravity (Google DeepMind AI Assistant) &middot; MIT License</div>
+    <div class="sub">Korean Executive Summary v3.0.0 &middot; hobby-programmer-5000 &amp; Antigravity (Google DeepMind AI Assistant) &middot; MIT License</div>
   </header>
   {"".join(blocks)}
 </body>

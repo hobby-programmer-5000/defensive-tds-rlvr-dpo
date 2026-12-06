@@ -1,6 +1,6 @@
 {
-  "budget_cap_usd": 5.0,
-  "total_usd": "4.336161",
+  "budget_cap_usd": 8.0,
+  "total_usd": "7.270987",
   "stages": {
     "teacher_train_200": {
       "calls": 200,
@@ -183,6 +183,55 @@
       "output_tokens": 2640,
       "thinking_tokens": 3887,
       "usd": "0.045893"
+    },
+    "v2_exec16_A3_gemini4_neon": {
+      "calls": 16,
+      "input_tokens": 5179,
+      "output_tokens": 3195,
+      "thinking_tokens": 24269,
+      "usd": "0.427497"
+    },
+    "v2_oss50_A3_gemini4_neon": {
+      "calls": 50,
+      "input_tokens": 32975,
+      "output_tokens": 43690,
+      "thinking_tokens": 101332,
+      "usd": "2.274255"
+    },
+    "v2_blind_judge_M6_multitask_rpo_15b_1024_vs_M5_selfplay_exec_dpo_15b_1024": {
+      "calls": 50,
+      "input_tokens": 120970,
+      "output_tokens": 2698,
+      "thinking_tokens": 241,
+      "usd": "0.043642"
+    },
+    "v2_blind_judge_M6_multitask_rpo_15b_1024_vs_M1_sft_15b_1024": {
+      "calls": 50,
+      "input_tokens": 121115,
+      "output_tokens": 2571,
+      "thinking_tokens": 1795,
+      "usd": "0.047254"
+    },
+    "v2_blind_judge_M6_multitask_rpo_15b_vs_B1_ollama_7b": {
+      "calls": 50,
+      "input_tokens": 98578,
+      "output_tokens": 2650,
+      "thinking_tokens": 1173,
+      "usd": "0.039130"
+    },
+    "v2_blind_judge_D6_deepseek_multitask_rpo_1024_vs_D5_deepseek_iter_exec_dpo_1024": {
+      "calls": 50,
+      "input_tokens": 112271,
+      "output_tokens": 2738,
+      "thinking_tokens": 5620,
+      "usd": "0.054576"
+    },
+    "v2_blind_judge_A3_gemini4_neon_vs_A2_gemini38_flash": {
+      "calls": 50,
+      "input_tokens": 121091,
+      "output_tokens": 2472,
+      "thinking_tokens": 2386,
+      "usd": "0.048472"
     }
   }
 }

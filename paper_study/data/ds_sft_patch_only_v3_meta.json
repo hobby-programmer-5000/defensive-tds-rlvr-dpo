@@ -1,0 +1,16 @@
+{
+  "dataset": "ds_sft_patch_only_v3.jsonl",
+  "total_rows": 64,
+  "unique_train_patch_tasks": 32,
+  "patch_repeat": 2,
+  "patch_token_share_pct": 100.0,
+  "seed": 42,
+  "disjoint_from_exec16": true,
+  "leakage_audit": {
+    "n_train_tasks": 32,
+    "n_heldout_tasks": 16,
+    "n_train_symbols": 32,
+    "n_heldout_symbols": 17
+  },
+  "extra_api_cost_usd": 0.0
+}
