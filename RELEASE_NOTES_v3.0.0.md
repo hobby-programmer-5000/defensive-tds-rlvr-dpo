@@ -28,7 +28,7 @@ Defensive TDS `v3.0.0` extends the 50-real-OSS defensive code review study on a 
 - `executive_summary_ko.pdf`: Korean executive summary v3.0.0 (3 300-DPI figures)
 - `SHA256SUMS.txt`: SHA-256 checksums for the archival artifacts
 - Source archives (`zip`, `tar.gz`): Full polyglot platform (`93/93` pytest passing), 50-repo manifest, hardened `exec16` and 32-task `patch_train_bench`, raw JSONL logs, LaTeX/BibTeX, and analysis scripts (`MIT` license, strictly defensive scope).
-- Zenodo Concept DOI (v3.0.0 archive pending Zenodo outage recovery): https://doi.org/10.5281/zenodo.24717733
+- Zenodo `v3.0.0` Archival DOI (includes full 369 MB LoRA bundle): https://doi.org/10.5281/zenodo.24889767 (Concept DOI: https://doi.org/10.5281/zenodo.24717733)
 
 ---
 
@@ -56,4 +56,4 @@ Defensive TDS `v3.0.0`은 단일 8 GB 소비자 GPU(NVIDIA RTX 2070 Max-Q, 피�
 - `executive_summary_ko.pdf`: 국문 핵심 요약본 v3.0.0 (300 DPI 그림 3종)
 - `SHA256SUMS.txt`: 아카이브 무결성 SHA-256 체크섬
 - 소스 아카이브(`zip`, `tar.gz`): 11-스택 방어 플랫폼(`pytest` `93/93` 통과), 50-저장소 매니페스트, 강화 `exec16` 및 32-과제 `patch_train_bench`, 원시 JSONL 로그, LaTeX/BibTeX 및 분석 스크립트 포함 (`MIT` 라이선스, 공격 페이로드 0건).
-- Zenodo Concept DOI (`v3.0.0` 아카이브는 Zenodo 서버 복구 후 업로드 예정): https://doi.org/10.5281/zenodo.24717733
+- Zenodo `v3.0.0` 아카이브 DOI (전체 369 MB LoRA 번들 포함): https://doi.org/10.5281/zenodo.24889767 (Concept DOI: https://doi.org/10.5281/zenodo.24717733)

@@ -1,7 +1,7 @@
 # Defensive TDS: Execution-Verified Self-Play Alignment, Harness Auditing, and Zero-Tax Adapter Routing Across 50 Real Open-Source Repositories (v3.0.0)
 
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24717733.svg)](https://doi.org/10.5281/zenodo.24717733)
-[![v2.0.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24739787.svg)](https://doi.org/10.5281/zenodo.24739787)
+[![v3.0.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889767.svg)](https://doi.org/10.5281/zenodo.24889767)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **Language:** [English (Primary)](#english) · [한국어 요약 (Korean)](#한국어-요약-korean)
@@ -15,7 +15,7 @@
 **Closing the Edge-Frontier Gap in Defensive Code Review on a Single 8 GB Consumer GPU**
 
 - **Authors:** `hobby-programmer-5000` (`hobbyprogrammer5000@gmail.com`, Independent Researcher) and `Antigravity` (AI Co-Author, Google DeepMind AI Assistant). Full CRediT roles are documented in [CONTRIBUTORS.md](CONTRIBUTORS.md).
-- **Zenodo Concept DOI (always resolves to latest version):** https://doi.org/10.5281/zenodo.24717733 (v2.0.1 frozen archive: https://doi.org/10.5281/zenodo.24739787)
+- **Zenodo Concept DOI (always resolves to latest version):** https://doi.org/10.5281/zenodo.24717733 (v3.0.0 frozen archive: https://doi.org/10.5281/zenodo.24889767; v2.0.1: https://doi.org/10.5281/zenodo.24739787)
 - **Paper PDFs (v3.0.0):** [manuscript_en.pdf](paper_study/paper/manuscript_en.pdf) · [executive_summary_ko.pdf](paper_study/paper/executive_summary_ko.pdf)
 - **LaTeX & BibTeX:** [paper_study/paper/paper.tex](paper_study/paper/paper.tex) · [paper_study/paper/references.bib](paper_study/paper/references.bib) (14/14 Crossref/DataCite verified DOIs)
 - **Markdown Sources:** [paper_study/paper/paper.md](paper_study/paper/paper.md) · [paper_study/paper/summary_ko.md](paper_study/paper/summary_ko.md)
@@ -92,8 +92,8 @@ python paper_study/analyze_and_plot_v3.py
   year         = {2026},
   version      = {3.0.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24717733},
-  url          = {https://doi.org/10.5281/zenodo.24717733}
+  doi          = {10.5281/zenodo.24889767},
+  url          = {https://doi.org/10.5281/zenodo.24889767}
 }
 ```
 
@@ -121,4 +121,5 @@ python paper_study/analyze_and_plot_v3.py
 - 영문 원고 PDF: [paper_study/paper/manuscript_en.pdf](paper_study/paper/manuscript_en.pdf)
 - 국문 요약본 PDF: [paper_study/paper/executive_summary_ko.pdf](paper_study/paper/executive_summary_ko.pdf)
 - 영문/국문 릴리스 노트: [RELEASE_NOTES_v3.0.0.md](RELEASE_NOTES_v3.0.0.md)
+- Zenodo 아카이브: `v3.0.0` DOI https://doi.org/10.5281/zenodo.24889767 · Concept DOI https://doi.org/10.5281/zenodo.24717733
 - 재현 명령어 및 인용(BibTeX)은 상단 영문 섹션과 동일하다.

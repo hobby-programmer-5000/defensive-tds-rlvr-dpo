@@ -4,14 +4,17 @@ title: "Closing the Edge–Frontier Gap in Defensive Code Review: Execution-Veri
 type: software
 version: "3.0.0"
 date-released: "2026-12-06"
-doi: "10.5281/zenodo.24717733"
+doi: "10.5281/zenodo.24889767"
 license: MIT
 repository-code: "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo"
-url: "https://doi.org/10.5281/zenodo.24717733"
+url: "https://doi.org/10.5281/zenodo.24889767"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24889767"
+    description: "Zenodo Archival Bundle (Frozen Version 3.0.0)"
+  - type: doi
     value: "10.5281/zenodo.24717733"
-    description: "Zenodo Concept DOI (always resolves to latest version, incl. v3.0.0)"
+    description: "Zenodo Concept DOI (always resolves to latest version)"
   - type: doi
     value: "10.5281/zenodo.24739787"
     description: "Zenodo Archival Bundle (Frozen Version 2.0.1)"
