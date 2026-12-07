@@ -4,11 +4,14 @@ title: "Closing the Edge–Frontier Gap in Defensive Code Review: Token-Normaliz
 type: software
 version: "4.0.0"
 date-released: "2026-12-07"
-doi: "10.5281/zenodo.24717733"
+doi: "10.5281/zenodo.24920975"
 license: MIT
 repository-code: "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo"
-url: "https://doi.org/10.5281/zenodo.24717733"
+url: "https://doi.org/10.5281/zenodo.24920975"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24920975"
+    description: "Zenodo Complete Archival Bundle (v4.0.1 for v4.0.0 release: PDFs + 18 LoRA adapters + artifact + SHA256SUMS)"
   - type: doi
     value: "10.5281/zenodo.24717733"
     description: "Zenodo Concept DOI (always resolves to latest version)"

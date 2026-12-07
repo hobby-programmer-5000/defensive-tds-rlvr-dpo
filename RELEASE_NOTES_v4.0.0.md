@@ -27,7 +27,7 @@ Defensive TDS `v4.0.0` extends the single-GPU (NVIDIA RTX 2070 Max-Q, 8 GB VRAM,
 - `executive_summary_ko.pdf`: Korean executive summary v4.0.0 (3 pages, 3 300-DPI figures)
 - `SHA256SUMS.txt`: UTF-8 (no BOM) SHA-256 checksums for all archival artifacts
 - Source archives (`zip`, `tar.gz`): Full polyglot platform (`96/96` pytest passing), 50-repo manifest, `exec80` (80 tasks) and `patch_train_bench` (32 disjoint tasks), raw JSONL logs, LaTeX/BibTeX, 300-DPI figures, and exact API cost ledger (`MIT` license, strictly defensive scope).
-- Zenodo Concept DOI (resolves to latest published archive including LoRA adapter bundle): https://doi.org/10.5281/zenodo.24717733
+- Zenodo `v4.0.1` Complete Archival DOI (includes both PDFs, 18 clean LoRA adapters across 2 split ZIPs, artifact ZIP, and SHA256SUMS): https://doi.org/10.5281/zenodo.24920975 (Concept DOI: https://doi.org/10.5281/zenodo.24717733)
 
 ---
 
@@ -54,4 +54,4 @@ Defensive TDS `v4.0.0`은 단일 8 GB 소비자 GPU(NVIDIA RTX 2070 Max-Q, 피�
 - `executive_summary_ko.pdf`: 국문 핵심 요약본 v4.0.0 (3쪽, 300 DPI 그림 3종)
 - `SHA256SUMS.txt`: UTF-8(BOM 없음) 아카이브 무결성 SHA-256 체크섬
 - 소스 아카이브(`zip`, `tar.gz`): 11-스택 방어 플랫폼(`pytest` `96/96` 통과), 50-저장소 매니페스트, `exec80`(80과제) 및 `patch_train_bench`(32과제), 원시 JSONL 로그, LaTeX/BibTeX, 300 DPI 그림 및 API 비용 원장 (`MIT` 라이선스, 공격 페이로드 0건).
-- Zenodo Concept DOI (전체 LoRA 번들 포함 최신 아카이브 연결): https://doi.org/10.5281/zenodo.24717733
+- Zenodo `v4.0.1` 풀 아카이브 DOI (PDF 2종, 18개 클린 LoRA 2분할 ZIP, 아카이브 ZIP, SHA256SUMS 포함): https://doi.org/10.5281/zenodo.24920975 (Concept DOI: https://doi.org/10.5281/zenodo.24717733)
