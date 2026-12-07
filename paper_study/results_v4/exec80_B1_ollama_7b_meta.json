@@ -1,0 +1,53 @@
+{
+  "model_tag": "B1_ollama_7b",
+  "suite": "exec80",
+  "n_tasks": 80,
+  "compile_passed": 75,
+  "exec_passed": 38,
+  "compile_pass_at_1": 0.9375,
+  "exec_pass_at_1": 0.475,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 7
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 6
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 5
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 9,
+      "exec": 5
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 5
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 6,
+      "exec": 4
+    }
+  },
+  "model": "qwen2.5:7b-instruct",
+  "wall_time_s": 1750.22
+}

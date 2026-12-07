@@ -1,6 +1,6 @@
 {
-  "budget_cap_usd": 8.0,
-  "total_usd": "7.270987",
+  "budget_cap_usd": 12.0,
+  "total_usd": "10.646730",
   "stages": {
     "teacher_train_200": {
       "calls": 200,
@@ -232,6 +232,76 @@
       "output_tokens": 2472,
       "thinking_tokens": 2386,
       "usd": "0.048472"
+    },
+    "v4_exec80_A2_gemini38_flash": {
+      "calls": 80,
+      "input_tokens": 23639,
+      "output_tokens": 11627,
+      "thinking_tokens": 20687,
+      "usd": "0.138917"
+    },
+    "v4_exec80_U1_frontier_hydrogen": {
+      "calls": 80,
+      "input_tokens": 26428,
+      "output_tokens": 10867,
+      "thinking_tokens": 31104,
+      "usd": "0.354444"
+    },
+    "v4_exec80_A3_gemini4_neon": {
+      "calls": 80,
+      "input_tokens": 26428,
+      "output_tokens": 17351,
+      "thinking_tokens": 149540,
+      "usd": "2.582649"
+    },
+    "v4_exec80_A1_gemma4_26b_free": {
+      "calls": 80,
+      "input_tokens": 23639,
+      "output_tokens": 13097,
+      "thinking_tokens": 148061,
+      "usd": "0.000000"
+    },
+    "v2_blind_judge_M7_toknorm_rpo_15b_1024_vs_M6_multitask_rpo_15b_1024": {
+      "calls": 50,
+      "input_tokens": 121065,
+      "output_tokens": 2564,
+      "thinking_tokens": 3245,
+      "usd": "0.050846"
+    },
+    "v2_blind_judge_M7_toknorm_rpo_15b_1024_vs_M5_selfplay_exec_dpo_15b_1024": {
+      "calls": 50,
+      "input_tokens": 121927,
+      "output_tokens": 2518,
+      "thinking_tokens": 4546,
+      "usd": "0.054244"
+    },
+    "v2_blind_judge_M7_toknorm_rpo_15b_1024_vs_B1_ollama_7b": {
+      "calls": 50,
+      "input_tokens": 109926,
+      "output_tokens": 2716,
+      "thinking_tokens": 1134,
+      "usd": "0.042607"
+    },
+    "v2_blind_judge_D7_deepseek_toknorm_rpo_1024_vs_D6_deepseek_multitask_rpo_1024": {
+      "calls": 50,
+      "input_tokens": 111645,
+      "output_tokens": 2370,
+      "thinking_tokens": 2594,
+      "usd": "0.045905"
+    },
+    "v2_blind_judge_Q3_qwen3b_toknorm_rpo_1024_vs_M6_multitask_rpo_15b_1024": {
+      "calls": 50,
+      "input_tokens": 128901,
+      "output_tokens": 2751,
+      "thinking_tokens": 3348,
+      "usd": "0.053922"
+    },
+    "v2_blind_judge_Q3_qwen3b_toknorm_rpo_1024_vs_B1_ollama_7b": {
+      "calls": 50,
+      "input_tokens": 117762,
+      "output_tokens": 2602,
+      "thinking_tokens": 4149,
+      "usd": "0.052209"
     }
   }
 }

@@ -1,0 +1,57 @@
+{
+  "model_tag": "U1_frontier_hydrogen",
+  "suite": "exec80",
+  "n_tasks": 80,
+  "compile_passed": 79,
+  "exec_passed": 75,
+  "compile_pass_at_1": 0.9875,
+  "exec_pass_at_1": 0.9375,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 10
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 10
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 9
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 9
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 10
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 10,
+      "exec": 9
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 9
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 9,
+      "exec": 9
+    }
+  },
+  "profile": "gemini_hydrogen",
+  "model": "gemini-4-hydrogen",
+  "billing": "token",
+  "wall_time_s": 483.87,
+  "stage_cost_usd": 0.354444,
+  "cumulative_api_usd": 7.764348
+}

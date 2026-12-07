@@ -1,0 +1,57 @@
+{
+  "model_tag": "A2_gemini38_flash",
+  "suite": "exec80",
+  "n_tasks": 80,
+  "compile_passed": 80,
+  "exec_passed": 72,
+  "compile_pass_at_1": 1.0,
+  "exec_pass_at_1": 0.9,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 10
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 10
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 6
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 8
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 10
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 10,
+      "exec": 9
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 9
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 10
+    }
+  },
+  "profile": "gemini_38_flash",
+  "model": "gemini-3.8-flash",
+  "billing": "token",
+  "wall_time_s": 578.67,
+  "stage_cost_usd": 0.138917,
+  "cumulative_api_usd": 7.409904
+}

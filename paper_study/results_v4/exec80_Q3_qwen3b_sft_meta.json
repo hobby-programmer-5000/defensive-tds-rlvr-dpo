@@ -1,0 +1,56 @@
+{
+  "model_tag": "Q3_qwen3b_sft",
+  "suite": "exec80",
+  "n_tasks": 80,
+  "compile_passed": 74,
+  "exec_passed": 35,
+  "compile_pass_at_1": 0.925,
+  "exec_pass_at_1": 0.4375,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 5
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 6
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 7,
+      "exec": 4
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 7,
+      "exec": 5
+    }
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "adapter": "Q3_qwen3b_sft",
+  "qlora_4bit": true,
+  "wall_time_s": 699.2,
+  "peak_vram_mib": 2294.9
+}

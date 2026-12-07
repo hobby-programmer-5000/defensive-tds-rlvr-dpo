@@ -1,0 +1,56 @@
+{
+  "model_tag": "M5_selfplay_exec_dpo_15b",
+  "suite": "exec80",
+  "n_tasks": 80,
+  "compile_passed": 69,
+  "exec_passed": 18,
+  "compile_pass_at_1": 0.8625,
+  "exec_pass_at_1": 0.225,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 2
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 1
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 9,
+      "exec": 1
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 6,
+      "exec": 3
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 2
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 4,
+      "exec": 2
+    }
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter": "M5_selfplay_exec_dpo_15b",
+  "qlora_4bit": false,
+  "wall_time_s": 206.35,
+  "peak_vram_mib": 3212.7
+}

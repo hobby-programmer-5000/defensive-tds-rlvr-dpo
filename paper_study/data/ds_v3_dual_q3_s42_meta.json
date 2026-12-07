@@ -1,0 +1,10 @@
+{
+  "tag": "q3_s42",
+  "base_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "sft_adapter": "Q3_qwen3b_sft",
+  "total_pairs": 121,
+  "pure_selfplay_review_pairs": 93,
+  "pure_selfplay_patch_pairs": 20,
+  "sft_ref_vs_onpolicy_patch_pairs": 8,
+  "extra_api_cost_usd": 0.0
+}

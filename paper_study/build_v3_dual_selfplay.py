@@ -80,6 +80,7 @@ def build_dual_selfplay(
     max_new_tokens: int = 768,
     temperature: float = 0.7,
     seed: int = 42,
+    qlora_4bit: bool = False,
 ) -> Path:
     import torch
     from peft import PeftModel
@@ -97,8 +98,20 @@ def build_dual_selfplay(
     supports_sys = _supports_system_role(tokenizer)
 
     dtype = torch.bfloat16 if (torch.cuda.is_available() and torch.cuda.get_device_capability(0)[0] >= 8 and torch.cuda.is_bf16_supported()) else torch.float16
-    model = AutoModelForCausalLM.from_pretrained(base_model, dtype=dtype, device_map={"": 0})
-    model = PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
+    if qlora_4bit:
+        from transformers import BitsAndBytesConfig
+
+        qcfg = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=dtype,
+            bnb_4bit_use_double_quant=True,
+        )
+        model = AutoModelForCausalLM.from_pretrained(base_model, quantization_config=qcfg, device_map={"": 0})
+        model = PeftModel.from_pretrained(model, str(adapter_dir))
+    else:
+        model = AutoModelForCausalLM.from_pretrained(base_model, dtype=dtype, device_map={"": 0})
+        model = PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
     model.eval()
 
     def _sample_batch(prompts: list[str], system_prompt: str, k_roll: int, max_tok: int) -> list[list[tuple[str, int]]]:
@@ -309,6 +322,7 @@ def main() -> int:
     ap.add_argument("--batch-prompts", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=768)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--qlora-4bit", action="store_true")
     args = ap.parse_args()
     build_dual_selfplay(
         tag=args.tag,
@@ -319,6 +333,7 @@ def main() -> int:
         batch_prompts=args.batch_prompts,
         max_new_tokens=args.max_new_tokens,
         seed=args.seed,
+        qlora_4bit=args.qlora_4bit,
     )
     return 0
 

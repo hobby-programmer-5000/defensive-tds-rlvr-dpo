@@ -1,0 +1,60 @@
+{
+  "model_tag": "B1_ollama_7b_egr2",
+  "suite": "exec80_egr2",
+  "n_tasks": 80,
+  "compile_passed": 75,
+  "exec_passed": 42,
+  "compile_pass_at_1": 0.9375,
+  "exec_pass_at_1": 0.525,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 7
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 7
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 5
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 9,
+      "exec": 5
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 5
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 6,
+      "exec": 5
+    }
+  },
+  "model": "qwen2.5:7b-instruct",
+  "turn2_wall_time_s": 684.47,
+  "turn1_exec_passed": 38,
+  "turn1_pass_at_1": 0.475,
+  "turn2_triggered": 42,
+  "repaired_by_egr2": 4,
+  "repaired_from_compile_err": 0,
+  "repaired_from_test_err": 4,
+  "egr2_gain_pp": 5.0
+}

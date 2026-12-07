@@ -1,0 +1,63 @@
+{
+  "model_tag": "D7_deepseek_toknorm_rpo_egr2",
+  "suite": "exec80_egr2",
+  "n_tasks": 80,
+  "compile_passed": 73,
+  "exec_passed": 23,
+  "compile_pass_at_1": 0.9125,
+  "exec_pass_at_1": 0.2875,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 2
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 8,
+      "exec": 4
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 9,
+      "exec": 4
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 6,
+      "exec": 1
+    }
+  },
+  "base_model": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "adapter": "D7_deepseek_toknorm_rpo",
+  "qlora_4bit": false,
+  "turn2_wall_time_s": 377.16,
+  "peak_vram_mib": 3845.4,
+  "turn1_exec_passed": 22,
+  "turn1_pass_at_1": 0.275,
+  "turn2_triggered": 58,
+  "repaired_by_egr2": 1,
+  "repaired_from_compile_err": 0,
+  "repaired_from_test_err": 1,
+  "egr2_gain_pp": 1.25
+}

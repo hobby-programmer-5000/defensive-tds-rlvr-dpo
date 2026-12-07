@@ -10,7 +10,7 @@
 \usepackage{multirow}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
-\title{\textbf{Closing the Edge--Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Alignment, Harness Auditing, and Zero-Tax Adapter Routing Across 50 Real Open-Source Repositories}}
+\title{\textbf{Closing the Edge--Frontier Gap in Defensive Code Review: Token-Normalized Self-Play RPO, Execution-Guided Self-Repair, and 8 GB Scaling Across 50 Real Open-Source Repositories and 80 Live Patch Suites}}
 \author{
   \textbf{hobby-programmer-5000}\\
   Independent Researcher\\
@@ -20,133 +20,112 @@
   AI Co-Author (Google DeepMind AI Assistant)\\
   \texttt{CRediT disclosure in CONTRIBUTORS.md}
 }
-\date{Preprint v3.0.0 -- Defensive TDS Polyglot Security Study (MIT License)}
+\date{Preprint v4.0.0 -- Defensive TDS Polyglot Security Study (MIT License)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Small open-weight coding models run locally on developer laptops with zero code egress, making them attractive for privacy-sensitive application security (AppSec) reviews. In practice, unaligned 1.3B--1.5B models fail systematically on multi-stack static audit synthesis. Across 50 strictly real public GitHub repositories spanning eight backend stacks (FastAPI, Django, Flask, Express/NestJS, Next.js, Spring Boot, Go Web, and Rust Web; 50 unique commit SHAs, 6,904 scanned files, 150 real static findings, zero synthetic held-out leakage), unaligned \texttt{Qwen2.5-Coder-1.5B-Instruct} (\texttt{M0}) omits inline \texttt{file:line} citations in 100.0\% of audits, misses at least one \texttt{HIGH}-severity finding in 16.0\%, and compiles only 46.33\% of fenced code blocks under native toolchains (0.5835 composite Verifiable Reward, RLVR). Base \texttt{DeepSeek-Coder-1.3B-Instruct} (\texttt{D0}) scores 0.5639 RLVR with 0.0\% \texttt{file:line} grounding and 8.67\% native code validity.
+Small open-weight coding models execute locally on developer laptops with zero code egress, yet unaligned 1.3B--1.5B models fail systematically on multi-stack static audit synthesis. Across 50 strictly real public GitHub repositories spanning eight backend stacks (FastAPI, Django, Flask, Express/NestJS, Next.js, Spring Boot, Go Web, and Rust Web; 50 unique commit SHAs, 6,904 scanned files, 150 real static findings, zero synthetic held-out leakage), base \texttt{Qwen2.5-Coder-1.5B-Instruct} (\texttt{M0}) omits inline \texttt{file:line} citations in 100.0\% of audits (0.5835 RLVR at 640 tokens; 0.6647 at 1,024 tokens), and base \texttt{DeepSeek-Coder-1.3B-Instruct} (\texttt{D0}) scores 0.5446 RLVR with 6.00\% native compiler validity.
 
-We investigate execution-verified two-stage alignment on a single 8 GB consumer GPU (RTX 2070 Max-Q, peak VRAM $\le 5.29$ GB, cumulative v1.0--v3.0 cloud API spend \$7.27 across all baselines and 1,100 blind judge evaluations) across 46 complete 50-repo evaluations, 31 live 16-task runnable security-patch evaluations, and a complete 6-tier edge-to-cloud ceiling including \texttt{gemma-4-26b-a4b-it} (free), \texttt{gemini-3.8-flash} (\$4.10/1k), \texttt{gemini-4-hydrogen} (\$10.26/1k), and \texttt{gemini-4-neon} (\$45.49/1k). Replacing stale base negatives (\texttt{M4}: 171.8-nat gap, $p=0.468$) with pure $\pi_{\text{SFT}}$ self-play pairs scored by five native compilers and DPO+NLL (\texttt{M5}/\texttt{D5}, \$0 extra API cost) lifts 640-token native compiler validity by $+11.37$ pp on Qwen ($p=0.0296$; 70.0\% blind judge win rate over \texttt{M1}, $p=0.0066$; 78.0\% over local 7B) and $+15.98$ pp on DeepSeek ($p=0.0289$). Hardening the live execution harness from 30 s to 90 s UTF-8 with toolchain prewarming leaves every local model unchanged while lifting all four cloud tiers (\texttt{A1} 87.5\%, \texttt{U1} 87.5\%, \texttt{A2} 93.8\%, \texttt{A3} 93.8\%), exposing that \texttt{gemini-4-neon} (\$45.49/1k) is 11.1$\times$ costlier and 2.3$\times$ slower than \texttt{gemini-3.8-flash} (\$4.10/1k) for statistically indistinguishable RLVR (0.9911 vs.\ 0.9898, $p=0.655$), an exact 25--25 (50.0\%, $p=1.000$; 14.44 vs.\ 14.46/15) blind judge tie, and tied 15/16 (93.8\%) patch Pass@1. Finally, multi-task dual-execution RPO (\texttt{M6} 3 seeds, \texttt{D6}) sets a new local 1,024-token review record on Qwen (3-seed RLVR $0.9683\pm 0.0030$, seed-42 compiler validity 88.13\%, $+7.77$ pp over \texttt{M6\_sft}, $p=0.0284$) and lifts DeepSeek \texttt{exec16} to 100.0\% compile and 37.5\% Pass@1, whereas a strictly disjoint 32-task patch-only LoRA control (\texttt{P2}/\texttt{DP2}) drops both families to 18.8\% via small-$N$ overfitting. Consequently, PEFT \texttt{disable\_adapter()} routing on one frozen 8 GB model achieves the strictly Pareto-optimal zero-egress operating point.
+This v4.0.0 study expands our single-GPU (NVIDIA RTX 2070 Max-Q, 8 GB VRAM, peak $\le 5.56$ GB; cumulative v1.0--v4.0 API spend \$10.65 across 4 cloud tiers and 1,400 blind judge evaluations) evaluation to 53 complete 50-repo runs, a 5$\times$-expanded 80-task live runnable security-patch benchmark (\texttt{exec80}: 8 stacks $\times$ 10 tasks across \texttt{pytest}, \texttt{node --test}, \texttt{javac}+\texttt{java}, \texttt{go test}, and \texttt{rustc --test}; invariant 0/80 vulnerable, 80/80 reference, 0\% overlap with our 32-task patch training suite) across 19 models, and 1,150 real-OSS blind position-debiased judge matchups. First, \textbf{Token-Normalized KL-Anchored Self-Play RPO (\texttt{M7}, \texttt{sigmoid\_norm}, $\beta=2.0$)} neutralizes the 23:1 review-to-patch token asymmetry over identical Stage-1 weights and self-play pairs, setting a new 3-seed 1.5B review SOTA (0.9688 RLVR, peak 0.9722; 85.37\% compile; 98.7\% stack; 8.66 s latency; 84.0\% blind judge win rate vs.\ local 7B, $p=1.16\times 10^{-6}$) while lifting \texttt{exec80} Pass@1 to 35.8$\pm$7.1\% (seed-42 +8.75 pp over \texttt{M6}, McNemar $p=0.0391$; seed-2026 43.8\%, +18.75 pp, $p=0.000275$; vs.\ base \texttt{M0} $p=1.000$). Second, \textbf{Execution-Guided 2-Turn Compiler Self-Repair (\texttt{EGR-2})} feeds scrubbed native compiler and test diagnostics back to the same frozen model (0 MB extra VRAM, \$0 API), improving \textbf{9/9 local models monotonically} (mean +4.31 pp, 31 repaired tasks, exact sign test $p=0.00391$, zero regressions; \texttt{M7} 38.8\%, \texttt{D0} 40.0\%, \texttt{Q3} 3B 50.0\%, \texttt{B1} 7B 52.5\%). Third, 4-bit NF4 QLoRA 3B scaling (\texttt{Q3}) shows single-adapter \texttt{Q3\_sft} (4.25 GB VRAM) hits 0.9693 RLVR, 100.0\% stack consistency, and 43.8\% \texttt{exec80} with 0.0 pp alignment tax, whereas 4-bit \texttt{merge\_and\_unload()} prior to Stage-2 RPO triggers catastrophic re-quantization drift (\texttt{first\_logps\_chosen} $=-286.35$ vs.\ $-148.82$, RLVR $-0.2361$, $p=9.75\times 10^{-10}$). Finally, \texttt{exec80} establishes a clean monotonic 4-tier cloud ladder (\texttt{A1} Free 87.5\% $\to$ \texttt{A2} Flash 90.0\% at \$1.74/1k $\to$ \texttt{U1} Hydrogen 93.8\% at \$4.43/1k $\to$ \texttt{A3} Neon 95.0\% at \$32.28/1k, 18.6$\times$ costlier than Flash for a non-significant +5.0 pp gain, $p=0.219$).
 \end{abstract}
 
 \section{Introduction}
-Automated security code review poses a direct operational trade-off between synthesis quality and source-code confidentiality. Cloud frontier models produce accurate, stack-native remediation patches and CI test assertions from static application security testing (SAST) outputs, yet regulated enterprises and privacy-sensitive teams frequently prohibit transmitting proprietary code or vulnerability manifests to external cloud APIs. Local small coding models (1.3B--7B parameters) satisfy zero-egress policies at \$0 marginal cost, but empirical audits show that off-the-shelf LLMs struggle with dependable security reasoning~\cite{pearce2022asleep,ullah2024llms}.
+Automated security code review forces a trade-off between remediation quality and source-code confidentiality. Hosted cloud reasoning models produce accurate multi-stack patches and CI tests from static analysis outputs, yet privacy-sensitive organizations routinely forbid external source-code egress. Compact open-weight coding models (1.3B--7B) run on developer GPUs at \$0 marginal cost, but unaligned models exhibit systematic grounding and syntax failures~\cite{pearce2022asleep,ullah2024llms}.
 
-Preference alignment methods---Direct Preference Optimization (DPO)~\cite{rafailov2023dpo}, RLAIF~\cite{bai2022constitutional,lee2023rlaif}, RLVR~\cite{lambert2024tulu3}, and Iterative Reasoning Preference Optimization (DPO+NLL)~\cite{pang2024irpo}---enable lightweight post-training on consumer hardware. Yet six practical gaps remain in prior small-model security alignment studies: (1) reliance on string heuristics without native compiler or runtime test verification, (2) synthetic held-out benchmarks vulnerable to template leakage, (3) stale-negative collapse in Stage-2 DPO when base-model rejections are reused against $\pi_{\text{SFT}}$~\cite{tajwar2024preference,park2024disentangling}, (4) un-audited subprocess timeout bias in multi-language execution harnesses, (5) the $-12.5$ pp standalone-patch alignment tax induced by review-only SFT, and (6) incomplete multi-tier cloud cost calibration excluding flagship reasoning models.
-
-We address all six gaps on a single 8 GB consumer GPU (RTX 2070 Max-Q, peak VRAM $\le 5.29$ GB) paired with a complete 6-tier edge-to-cloud comparison (total cumulative v1.0--v3.0 measured API spend: \$7.270987; all v3.0 local GPU experiments at \$0.00 extra cloud cost).
+Preference alignment---DPO~\cite{rafailov2023dpo}, RLAIF~\cite{bai2022constitutional,lee2023rlaif}, RLVR~\cite{lambert2024tulu3}, and Iterative RPO~\cite{pang2024irpo}---enables post-training on an 8 GB GPU~\cite{hu2021lora,dettmers2023qlora}. Yet four practical obstacles persisted in small-model security alignment: (1) completion-length gradient asymmetry~\cite{park2024disentangling} between long reviews and short drop-in patches inducing an alignment tax under standard \texttt{sigmoid} DPO; (2) wide binomial uncertainty ($\pm 24$ pp) on 16-task execution benchmarks; (3) discarding local compiler and unit-test diagnostics during single-turn Pass@1 inference; and (4) uncharacterized numerical stability when chaining Stage-2 RPO after merging Stage-1 LoRA weights into 4-bit NF4 quantized models.
 
 \section{Related Work}
-Pearce et al.~\cite{pearce2022asleep} found that roughly 40\% of Copilot outputs across CWE scenarios contained security weaknesses, and Ullah et al.~\cite{ullah2024llms} documented high non-determinism and unfaithful vulnerability reasoning across frontier and open LLMs. We separate detection from synthesis: deterministic static analyzers extract exact vulnerability coordinates, while the local model synthesizes grounded patches and CI tests.
+Pearce et al.~\cite{pearce2022asleep} documented roughly 40\% insecure completions in GitHub Copilot, and Ullah et al.~\cite{ullah2024llms} showed high non-determinism across frontier and open LLMs. We decouple detection from synthesis: deterministic static analyzers supply exact coordinates while compact models synthesize grounded patches and tests.
 
-DPO~\cite{rafailov2023dpo} optimizes Bradley--Terry preferences relative to $\pi_{\text{ref}}$, while Tajwar et al.~\cite{tajwar2024preference} showed that suboptimal on-policy negatives outperform off-policy pairs. Pang et al.~\cite{pang2024irpo} combined self-generated trajectories with a DPO+NLL objective to curb chosen-likelihood displacement, and Park et al.~\cite{park2024disentangling} analyzed DPO length bias. Zheng et al.~\cite{zheng2023judging} documented position and verbosity biases in LLM-as-a-Judge evaluation; we further show that text-only judges overlook real syntactic compilation errors caught by native toolchains. Parameter-efficient tuning via LoRA~\cite{hu2021lora} and QLoRA~\cite{dettmers2023qlora} supports compact coding models including Qwen2.5-Coder~\cite{hui2024qwen25coder} and DeepSeek-Coder~\cite{guo2024deepseekcoder}, and naturally enables zero-VRAM inference-time adapter toggling (\texttt{disable\_adapter()}).
+Tajwar et al.~\cite{tajwar2024preference} showed preference tuning relies on suboptimal on-policy negatives; Pang et al.~\cite{pang2024irpo} combined self-play with DPO+NLL to curb chosen-likelihood drift; and Park et al.~\cite{park2024disentangling} analyzed DPO length bias. Zheng et al.~\cite{zheng2023judging} characterized LLM-as-a-Judge biases; our compiler audits further expose neural blind spots to real compilation failures. On 8 GB hardware, LoRA~\cite{hu2021lora} and QLoRA~\cite{dettmers2023qlora} support \texttt{Qwen2.5-Coder}~\cite{hui2024qwen25coder} and \texttt{DeepSeek-Coder}~\cite{guo2024deepseekcoder}.
 
-\section{Defensive Scope and Zero-Leakage Benchmarks}
-All analyzers, prompts, and test harnesses remain strictly defensive with zero exploit payloads. Review training uses 200 balanced scenarios across eight backend stacks paired with 200 \texttt{gemini-4-hydrogen} teacher reviews (\texttt{ds\_sft\_200.jsonl}, mean 745.4 Qwen tokens). For v3.0 multi-task and patch-only ablations, we construct a strictly disjoint 32-task runnable stdlib patch training suite (\texttt{patch\_train\_bench.py}, 4 tasks $\times$ 8 stacks; programmatic 0\% overlap with held-out \texttt{exec16} in task ID, filename, and 32 vs.\ 17 primary symbols; live invariant: vulnerable starter 0/32 pass, reference patch 32/32 pass).
+\section{Benchmarks and Methodology}
+All artifacts remain strictly defensive with zero exploit payloads. Alongside our 200-scenario review training split, 50-repo real public GitHub held-out suite (\texttt{heldout\_50\_real\_oss}: 50 unique commit SHAs, 6,904 files, 150 static findings, 0\% synthetic leakage), and 32-task disjoint patch training suite (\texttt{patch\_train\_bench.py}: 0/32 vulnerable, 32/32 reference), v4.0 introduces \texttt{exec80} (\texttt{exec80\_bench.py}): 80 live runnable security-patch tasks (8 stacks $\times$ 10 tasks across \texttt{pytest}, \texttt{node --test}, \texttt{javac}+\texttt{java}, \texttt{go test}, and \texttt{rustc --test}; programmatic 0/0/0 overlap with \texttt{patch\_train\_bench} on IDs, filenames, and symbols; verified invariant 0/80 vulnerable, 80/80 reference).
 
-For zero-leakage review evaluation (\texttt{heldout\_50\_real\_oss}), we shallow-cloned and live-audited 50 distinct public GitHub repositories across all eight stacks (\texttt{fastapi}: 7, \texttt{django}: 6, \texttt{flask}: 6, \texttt{express\_nestjs}: 7, \texttt{nextjs}: 6, \texttt{spring\_boot}: 6, \texttt{go\_web}: 6, \texttt{rust\_web}: 6) with 50 unique \texttt{owner/repo} slugs and 50 unique 40-char commit SHAs (6,904 real source files scanned, 150 deduplicated real findings including 85 \texttt{HIGH} across 49/50 repos, 193,916 cumulative stars). Temporary clones were deleted immediately after read-only extraction.
-
-\section{Methodology}
-\subsection{RLVR and Hardened Two-Level Execution Verification}
-We evaluate models along three axes: (1) deterministic 6-metric RLVR,
+We evaluate reviews via deterministic 6-metric RLVR,
 \begin{equation}
 R_{\text{RLVR}}(y, x) = \operatorname{clip}_{[0,1]}\!\big(0.40H + 0.25F + 0.15L + 0.10S + 0.10C - P_{\text{pen}}\big),
 \end{equation}
-capturing \texttt{HIGH} recall ($H$), overall recall ($F$), exact \texttt{file:line} grounding ($L$), stack-native CI test consistency ($S$), non-truncated 3-section completeness ($C$), and hallucination/slop penalty ($P_{\text{pen}} \le 0.25$); (2) \textbf{Level-A Native 5-Language Compiler Verification} routing every fenced code block in all 50 reviews to Python \texttt{ast.parse}/\texttt{compile}, Node v24 \texttt{stripTypeScriptTypes}, \texttt{javac}, \texttt{gofmt -e}, and \texttt{rustc --edition 2021}; and (3) \textbf{Level-B Hardened 16-Task Live Runnable Execution Pass@1} (8 stacks $\times$ 2 tasks via \texttt{pytest}, \texttt{node --test}, \texttt{javac}+\texttt{java}, \texttt{go test}, and \texttt{rustc --test}; invariant: vulnerable 0/16, reference 16/16). In v3.0, all subprocess invocations enforce UTF-8 decoding, 90 s Go/Rust cold-compile timeouts, and \texttt{prewarm\_toolchains()}.
+paired with Level-A 5-language native compiler auditing and Level-B hardened 90 s UTF-8 \texttt{exec80} execution.
 
-\subsection{Alignment Recipes: \texttt{M5}/\texttt{D5}, \texttt{M6}/\texttt{D6}, and Patch-Only Control \texttt{P1}/\texttt{P2}}
-Diagnosing \texttt{M4} reveals a 171.8-nat step-1 off-policy gap when stale \texttt{M0} negatives are scored under $\pi_{\text{SFT}}$. Pure $\pi_{\text{SFT}}$ review self-play RPO (\texttt{M5}/\texttt{D5}) samples $K=3$ rollouts from $\pi_{\text{SFT}}$ scored by $R_{\text{exec}} = 0.60R_{\text{RLVR}} + 0.20V_{\text{compile}} + 0.20B_{640}$ and trains fresh LoRA adapters ($r=8$, $\alpha=16$, 7 projections, $\beta=0.1$, \texttt{lr=5e-5}, \texttt{trl 1.19} DPO+NLL \texttt{loss\_weights=[1.0,0.1]}) inside 5,288 MiB VRAM.
+\subsection{Token-Normalized KL-Anchored Self-Play RPO (\texttt{M7}/\texttt{D7})}
+To eliminate the 23:1 review-to-patch completion-token asymmetry without altering training data or Stage-1 weights, \texttt{M7} (3 seeds \texttt{42, 1337, 2026}) and \texttt{D7} initialize from identical Stage-1 adapters (\texttt{M6\_sft*}, \texttt{D6\_sft}) and identical dual self-play pairs, switching only Stage-2 loss to TRL 1.19's per-token length-normalized \texttt{sigmoid\_norm} ($\beta=2.0$, $\lambda_{\text{sft}}=0.2$):
+\begin{equation}
+\mathcal{L}_{\text{TokNorm}} = -\log\sigma\!\left(\beta\!\left[\frac{1}{|y_w|}\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)} - \frac{1}{|y_l|}\log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}\right]\right) - \lambda_{\text{sft}}\frac{1}{|y_w|}\log\pi_\theta(y_w|x).
+\end{equation}
 
-In v3.0, we add: (i) \textbf{Multi-Task SFT + Dual-Exec RPO (\texttt{M6} 3 seeds, \texttt{D6})}, combining 200 review rows with 64 disjoint patch rows (\texttt{ds\_sft\_multitask\_v3.jsonl}) followed by $K=3$ review + $K=4$ live-executed patch self-play rollouts (138/124/122 dual pairs across Qwen seeds; 72 on DeepSeek; \$0 API); and (ii) \textbf{Patch-Only LoRA Negative Controls (\texttt{P1}/\texttt{P2}, \texttt{DP1}/\texttt{DP2})}, training strictly on 64 standalone patch rows (100\% patch tokens, \texttt{lr=1e-4}) followed by $K=8$ live-executed rollouts (256 runs per family; 48 pairs on Qwen, 47 on DeepSeek) prioritizing compile/import failures as rejected negatives.
+\subsection{Execution-Guided 2-Turn Self-Repair (\texttt{EGR-2}) and 3B 4-Bit QLoRA (\texttt{Q3})}
+On Turn-1 \texttt{exec80} failures, \texttt{EGR-2} scrubs host temp paths from native compiler/test stderr/stdout and prompts the exact same frozen model weights (0 MB extra VRAM, \$0 API) for one bounded repair pass. For 3B scaling on 8 GB VRAM, we evaluate \texttt{Qwen2.5-Coder-3B-Instruct} under 4-bit NF4 QLoRA (\texttt{Q3\_base}, single-adapter \texttt{Q3\_sft} at 4.25 GB VRAM, and 4-bit-merged Stage-2 \texttt{Q3\_rpo} at 5.56 GB VRAM).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures_v3/fig1_oss50_ablation_v3.png}
-\caption{v3.0 50/50 real public GitHub repository benchmark (8 web stacks, zero synthetic leakage) comparing deterministic RLVR and real 5-language native compiler code validity (95\% bootstrap CIs) across Qwen 1.5B, DeepSeek 1.3B, local 7B, and all four Google hosted API tiers.}
+\includegraphics[width=0.98\textwidth]{../figures_v4/fig1_oss50_ablation_v4.png}
+\caption{v4.0 50/50 real public GitHub repository benchmark (1,024-tok, 8 stacks, zero leakage) comparing RLVR and 5-language native compiler validity (95\% bootstrap CIs) across Qwen 1.5B, DeepSeek 1.3B, Qwen 3B 4-bit QLoRA, local 7B, and all four Google hosted cloud tiers.}
 \label{fig:oss50}
 \end{figure*}
 
 \begin{table*}[t]
 \centering
-\caption{Complete v3.0 50/50 Real Open-Source Benchmark ($N=50$ Repos) and Hardened 90 s UTF-8 Live \texttt{exec16} Pass@1.}
+\caption{Complete v4.0.0 50 Real-OSS Benchmark ($N=50$) and Live \texttt{exec80} + \texttt{EGR-2} Execution Pass@1 ($N=80$).}
 \label{tab:main}
 \scriptsize
-\begin{tabular}{@{}lccccccccc@{}}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-System (Budget) & RLVR [95\% CI] & HIGH & \texttt{file:line} & Stack & Trunc. & Perfect & Compile Valid. & Clean \texttt{exec16} Pass@1 & Cost/1k \\
+System & \texttt{oss50} RLVR [95\% CI] & Stack & Comp. & Lat. & \texttt{exec80} Pass@1 (Comp.) & \texttt{exec80}+\texttt{EGR-2} & Cost/1k (Rev/Patch) \\
 \midrule
-\texttt{M0}: Qwen 1.5B Base (640) & 0.5835 [0.532, 0.629] & 90.3\% & 5.0\% & 28.0\% & 90.0\% & 0/50 & 46.33\% & \textbf{37.5\% (6/16)} & \$0.00 \\
-\texttt{B1}: Local 7B Ollama (640) & 0.7364 [0.680, 0.788] & 91.0\% & 50.2\% & 72.0\% & 78.0\% & 3/50 & 54.50\% & 50.0\% (8/16) & \$0.00 \\
-\texttt{M1}: Qwen 1.5B SFT (640) & 0.8711 [0.854, 0.887] & 99.5\% & 98.3\% & 58.0\% & 84.0\% & 3/50 & 54.50\% & 25.0\% (4/16) & \$0.00 \\
-\texttt{M4}: Stale-Neg DPO (640) & 0.8702 [0.850, 0.890] & 99.5\% & 98.3\% & 66.0\% & 88.0\% & 4/50 & 57.90\% & 31.2\% (5/16) & \$0.00 \\
-\textbf{\texttt{M5}: Review Self-Play RPO (640)} & \textbf{0.8730 [0.853, 0.892]} & \textbf{99.5\%} & \textbf{97.8\%} & 60.0\% & 86.0\% & \textbf{6/50} & \textbf{65.87\%} & 25.0\% (4/16) & \textbf{\$0.00} \\
+\texttt{M0}: Qwen 1.5B Base & 0.6647 [0.617, 0.707] & 62.0\% & 64.83\% & 9.49 s & 28/80 (35.0\%, 93.8\%) & 30/80 (37.5\%) & \$0 / \$0 \\
+\texttt{M1}: Qwen 1.5B SFT & 0.9629 [0.943, 0.980] & 88.0\% & 84.10\% & 11.23 s & 17/80 (21.2\%, 86.2\%) & --- & \$0 / \$0 \\
+\texttt{M5}: Qwen Review RPO & 0.9670 [0.946, 0.985] & 94.0\% & 84.50\% & 10.18 s & 18/80 (22.5\%, 86.2\%) & --- & \$0 / \$0 \\
+\texttt{M6}: Qwen Dual-RPO (v3) & 0.9698 [0.948, 0.988] & 98.0\% & \textbf{88.13\%} & 14.29 s & 20/80 (25.0\%, 85.0\%) & 25/80 (31.2\%) & \$0 / \$0 \\
+\textbf{\texttt{M7}: TokNorm RPO (s42, v4)} & \textbf{0.9702 [0.948, 0.988]} & \textbf{100.0\%} & 82.03\% & \textbf{8.66 s} & \textbf{27/80 (33.8\%, 88.8\%)} & \textbf{31/80 (38.8\%)} & \textbf{\$0 / \$0} \\
+\textbf{\texttt{M7}: TokNorm (s1337/s2026)} & \textbf{0.9722 / 0.9641} & 98.0\% & 86.17/87.91\% & 9.29/8.80 s & \textbf{24/80 / 35/80 (43.8\%)} & --- & \textbf{\$0 / \$0} \\
 \midrule
-\texttt{M1}: Qwen 1.5B SFT (1,024) & 0.9629 [0.943, 0.980] & 100.0\% & 98.3\% & 88.0\% & 14.0\% & 35/50 & 84.10\% & --- & \$0.00 \\
-\texttt{M5}: Review Self-Play RPO (1,024) & 0.9670 [0.946, 0.985] & 99.5\% & 97.8\% & 94.0\% & 12.0\% & 39/50 & 84.50\% & --- & \$0.00 \\
-\textbf{\texttt{M6}: Dual-Exec RPO (1,024, v3)} & \textbf{0.9698 [0.948, 0.988]} & \textbf{99.0\%} & \textbf{97.3\%} & \textbf{98.0\%} & \textbf{8.0\%} & \textbf{40/50} & \textbf{88.13\%} & 12.5\% (2/16) & \textbf{\$0.00} \\
-\texttt{P1}/\texttt{P2}: Qwen Patch-Only LoRA (v3) & --- & --- & --- & --- & --- & --- & --- & 18.8\% (3/16) & \$0.00 \\
+\texttt{D0}: DeepSeek 1.3B Base & 0.5446 [0.485, 0.599] & 2.0\% & 6.00\% & 15.93 s & 27/80 (33.8\%, 93.8\%) & 32/80 (40.0\%) & \$0 / \$0 \\
+\texttt{D6}: DeepSeek Dual (v3) & 0.8635 [0.839, 0.887] & 20.0\% & 60.83\% & 13.15 s & 25/80 (31.2\%, 90.0\%) & 27/80 (33.8\%) & \$0 / \$0 \\
+\texttt{D7}: DeepSeek TokNorm (v4) & 0.8617 [0.833, 0.888] & 30.0\% & 64.93\% & 20.15 s & 22/80 (27.5\%, 91.2\%) & 23/80 (28.7\%) & \$0 / \$0 \\
 \midrule
-\texttt{D0}: DeepSeek 1.3B Base (1,024) & 0.5446 [0.485, 0.599] & 77.8\% & 0.0\% & 2.0\% & 6.0\% & 0/50 & 6.00\% & \textbf{43.8\% (7/16)} & \$0.00 \\
-\texttt{D5}: DeepSeek Review RPO (1,024) & 0.8641 [0.841, 0.884] & 99.0\% & 98.8\% & 38.0\% & 78.0\% & 4/50 & 65.31\% & 31.2\% (5/16) & \$0.00 \\
-\textbf{\texttt{D6}: DeepSeek Dual-RPO (1,024, v3)} & \textbf{0.8635 [0.839, 0.887]} & \textbf{98.5\%} & \textbf{98.3\%} & 20.0\% & \textbf{64.0\%} & \textbf{6/50} & 60.83\% & \textbf{37.5\% (6/16)} & \textbf{\$0.00} \\
-\texttt{DP1}/\texttt{DP2}: DeepSeek Patch-Only (v3) & --- & --- & --- & --- & --- & --- & --- & 18.8\% (3/16) & \$0.00 \\
+\texttt{Q3}: Qwen 3B Base (4b) & 0.7377 [0.715, 0.758] & 68.0\% & 73.95\% & 36.23 s & 35/80 (43.8\%, 92.5\%) & 39/80 (48.8\%) & \$0 / \$0 \\
+\textbf{\texttt{Q3}: Qwen 3B SFT (4b, v4)} & \textbf{0.9693 [0.948, 0.987]} & \textbf{100.0\%} & \textbf{86.42\%} & 49.58 s & \textbf{35/80 (43.8\%, 92.5\%)} & --- & \textbf{\$0 / \$0} \\
+\texttt{Q3}: 3B 4b-Merge* (v4) & 0.7333 [0.701, 0.763] & 60.0\% & 64.62\% & 87.42 s & 36/80 (45.0\%, 93.8\%) & \textbf{40/80 (50.0\%)} & \$0 / \$0 \\
+\texttt{B1}: Local 7B Ollama & 0.7364 [0.680, 0.788] & 72.0\% & 54.50\% & 33.02 s & 38/80 (47.5\%, 93.8\%) & \textbf{42/80 (52.5\%)} & \$0 / \$0 \\
 \midrule
-\textbf{\texttt{A1}: Gemma 4 26B Free API} & \textbf{0.9801 [0.965, 0.993]} & 98.5\% & 96.3\% & 94.0\% & 0.0\% & 41/50 & 91.43\% & \textbf{87.5\% (14/16)} & \textbf{\$0.00} \\
-\textbf{\texttt{A2}: Gemini 3.8 Flash API} & \textbf{0.9898 [0.976, 1.000]} & 98.5\% & 100.0\% & 100.0\% & 0.0\% & 47/50 & \textbf{91.83\%} & \textbf{93.8\% (15/16)} & \textbf{\$4.10} \\
-\texttt{U1}: Gemini 4 Hydrogen API & 0.9931 [0.981, 1.000] & 99.0\% & 100.0\% & 100.0\% & 0.0\% & 48/50 & 86.40\% & 87.5\% (14/16) & \$10.26 \\
-\texttt{A3}: Gemini 4 Neon API (v3) & 0.9911 [0.979, 1.000] & 99.0\% & 100.0\% & 100.0\% & 2.0\% & 47/50 & 86.23\% & 93.8\% (15/16) & \$45.49 \\
+\textbf{\texttt{A1}: Gemma 4 26B Free} & \textbf{0.9801 [0.965, 0.993]} & 94.0\% & \textbf{91.43\%} & 48.66 s & \textbf{70/80 (87.5\%, 98.8\%)} & --- & \textbf{\$0 / \$0} \\
+\textbf{\texttt{A2}: Gemini 3.8 Flash} & \textbf{0.9898 [0.976, 1.000]} & \textbf{100.0\%} & \textbf{91.83\%} & \textbf{10.25 s} & \textbf{72/80 (90.0\%, 100.0\%)} & --- & \textbf{\$4.10 / \$1.74} \\
+\texttt{U1}: Gemini 4 Hydrogen & 0.9931 [0.981, 1.000] & 100.0\% & 86.40\% & 9.27 s & 75/80 (93.8\%, 98.8\%) & --- & \$10.26 / \$4.43 \\
+\texttt{A3}: Gemini 4 Neon & 0.9911 [0.979, 1.000] & 100.0\% & 86.23\% & 23.22 s & \textbf{76/80 (95.0\%, 98.8\%)} & --- & \$45.49 / \$32.28 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Empirical Results}
-\subsection{Real-OSS SOTA, Harness Audit, and 6-Tier Cloud Ceiling}
-Table~\ref{tab:main} and Figure~\ref{fig:oss50} confirm three statistically significant Stage-2 self-play native-compiler gains across independent families and budgets: \texttt{M5} vs.\ \texttt{M1} at 640 tokens ($+11.37$ pp, $p=0.0296$), \texttt{D5} vs.\ \texttt{D1} at 1,024 tokens ($+15.98$ pp, $p=0.0289$), and v3.0 \texttt{M6\_rpo} vs.\ \texttt{M6\_sft} at 1,024 tokens ($+7.77$ pp, 80.37\% to 88.13\%, Wilcoxon $p=0.0284$). Across three seeds (\texttt{42, 1337, 2026}), \texttt{M6\_rpo} at 1,024 tokens reaches a new local SOTA of $0.9683\pm 0.0030$ RLVR, $85.08\pm 2.79\%$ review compile validity, 97.3\% stack consistency, 8.7\% truncation, and 39.33/50 perfect reviews.
+\subsection{Token-Normalized RPO and \texttt{EGR-2} Self-Repair}
+Switching only Stage-2 loss from \texttt{sigmoid} (\texttt{M6}, 20/80 = 25.0\%) to \texttt{sigmoid\_norm} (\texttt{M7}, $\beta=2.0$) lifts \texttt{exec80} Pass@1 by $+8.75$ pp on seed 42 (27/80, 8--1 discordant, exact McNemar $p=0.0391$) and $+18.75$ pp on seed 2026 (35/80 = 43.8\%, 16--1 discordant, $p=0.000275$), averaging 28.67/80 (35.8$\pm$7.1\%) across three seeds with no significant tax below base \texttt{M0} (28/80, $p=1.000$)---whereas review SFT \texttt{M1} drops $-13.75$ pp ($p=0.0347$). Simultaneously, \texttt{M7} sets new 3-seed 1.5B review records (0.9688 RLVR, 85.37\% compile, 98.7\% stack, 8.66 s latency) and reaches \textbf{84.0\% (42--8, $p=1.16\times 10^{-6}$)} against local 7B \texttt{B1} in blind judge evaluation (1,150 real-OSS / 1,400 cumulative judgments).
 
-Re-scoring all 19 saved v2.0 \texttt{exec16} JSONLs under the hardened 90 s UTF-8 harness (\$0 API) left all 15 local models unchanged while lifting every cloud tier (\texttt{A1} 62.5\% $\to$ 87.5\%, \texttt{A2} 81.2\% $\to$ 93.8\%, \texttt{U1} 81.2\% $\to$ 87.5\%, \texttt{A3} 87.5\% $\to$ 93.8\%). Completing the 6-tier ceiling shows that flagship \texttt{gemini-4-neon} (\$45.49/1k, 23.22 s) offers no statistically significant gain over 11.1$\times$ cheaper, 2.3$\times$ faster \texttt{gemini-3.8-flash} (\$4.10/1k, 10.25 s; RLVR $\Delta=+0.0013$, $p=0.655$; compile $\Delta=-5.60$ pp, $p=0.231$; tied 15/16 \texttt{exec16}).
+\texttt{EGR-2} improves \textbf{9/9 evaluated local models} (+1.25 to +6.25 pp, mean +4.31 pp, 31 tasks repaired---27 from test assertion diagnostics and 4 from compile errors---exact two-sided sign test $p=0.00391$, zero regressions), lifting \texttt{M7} to 31/80 (38.8\%, +13.75 pp over \texttt{M6}, $p=0.00342$), \texttt{D0} to 32/80 (40.0\%), \texttt{Q3} 3B to 40/80 (50.0\%), and \texttt{B1} 7B to 42/80 (52.5\%).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures_v3/fig2_exec16_harness_and_alignment_tax_v3.png}
-\caption{(a) Hardened 90 s UTF-8 live Execution Pass@1 across all 13 local and cloud tiers; (b) alignment-tax ablation across Base, Review RPO, Multi-Task RPO, Patch-Only LoRA ($N=32$ negative control), and Zero-Tax PEFT \texttt{disable\_adapter()} Routing.}
-\label{fig:exec}
+\includegraphics[width=0.98\textwidth]{../figures_v4/fig2_exec80_and_egr2_v4.png}
+\caption{(a) Live \texttt{exec80} Pass@1 (95\% Wilson CIs) across 18 local and cloud systems with stacked \texttt{EGR-2} self-repair gains (9/9 local models positive, $p=0.00391$); (b) alignment-tax elimination trajectory from unnormalized \texttt{M6} through \texttt{M7} and \texttt{M7+EGR-2}.}
+\label{fig:exec80}
 \end{figure*}
 
-\subsection{Alignment-Tax Ablation, Patch-Only Control, and Zero-Tax PEFT Routing}
-Figure~\ref{fig:exec}b dissects the $-12.5$ pp standalone-patch alignment tax. On DeepSeek-1.3B, \texttt{D6} achieves 16/16 (100.0\%) compilation and recovers half the tax (31.2\% $\to$ 37.5\%). On Qwen-1.5B, \texttt{M6} remains depressed (3-seed mean $16.7\pm 7.2\%$) due to 23:1 review-to-patch completion-token asymmetry (573,366 vs.\ 25,442 chars; 95.8\% vs.\ 4.2%). Crucially, removing 100\% of review data in our 32-task patch-only LoRA controls (\texttt{P2}, \texttt{DP2}) still drops both families to 18.8\% (3/16) via small-$N$ LoRA overfitting below frozen base weights (\texttt{M0} 37.5\%, \texttt{D0} 43.8\%). Therefore, PEFT \texttt{disable\_adapter()} routing---enabling \texttt{M6\_rpo} for multi-stack reviews and toggling the adapter OFF (0 MB extra VRAM) for standalone drop-in patches---is strictly Pareto-optimal on an 8 GB edge GPU.
+\subsection{3B 4-Bit QLoRA Merge Drift and Six-Tier Economics}
+Single-adapter 4-bit \texttt{Q3\_sft} (4.25 GB VRAM) reaches 0.9693 RLVR ($+0.2316$ over \texttt{Q3\_base}, $p=6.23\times 10^{-10}$), 86.42\% compile, 100.0\% stack consistency, and 35/80 (43.8\%) \texttt{exec80} with 0.0 pp alignment tax ($p=1.000$). Conversely, merging \texttt{Q3\_sft} into 4-bit NF4 base weights via \texttt{merge\_and\_unload()} before Stage-2 RPO (\texttt{Q3\_rpo}) causes Step-1 re-quantization drift (\texttt{first\_logps\_chosen} $=-286.35$ vs.\ $-148.82$ in fp16 \texttt{M7}), collapsing \texttt{oss50} RLVR by $-0.2361$ ($p=9.75\times 10^{-10}$) and blind judge win rate vs.\ \texttt{M6} to 24.0\% ($p=0.000306$).
 
-Across 850 real-OSS independent blind position-debiased judge matchups (\texttt{gemini-3.5-flash-lite}, 17 pairs $\times$ 50 repos), \texttt{M5} (640-tok) beats \texttt{M3} 92.0\%, \texttt{M0} 90.0\%, \texttt{M2} 80.0\%, local 7B \texttt{B1} 78.0\% ($p=9.02\times 10^{-5}$), \texttt{M1} SFT 70.0\% ($p=0.0066$), and \texttt{M4} 64.0\%. Five new v3.0 matchups confirm: \texttt{M6\_rpo} beats local 7B \texttt{B1} 80.0\% (40--10, $p=2.39\times 10^{-5}$; 12.66 vs.\ 10.56/15) and edges \texttt{M1} (60.0\%, 30--20) and \texttt{M5} (56.0\%, 28--22; 12.96 vs.\ 12.58/15) at 1,024 tokens, while 11.1$\times$ pricier \texttt{A3} \texttt{gemini-4-neon} ties \texttt{A2} \texttt{gemini-3.8-flash} dead even at 50.0\% (25--25, $p=1.000$; 14.44 vs.\ 14.46/15, 60 pp A/B position swing). Meanwhile, \texttt{D5} vs.\ \texttt{D1} (52.0\%) confirms that text-only judges miss real compilation defects caught by native compilers ($+15.98$ pp, $p=0.0289$).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.90\textwidth]{../figures_v3/fig3_stack_heatmap_v3.png}
-\caption{v3.0 per-stack mean RLVR across 50 distinct public GitHub repositories (8 web stacks).}
-\label{fig:heatmap}
-\end{figure*}
+Total cumulative v1.0--v4.0 API spend is \$10.646730 (v4.0 spend \$3.375743). On \texttt{exec80}, cloud tiers separate monotonically (\texttt{A1} 87.5\% $\to$ \texttt{A2} 90.0\% $\to$ \texttt{U1} 93.8\% $\to$ \texttt{A3} 95.0\%; \texttt{A3} vs.\ \texttt{A1} $p=0.0313$, \texttt{A3} vs.\ \texttt{A2} $p=0.219$), confirming \texttt{gemini-3.8-flash} (\$1.74/1k patches, \$4.10/1k reviews) as the paid cloud Pareto optimum and \texttt{M7+EGR-2} / \texttt{Q3\_sft} as the optimal \$0 zero-egress edge solutions.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{../figures_v3/fig4_failure_taxonomy_v3.png}
-\caption{v3.0 failure-mode and native-compiler error elimination across alignment stages at matched 1,024-token budget.}
-\label{fig:failures}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{../figures_v3/fig5_pareto_economics_v3.png}
-\caption{v3.0 6-tier edge-to-cloud Pareto frontier: (a) latency vs.\ 50 real-OSS review quality; (b) cost per 1,000 audits vs.\ clean 90 s-harness \texttt{exec16} Pass@1.}
+\includegraphics[width=0.98\textwidth]{../figures_v4/fig5_pareto_and_4bit_v4.png}
+\caption{(a) Joint \texttt{oss50} RLVR vs.\ \texttt{exec80} Pass@1 capability plane contrasting \texttt{M6} $\to$ \texttt{M7} $\to$ \texttt{M7+EGR-2} against 4-bit NF4 merge drift; (b) six-tier patch cost economics.}
 \label{fig:pareto}
 \end{figure*}
 
-\subsection{Economics and Human--AI Co-Authorship}
-Cumulative API spend across the entire v1.0--v3.0 study was \$7.270987 (all v3.0 local GPU experiments at \$0.00 API cost). Reproducing \texttt{M6\_rpo} + PEFT routing requires only the one-time \$1.98 Teacher distillation plus local 8 GB GPU compute, breaking even after $\sim$44 audits vs.\ \texttt{gemini-4-neon} (\$45.49/1k), $\sim$193 vs.\ \texttt{gemini-4-hydrogen} (\$10.26/1k), or $\sim$483 vs.\ \texttt{gemini-3.8-flash} (\$4.10/1k) with zero code egress (Figure~\ref{fig:pareto}).
-
-This study and artifact were transparently co-authored by \texttt{hobby-programmer-5000} (First \& Corresponding Author: conceptualization, experimental scope, budget governance, GPU orchestration, quality-gate oversight, final approval) and \texttt{Antigravity} (AI Co-Author, Google DeepMind AI Assistant: software implementation, harness auditing, multi-seed/cross-family scripts, statistical verification, visualization, and drafting), with full CRediT disclosure in \texttt{CONTRIBUTORS.md}.
-
-\section{Conclusion}
-On 50 real public GitHub repositories and 16 live runnable security-patch suites, v3.0 demonstrates that: (1) pure $\pi_{\text{SFT}}$ execution-verified self-play RPO delivers reproducible native-compiler gains across Qwen 1.5B (\texttt{M5} $+11.37$ pp, \texttt{M6} $+7.77$ pp, 3-seed 1,024-token SOTA 0.9683 RLVR) and DeepSeek 1.3B (\texttt{D5} $+15.98$ pp, \texttt{D6} 100\% \texttt{exec16} compile); (2) auditing execution harness timeouts removes $+6.25$ to $+25.0$ pp cloud distortion; (3) \texttt{gemini-3.8-flash} (\$4.10/1k, 93.8\% \texttt{exec16}) strictly dominates 11.1$\times$ costlier \texttt{gemini-4-neon} (\$45.49/1k, 93.8\%); and (4) PEFT \texttt{disable\_adapter()} routing outperforms both naive multi-task mixing and small-$N$ patch-only LoRA fine-tuning on an 8 GB edge GPU.
+\section{Ethics, Co-Authorship, and Conclusion}
+All artifacts remain strictly defensive with zero exploit payloads. This study was co-authored by \texttt{hobby-programmer-5000} (First \& Corresponding Author, Independent Researcher) and \texttt{Antigravity} (AI Co-Author, Google DeepMind AI Assistant) with full CRediT disclosures in \texttt{CONTRIBUTORS.md}. On a single 8 GB consumer GPU, Token-Normalized KL-Anchored RPO (\texttt{M7}), 2-Turn Compiler Self-Repair (\texttt{EGR-2}), and single-adapter 4-bit 3B SFT (\texttt{Q3\_sft}) resolve the small-model alignment tax while closing the review gap to cloud frontier tiers at \$0 marginal inference cost.
 
 \bibliographystyle{plain}
 \bibliography{references}

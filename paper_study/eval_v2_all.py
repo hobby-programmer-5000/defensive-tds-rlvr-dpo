@@ -94,7 +94,7 @@ def _format_chat(tokenizer: Any, system_prompt: str, user_prompt: str, supports_
     return tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
 
 
-def _load_local_model(base_model: str, adapter_dir: Path | None):
+def _load_local_model(base_model: str, adapter_dir: Path | None, *, qlora_4bit: bool = False):
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -108,25 +108,45 @@ def _load_local_model(base_model: str, adapter_dir: Path | None):
             if sm.get("base_model"):
                 effective_base = str(sm["base_model"])
             init_adapter_name = sm.get("init_adapter")
+            if sm.get("qlora_4bit"):
+                qlora_4bit = True
 
-    print(f"[eval_v2] Loading base={effective_base} adapter={adapter_dir.name if adapter_dir else 'BASE'} init={init_adapter_name}", flush=True)
+    print(f"[eval_v2] Loading base={effective_base} adapter={adapter_dir.name if adapter_dir else 'BASE'} init={init_adapter_name} 4bit={qlora_4bit}", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(effective_base)
     tokenizer.padding_side = "left"
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    model = AutoModelForCausalLM.from_pretrained(
-        effective_base,
-        dtype=torch.float16,
-        device_map="cuda:0",
-    )
-    if init_adapter_name:
-        init_dir = MODELS_DIR / init_adapter_name
-        print(f"[eval_v2] Merging Stage-1 adapter {init_dir.name}...", flush=True)
-        model = PeftModel.from_pretrained(model, str(init_dir)).merge_and_unload()
-    if adapter_dir is not None:
-        print(f"[eval_v2] Merging final adapter {adapter_dir.name}...", flush=True)
-        model = PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
+    if qlora_4bit:
+        from transformers import BitsAndBytesConfig
+
+        qcfg = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=True,
+        )
+        model = AutoModelForCausalLM.from_pretrained(effective_base, quantization_config=qcfg, device_map={"": 0})
+        if init_adapter_name:
+            init_dir = MODELS_DIR / init_adapter_name
+            print(f"[eval_v2:4bit] Merging Stage-1 adapter {init_dir.name}...", flush=True)
+            model = PeftModel.from_pretrained(model, str(init_dir)).merge_and_unload()
+        if adapter_dir is not None:
+            print(f"[eval_v2:4bit] Attaching final adapter {adapter_dir.name}...", flush=True)
+            model = PeftModel.from_pretrained(model, str(adapter_dir))
+    else:
+        model = AutoModelForCausalLM.from_pretrained(
+            effective_base,
+            dtype=torch.float16,
+            device_map="cuda:0",
+        )
+        if init_adapter_name:
+            init_dir = MODELS_DIR / init_adapter_name
+            print(f"[eval_v2] Merging Stage-1 adapter {init_dir.name}...", flush=True)
+            model = PeftModel.from_pretrained(model, str(init_dir)).merge_and_unload()
+        if adapter_dir is not None:
+            print(f"[eval_v2] Merging final adapter {adapter_dir.name}...", flush=True)
+            model = PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
     model.eval()
     return model, tokenizer, effective_base
 
@@ -244,6 +264,7 @@ def eval_local_target(
     batch_size: int = 8,
     max_new_tokens: int = 640,
     suffix: str = "",
+    qlora_4bit: bool = False,
 ) -> None:
     import torch
 
@@ -256,7 +277,7 @@ def eval_local_target(
         return
 
     adapter_dir = (MODELS_DIR / adapter_name) if adapter_name else None
-    model, tokenizer, eff_base = _load_local_model(base_model, adapter_dir)
+    model, tokenizer, eff_base = _load_local_model(base_model, adapter_dir, qlora_4bit=qlora_4bit)
 
     if need_oss50:
         heldout = json.loads((DATA_DIR / "heldout_50_real_oss.json").read_text(encoding="utf-8"))
@@ -623,6 +644,7 @@ def main() -> int:
     parser.add_argument("--suffix", default="")
     parser.add_argument("--budget-usd", default="5.00")
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--qlora-4bit", action="store_true")
     args = parser.parse_args()
 
     if args.kind == "local":
@@ -634,6 +656,7 @@ def main() -> int:
             batch_size=args.batch_size,
             max_new_tokens=args.max_new_tokens,
             suffix=args.suffix,
+            qlora_4bit=args.qlora_4bit,
         )
     elif args.kind == "ollama":
         eval_ollama_target(args.tag, args.ollama_model, args.suites, max_new_tokens=args.max_new_tokens)

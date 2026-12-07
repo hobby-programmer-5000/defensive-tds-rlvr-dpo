@@ -1,0 +1,63 @@
+{
+  "model_tag": "M6_multitask_rpo_15b_egr2",
+  "suite": "exec80_egr2",
+  "n_tasks": 80,
+  "compile_passed": 70,
+  "exec_passed": 25,
+  "compile_pass_at_1": 0.875,
+  "exec_pass_at_1": 0.3125,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 4
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 5
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 9,
+      "exec": 0
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 7,
+      "exec": 4
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 4,
+      "exec": 2
+    }
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter": "M6_multitask_rpo_15b",
+  "qlora_4bit": false,
+  "turn2_wall_time_s": 192.71,
+  "peak_vram_mib": 3456.2,
+  "turn1_exec_passed": 20,
+  "turn1_pass_at_1": 0.25,
+  "turn2_triggered": 60,
+  "repaired_by_egr2": 5,
+  "repaired_from_compile_err": 2,
+  "repaired_from_test_err": 3,
+  "egr2_gain_pp": 6.25
+}

@@ -48,7 +48,7 @@ def _cast_trainable_to_fp32(model: Any) -> int:
     return n_cast
 
 
-def _load_model_and_tokenizer(base_model: str, init_adapter_dir: Path | None = None):
+def _load_model_and_tokenizer(base_model: str, init_adapter_dir: Path | None = None, *, qlora_4bit: bool = False):
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -62,14 +62,34 @@ def _load_model_and_tokenizer(base_model: str, init_adapter_dir: Path | None = N
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    model = AutoModelForCausalLM.from_pretrained(
-        base_model,
-        dtype=compute_dtype,
-        device_map={"": 0},
-    )
-    if init_adapter_dir is not None:
-        print(f"[init_adapter] Merging Stage-1 adapter {init_adapter_dir.name} into {base_model} as pi_ref...", flush=True)
-        model = PeftModel.from_pretrained(model, str(init_adapter_dir)).merge_and_unload()
+    if qlora_4bit:
+        from peft import prepare_model_for_kbit_training
+        from transformers import BitsAndBytesConfig
+
+        qcfg = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=compute_dtype,
+            bnb_4bit_use_double_quant=True,
+        )
+        model = AutoModelForCausalLM.from_pretrained(
+            base_model,
+            quantization_config=qcfg,
+            device_map={"": 0},
+        )
+        if init_adapter_dir is not None:
+            print(f"[init_adapter:4bit] Merging Stage-1 adapter {init_adapter_dir.name} into {base_model} as pi_ref...", flush=True)
+            model = PeftModel.from_pretrained(model, str(init_adapter_dir)).merge_and_unload()
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(
+            base_model,
+            dtype=compute_dtype,
+            device_map={"": 0},
+        )
+        if init_adapter_dir is not None:
+            print(f"[init_adapter] Merging Stage-1 adapter {init_adapter_dir.name} into {base_model} as pi_ref...", flush=True)
+            model = PeftModel.from_pretrained(model, str(init_adapter_dir)).merge_and_unload()
     model.config.use_cache = False
     return model, tokenizer, has_cuda, use_bf16
 
@@ -106,6 +126,7 @@ def train_sft(
     batch_size: int = 1,
     grad_accum: int = 8,
     seed: int = 42,
+    qlora_4bit: bool = False,
 ) -> dict[str, Any]:
     import torch
     from datasets import Dataset
@@ -116,7 +137,7 @@ def train_sft(
     out_dir = MODELS_DIR / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    model, tokenizer, has_cuda, use_bf16 = _load_model_and_tokenizer(base_model)
+    model, tokenizer, has_cuda, use_bf16 = _load_model_and_tokenizer(base_model, qlora_4bit=qlora_4bit)
     supports_sys = _supports_system_role(tokenizer)
 
     formatted = [
@@ -193,7 +214,7 @@ def train_sft(
     for _ck in out_dir.glob("checkpoint-*"):
         _shutil.rmtree(_ck, ignore_errors=True)
     (out_dir / "tds_stage_meta.json").write_text(
-        json.dumps({"base_model": base_model, "init_adapter": None, "method": "SFT", "seed": seed}, indent=2),
+        json.dumps({"base_model": base_model, "init_adapter": None, "method": "SFT", "seed": seed, "qlora_4bit": qlora_4bit}, indent=2),
         encoding="utf-8",
     )
 
@@ -232,6 +253,8 @@ def train_rpo_dpo(
     lr: float = 3e-5,
     beta: float = 0.1,
     sft_weight: float = 0.2,
+    loss_mode: str = "sigmoid",
+    qlora_4bit: bool = False,
     max_length: int = 1024,
     batch_size: int = 1,
     grad_accum: int = 8,
@@ -246,7 +269,7 @@ def train_rpo_dpo(
     out_dir = MODELS_DIR / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    model, tokenizer, has_cuda, use_bf16 = _load_model_and_tokenizer(base_model, init_adapter_dir=init_adapter_dir)
+    model, tokenizer, has_cuda, use_bf16 = _load_model_and_tokenizer(base_model, init_adapter_dir=init_adapter_dir, qlora_4bit=qlora_4bit)
     supports_sys = _supports_system_role(tokenizer)
 
     formatted = [
@@ -268,7 +291,7 @@ def train_rpo_dpo(
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     )
 
-    loss_types = ["sigmoid", "sft"] if sft_weight > 0 else ["sigmoid"]
+    loss_types = [loss_mode, "sft"] if sft_weight > 0 else [loss_mode]
     loss_weights = [1.0, float(sft_weight)] if sft_weight > 0 else [1.0]
 
     dpo_params = inspect.signature(DPOConfig.__init__).parameters
@@ -328,15 +351,17 @@ def train_rpo_dpo(
     import shutil as _shutil
     for _ck in out_dir.glob("checkpoint-*"):
         _shutil.rmtree(_ck, ignore_errors=True)
+    method_label = "TokenNorm-KL-Exec-RPO-DPO" if loss_mode == "sigmoid_norm" else "Iterative-piSFT-Exec-RPO-DPO"
     (out_dir / "tds_stage_meta.json").write_text(
         json.dumps(
             {
                 "base_model": base_model,
                 "init_adapter": init_adapter_dir.name,
-                "method": "Iterative-piSFT-Exec-RPO-DPO",
+                "method": method_label,
                 "seed": seed,
                 "loss_type": loss_types,
                 "loss_weights": loss_weights,
+                "qlora_4bit": qlora_4bit,
             },
             indent=2,
         ),
@@ -349,7 +374,7 @@ def train_rpo_dpo(
     summary = {
         "run_name": run_name,
         "base_model": base_model,
-        "method": "Iterative-piSFT-Exec-RPO-DPO",
+        "method": method_label,
         "init_adapter": init_adapter_dir.name,
         "seed": seed,
         "dataset": dataset_path.name,
@@ -359,6 +384,7 @@ def train_rpo_dpo(
         "beta": beta,
         "loss_type": loss_types,
         "loss_weights": loss_weights,
+        "qlora_4bit": qlora_4bit,
         "global_step": int(result.global_step),
         "train_loss": round(float(result.training_loss), 4),
         "first_loss": round(float(first.get("loss", 0.0)), 4),
@@ -392,6 +418,8 @@ def main() -> int:
     parser.add_argument("--lr", type=float, default=3e-5)
     parser.add_argument("--beta", type=float, default=0.1)
     parser.add_argument("--sft-weight", type=float, default=0.2)
+    parser.add_argument("--loss-mode", choices=("sigmoid", "sigmoid_norm"), default="sigmoid")
+    parser.add_argument("--qlora-4bit", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -408,6 +436,7 @@ def main() -> int:
             epochs=args.epochs,
             lr=args.lr,
             seed=args.seed,
+            qlora_4bit=args.qlora_4bit,
         )
     else:
         if not args.init_adapter:
@@ -421,6 +450,8 @@ def main() -> int:
             lr=args.lr,
             beta=args.beta,
             sft_weight=args.sft_weight,
+            loss_mode=args.loss_mode,
+            qlora_4bit=args.qlora_4bit,
             seed=args.seed,
         )
 

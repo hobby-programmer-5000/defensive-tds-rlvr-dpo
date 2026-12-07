@@ -1,0 +1,56 @@
+{
+  "model_tag": "M7_toknorm_rpo_15b_s1337",
+  "suite": "exec80",
+  "n_tasks": 80,
+  "compile_passed": 69,
+  "exec_passed": 24,
+  "compile_pass_at_1": 0.8625,
+  "exec_pass_at_1": 0.3,
+  "by_stack": {
+    "fastapi": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "django": {
+      "n": 10,
+      "compile": 10,
+      "exec": 2
+    },
+    "flask": {
+      "n": 10,
+      "compile": 10,
+      "exec": 3
+    },
+    "express_nestjs": {
+      "n": 10,
+      "compile": 10,
+      "exec": 5
+    },
+    "nextjs": {
+      "n": 10,
+      "compile": 9,
+      "exec": 1
+    },
+    "spring_boot": {
+      "n": 10,
+      "compile": 5,
+      "exec": 4
+    },
+    "go_web": {
+      "n": 10,
+      "compile": 9,
+      "exec": 2
+    },
+    "rust_web": {
+      "n": 10,
+      "compile": 6,
+      "exec": 4
+    }
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter": "M7_toknorm_rpo_15b_s1337",
+  "qlora_4bit": false,
+  "wall_time_s": 202.72,
+  "peak_vram_mib": 3212.7
+}

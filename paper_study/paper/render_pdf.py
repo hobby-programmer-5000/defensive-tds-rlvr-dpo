@@ -38,13 +38,62 @@ def _embed_img(rel_path: str) -> str:
     return f"data:image/png;base64,{b64}"
 
 
+def _replace_frac(s: str) -> str:
+    """Replace nested brace-balanced \\frac{num}{den} with clean inline fraction HTML."""
+    while r"\frac{" in s:
+        idx = s.find(r"\frac{")
+        # Parse numerator
+        i = idx + len(r"\frac")
+        if i >= len(s) or s[i] != "{":
+            break
+        depth = 0
+        num_start = i + 1
+        j = i
+        while j < len(s):
+            if s[j] == "{":
+                depth += 1
+            elif s[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        num = s[num_start:j]
+        k = j + 1
+        if k >= len(s) or s[k] != "{":
+            break
+        depth = 0
+        den_start = k + 1
+        m = k
+        while m < len(s):
+            if s[m] == "{":
+                depth += 1
+            elif s[m] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            m += 1
+        den = s[den_start:m]
+        # Simple clean fraction format: 1/|y_w| or (num)/(den)
+        if num.strip() == "1":
+            rep = f"(1/{den})"
+        else:
+            rep = f"({num} / {den})"
+        s = s[:idx] + rep + s[m + 1 :]
+    return s
+
+
 def _convert_math_expr(expr: str) -> str:
     """Convert inline LaTeX expression (without surrounding $) into clean typographic HTML."""
     s = expr.strip()
     # Replace LaTeX commands & symbols
     s = s.replace(r"\,", "&thinsp;").replace(r"\!", "")
+    s = s.replace(r"\left", "").replace(r"\right", "").replace(r"\Big", "").replace(r"\big", "")
+    s = re.sub(r"\\mathcal\{([^}]*)\}", r"<i>\1</i>", s)
     s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
     s = re.sub(r"\\operatorname\{([^}]*)\}", r"\1", s)
+    s = s.replace(r"\log", "log")
+    s = s.replace(r"\sigma", "&sigma;").replace(r"\lambda", "&lambda;")
+    s = _replace_frac(s)
     s = s.replace(r"\times", "&times;")
     s = s.replace(r"\pm", "&plusmn;")
     s = s.replace(r"\le", "&le;").replace(r"\ge", "&ge;")
@@ -54,11 +103,11 @@ def _convert_math_expr(expr: str) -> str:
     s = s.replace(r"\alpha", "&alpha;").replace(r"\rho", "&rho;")
     s = s.replace(r"\pi", "&pi;").replace(r"\theta", "&theta;")
     s = s.replace(r"\{", "{").replace(r"\}", "}").replace(r"\%", "%")
-    # Subscripts & superscripts
+    # Subscripts & superscripts (including HTML entities like &theta;)
     s = re.sub(r"_\{([^}]+)\}", r"<sub>\1</sub>", s)
     s = re.sub(r"\^\{([^}]+)\}", lambda m: "<sup>" + m.group(1).replace("-", "&minus;") + "</sup>", s)
-    s = re.sub(r"_([A-Za-z0-9]+)", r"<sub>\1</sub>", s)
-    s = re.sub(r"\^([A-Za-z0-9]+)", r"<sup>\1</sup>", s)
+    s = re.sub(r"_(&[A-Za-z]+;|[A-Za-z0-9]+)", r"<sub>\1</sub>", s)
+    s = re.sub(r"\^(&[A-Za-z]+;|[A-Za-z0-9]+)", r"<sup>\1</sup>", s)
     # Italicize standalone math single-letter variables cleanly
     s = re.sub(r"(?<![A-Za-z&;/<])([pNdHKFLCSBrxyy])(?![A-Za-z0-9;>])", r"<i>\1</i>", s)
     s = re.sub(r"(?<!\d)-(\d)", r"&minus;\1", s)
@@ -326,6 +375,7 @@ def build_html(md_text: str) -> str:
     padding-bottom: 1.5pt;
     margin: 9pt 0 4pt 0;
     break-after: avoid;
+    break-inside: avoid;
     color: #0d2b45;
   }}
   h3 {{
@@ -334,6 +384,7 @@ def build_html(md_text: str) -> str:
     text-align: left;
     margin: 6.5pt 0 2.5pt 0;
     break-after: avoid;
+    break-inside: avoid;
     color: #1f3b53;
   }}
   p {{ margin: 0 0 4.5pt 0; }}
@@ -388,7 +439,7 @@ def build_html(md_text: str) -> str:
         <div class="email">CRediT disclosure in CONTRIBUTORS.md</div>
       </div>
     </div>
-    <div style="font-size:7.9pt;color:#555;margin-top:4.5pt;">Preprint v3.0.0 &middot; Defensive TDS Polyglot Security Study &middot; MIT License &middot; Human&ndash;AI Co-Authored Open Artifact</div>
+    <div style="font-size:7.9pt;color:#555;margin-top:4.5pt;">Preprint v4.0.0 &middot; Defensive TDS Polyglot Security Study &middot; MIT License &middot; Human&ndash;AI Co-Authored Open Artifact</div>
   </header>
 
   <section class="abstract-box">
@@ -460,27 +511,27 @@ def build_ko_summary_html(md_text: str) -> str:
         i += 1
     flush_ul()
 
-    fig1_uri = _embed_img("../figures_v3/fig1_oss50_ablation_v3.png")
-    fig2_uri = _embed_img("../figures_v3/fig2_exec16_harness_and_alignment_tax_v3.png")
-    fig5_uri = _embed_img("../figures_v3/fig5_pareto_economics_v3.png")
+    fig1_uri = _embed_img("../figures_v4/fig1_oss50_ablation_v4.png")
+    fig2_uri = _embed_img("../figures_v4/fig2_exec80_and_egr2_v4.png")
+    fig5_uri = _embed_img("../figures_v4/fig5_pareto_and_4bit_v4.png")
     blocks.append(
-        f'<figure><img src="{fig1_uri}" alt="50 Real OSS Ablation v3" />'
-        '<figcaption>그림 1. v3.0 50/50 실제 공개 GitHub 저장소(8개 웹 스택, 합성 누수 0%) 대상 RLVR 및 5개 언어 네이티브 컴파일러 코드 유효율 비교 (95% Bootstrap CI).</figcaption></figure>'
+        f'<figure><img src="{fig1_uri}" alt="50 Real OSS Ablation v4" />'
+        '<figcaption>그림 1. v4.0 50/50 실제 공개 GitHub 저장소(8개 웹 스택, 합성 누수 0%) 대상 RLVR 및 5개 언어 네이티브 컴파일러 코드 유효율 비교 (95% Bootstrap CI).</figcaption></figure>'
     )
     blocks.append(
-        f'<figure><img src="{fig2_uri}" alt="Execution Pass@1 and Alignment Tax Ablation v3" />'
-        '<figcaption>그림 2. (a) 강화 90초 UTF-8 하네스 기반 16개 실실행 패치 과제 Execution Pass@1, (b) Base → Review RPO → Multi-Task RPO → Patch-Only LoRA(N=32) → Zero-Tax PEFT 라우팅 대조 실험.</figcaption></figure>'
+        f'<figure><img src="{fig2_uri}" alt="exec80 Pass@1 and EGR-2 Self-Repair v4" />'
+        '<figcaption>그림 2. (a) 80개 실실행 패치 벤치마크(exec80) 18티어 Pass@1 및 EGR-2 2-Turn 컴파일러 자가수리 상승폭(9/9 로컬 모델 단조 개선, p=0.00391), (b) 토큰 정규화 RPO(M7) + EGR-2 기반 Alignment Tax 완전 해소 궤적.</figcaption></figure>'
     )
     blocks.append(
-        f'<figure><img src="{fig5_uri}" alt="6-Tier Pareto Economics v3" />'
-        '<figcaption>그림 3. v3.0 6-Tier 엣지–클라우드 파레토 프런티어: (a) 지연 대비 50 실저장소 RLVR, (b) 1,000건 감사 단가 대비 강화 exec16 Pass@1 (Gemini 3.8 Flash가 11.1배 비싼 Neon을 엄격히 지배).</figcaption></figure>'
+        f'<figure><img src="{fig5_uri}" alt="Capability Plane and 6-Tier Patch Economics v4" />'
+        '<figcaption>그림 3. v4.0 (a) 8 GB GPU 리뷰–패치 2D 파레토 평면(M6→M7→M7+EGR-2 회복 및 4-bit NF4 병합 드리프트 대비), (b) 6-Tier 패치 비용 경제성(Flash→Neon 18.6배 비용 대비 +5.0 pp).</figcaption></figure>'
     )
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>Defensive TDS v3.0 Korean Executive Summary</title>
+<title>Defensive TDS v4.0.0 Korean Executive Summary</title>
 <style>
   @page {{
     size: A4;
@@ -515,7 +566,7 @@ def build_ko_summary_html(md_text: str) -> str:
 <body>
   <header>
     <h1>{title}</h1>
-    <div class="sub">Korean Executive Summary v3.0.0 &middot; hobby-programmer-5000 &amp; Antigravity (Google DeepMind AI Assistant) &middot; MIT License</div>
+    <div class="sub">Korean Executive Summary v4.0.0 &middot; hobby-programmer-5000 &amp; Antigravity (Google DeepMind AI Assistant) &middot; MIT License</div>
   </header>
   {"".join(blocks)}
 </body>
@@ -526,7 +577,7 @@ def build_ko_summary_html(md_text: str) -> str:
 def _assert_no_raw_latex(html_str: str, label: str) -> None:
     # Strip base64 data URIs before checking for unrendered LaTeX commands or math delimiters
     cleaned = re.sub(r"data:image/png;base64,[A-Za-z0-9+/=]+", "", html_str)
-    bad = re.findall(r"\\(?:Delta|times|pm|le|ge|to|pi|alpha|beta|text|operatorname)\b", cleaned)
+    bad = re.findall(r"\\(?:Delta|times|pm|le|ge|to|pi|alpha|beta|text|operatorname|mathcal|sigma|lambda|frac|left|right|log)\b", cleaned)
     if bad:
         raise RuntimeError(f"[{label}] Unrendered LaTeX commands found in HTML: {bad[:5]}")
 

@@ -1,20 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this software, benchmark, or preprint, please cite it as below."
-title: "Closing the Edge–Frontier Gap in Defensive Code Review: Execution-Verified Self-Play Alignment, Harness Auditing, and Zero-Tax Adapter Routing Across 50 Real Open-Source Repositories"
+title: "Closing the Edge–Frontier Gap in Defensive Code Review: Token-Normalized Self-Play RPO, Execution-Guided Self-Repair, and 8 GB Scaling Across 50 Real Open-Source Repositories and 80 Live Patch Suites"
 type: software
-version: "3.0.0"
-date-released: "2026-12-06"
-doi: "10.5281/zenodo.24889767"
+version: "4.0.0"
+date-released: "2026-12-07"
+doi: "10.5281/zenodo.24717733"
 license: MIT
 repository-code: "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo"
-url: "https://doi.org/10.5281/zenodo.24889767"
+url: "https://doi.org/10.5281/zenodo.24717733"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24889767"
-    description: "Zenodo Archival Bundle (Frozen Version 3.0.0)"
   - type: doi
     value: "10.5281/zenodo.24717733"
     description: "Zenodo Concept DOI (always resolves to latest version)"
+  - type: doi
+    value: "10.5281/zenodo.24889767"
+    description: "Zenodo Archival Bundle (Frozen Version 3.0.0)"
   - type: doi
     value: "10.5281/zenodo.24739787"
     description: "Zenodo Archival Bundle (Frozen Version 2.0.1)"
@@ -27,19 +27,21 @@ authors:
 keywords:
   - defensive application security
   - execution-verified RLVR
-  - self-play iterative RPO
+  - token-normalized self-play RPO
   - Direct Preference Optimization
   - alignment tax
-  - evaluation harness auditing
-  - PEFT adapter routing
+  - execution-guided self-repair
+  - QLoRA merge drift
   - small language models
   - on-premise code review
 abstract: >-
   Strictly defensive Test-Driven Security (TDS) polyglot static-analysis platform,
   50-repository real public GitHub benchmark (50 unique commit SHAs across 8 backend
-  stacks, 0% synthetic held-out leakage), hardened UTF-8 90s 16-task live runnable
-  security-patch Execution Pass@1 suite, 32-task strictly disjoint patch training
-  suite, complete 6-tier edge-to-cloud ceiling including gemini-4-neon, 3-seed
-  multi-task dual-execution self-play RPO (M6/D6), patch-only LoRA negative controls
-  (P1/P2, DP1/DP2), 850 real-OSS blind judge matchups, and zero-tax PEFT adapter-ON/OFF
-  routing on a single 8 GB consumer GPU.
+  stacks, 0% synthetic held-out leakage), 5x-expanded 80-task live runnable
+  security-patch Execution Pass@1 suite (exec80 across pytest, node --test,
+  javac+java, go test, and rustc --test; 0/80 vulnerable, 80/80 reference, 0/0/0
+  overlap with 32-task patch_train_bench), Token-Normalized KL-Anchored Self-Play
+  RPO (M7 3-seed + D7), Execution-Guided 2-Turn Compiler Self-Repair (EGR-2 across
+  9 local models), 8 GB 3B 4-bit QLoRA scaling and 4-bit NF4 merge-drift diagnosis
+  (Q3), 1,150 real-OSS blind judge matchups, and monotonic 4-tier cloud economics on
+  a single 8 GB consumer GPU.
