@@ -86,6 +86,8 @@ python paper_study/analyze_and_plot_v4.py
 .\paper_study\run_v4_powershell.ps1 -Stage egr2
 ```
 
+**Safety note:** the `exec16` / `exec80` / `EGR-2` stages compile and run untrusted model-written code on the host with no sandbox (only credential-like environment variables are withheld from it), so run them in a disposable VM or container.
+
 ### Citation
 
 ```bibtex

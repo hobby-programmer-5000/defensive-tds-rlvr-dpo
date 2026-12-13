@@ -41,6 +41,7 @@ from paper_study.executable_patch_bench import (
     extract_code_from_output,
     get_exec_tasks,
     run_single_exec_task,
+    scrubbed_child_env,
 )
 from paper_study.rlvr_en import TEACHER_SYSTEM_PROMPT_EN, score_rlvr_en
 
@@ -54,15 +55,16 @@ def _run_exec_task_safe(task: ExecTask, candidate_code: str) -> dict[str, Any]:
     """Run live native compiler + security/functional test suite, always using .venv Python for pytest."""
     if task.lang != "python" or not VENV_PY.exists():
         return run_single_exec_task(task, candidate_code)
+    env = scrubbed_child_env()
     with tempfile.TemporaryDirectory(prefix=f"tds_exec_{task.task_id}_", ignore_cleanup_errors=True) as td:
         d = Path(td)
         (d / task.filename).write_text(candidate_code, encoding="utf-8")
         (d / task.test_filename).write_text(task.test_code, encoding="utf-8")
         try:
-            c = subprocess.run([str(VENV_PY), "-m", "py_compile", str(d / task.filename)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+            c = subprocess.run([str(VENV_PY), "-m", "py_compile", str(d / task.filename)], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
             if c.returncode != 0:
                 return {"task_id": task.task_id, "stack": task.stack, "compile_pass": False, "exec_pass": False, "error": c.stderr.strip()[:200]}
-            r = subprocess.run([str(VENV_PY), "-m", "pytest", "-q", str(d / task.test_filename)], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+            r = subprocess.run([str(VENV_PY), "-m", "pytest", "-q", str(d / task.test_filename)], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
             return {
                 "task_id": task.task_id,
                 "stack": task.stack,

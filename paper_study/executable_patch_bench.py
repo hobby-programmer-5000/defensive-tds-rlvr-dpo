@@ -20,6 +20,7 @@ Solves Weakness #1 (True Execution-Based Verification):
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -784,6 +785,15 @@ def extract_code_from_output(text: str) -> str:
     return text.strip()
 
 
+def scrubbed_child_env() -> dict[str, str]:
+    """Environment for child processes that compile or run model-written code.
+
+    Copies the parent environment without variables whose name looks like a credential
+    (API keys, tokens, passwords), so untrusted candidate code cannot read them.
+    """
+    return {k: v for k, v in os.environ.items() if not re.search(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL)", k, re.I)}
+
+
 _PREWARMED = False
 
 
@@ -814,6 +824,7 @@ def prewarm_toolchains() -> None:
 def run_single_exec_task(task: ExecTask, candidate_code: str) -> dict[str, Any]:
     """Compile and execute candidate_code against task's real native security+functional test suite."""
     prewarm_toolchains()
+    env = scrubbed_child_env()
     with tempfile.TemporaryDirectory(prefix=f"tds_exec_{task.task_id}_", ignore_cleanup_errors=True) as td:
         d = Path(td)
         (d / task.filename).write_text(candidate_code, encoding="utf-8")
@@ -821,36 +832,36 @@ def run_single_exec_task(task: ExecTask, candidate_code: str) -> dict[str, Any]:
         try:
             if task.lang == "python":
                 (d / task.test_filename).write_text(task.test_code, encoding="utf-8")
-                c = subprocess.run([sys.executable, "-m", "py_compile", str(d / task.filename)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+                c = subprocess.run([sys.executable, "-m", "py_compile", str(d / task.filename)], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
                 if c.returncode != 0:
                     return {"task_id": task.task_id, "stack": task.stack, "compile_pass": False, "exec_pass": False, "error": c.stderr.strip()[:200]}
-                r = subprocess.run([sys.executable, "-m", "pytest", "-q", str(d / task.test_filename)], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+                r = subprocess.run([sys.executable, "-m", "pytest", "-q", str(d / task.test_filename)], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
                 return {"task_id": task.task_id, "stack": task.stack, "compile_pass": True, "exec_pass": r.returncode == 0, "error": "" if r.returncode == 0 else (r.stdout + r.stderr).strip()[-240:]}
 
             if task.lang == "js":
                 (d / task.test_filename).write_text(task.test_code, encoding="utf-8")
-                c = subprocess.run(["node", "--check", str(d / task.filename)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+                c = subprocess.run(["node", "--check", str(d / task.filename)], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
                 if c.returncode != 0:
                     return {"task_id": task.task_id, "stack": task.stack, "compile_pass": False, "exec_pass": False, "error": c.stderr.strip()[:200]}
-                r = subprocess.run(["node", "--test", str(d / task.test_filename)], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+                r = subprocess.run(["node", "--test", str(d / task.test_filename)], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
                 return {"task_id": task.task_id, "stack": task.stack, "compile_pass": True, "exec_pass": r.returncode == 0, "error": "" if r.returncode == 0 else (r.stdout + r.stderr).strip()[-240:]}
 
             if task.lang == "java":
                 (d / task.test_filename).write_text(task.test_code, encoding="utf-8")
-                c = subprocess.run(["javac", str(d / task.filename), str(d / task.test_filename)], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+                c = subprocess.run(["javac", str(d / task.filename), str(d / task.test_filename)], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
                 if c.returncode != 0:
                     return {"task_id": task.task_id, "stack": task.stack, "compile_pass": False, "exec_pass": False, "error": c.stderr.strip()[:200]}
-                r = subprocess.run(["java", "-cp", str(d), "TestRunner"], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+                r = subprocess.run(["java", "-cp", str(d), "TestRunner"], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
                 ok = r.returncode == 0 and "JAVA_PASS" in r.stdout
                 return {"task_id": task.task_id, "stack": task.stack, "compile_pass": True, "exec_pass": ok, "error": "" if ok else (r.stdout + r.stderr).strip()[-240:]}
 
             if task.lang == "go":
                 (d / "go.mod").write_text("module tdsexec\n\ngo 1.21\n", encoding="utf-8")
                 (d / task.test_filename).write_text(task.test_code, encoding="utf-8")
-                c = subprocess.run(["gofmt", "-e", str(d / task.filename)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+                c = subprocess.run(["gofmt", "-e", str(d / task.filename)], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
                 if c.returncode != 0:
                     return {"task_id": task.task_id, "stack": task.stack, "compile_pass": False, "exec_pass": False, "error": c.stderr.strip()[:200]}
-                r = subprocess.run(["go", "test", "-v", "./..."], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+                r = subprocess.run(["go", "test", "-v", "./..."], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
                 return {"task_id": task.task_id, "stack": task.stack, "compile_pass": True, "exec_pass": r.returncode == 0, "error": "" if r.returncode == 0 else (r.stdout + r.stderr).strip()[-240:]}
 
             if task.lang == "rust":
@@ -858,10 +869,10 @@ def run_single_exec_task(task: ExecTask, candidate_code: str) -> dict[str, Any]:
                 rf = d / "lib_test.rs"
                 rf.write_text(combined, encoding="utf-8")
                 exe = d / "runner.exe"
-                c = subprocess.run(["rustc", "--edition", "2021", "--test", str(rf), "-o", str(exe)], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+                c = subprocess.run(["rustc", "--edition", "2021", "--test", str(rf), "-o", str(exe)], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
                 if c.returncode != 0:
                     return {"task_id": task.task_id, "stack": task.stack, "compile_pass": False, "exec_pass": False, "error": c.stderr.strip()[:200]}
-                r = subprocess.run([str(exe)], cwd=str(d), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+                r = subprocess.run([str(exe)], cwd=str(d), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
                 return {"task_id": task.task_id, "stack": task.stack, "compile_pass": True, "exec_pass": r.returncode == 0, "error": "" if r.returncode == 0 else (r.stdout + r.stderr).strip()[-240:]}
         except subprocess.TimeoutExpired as exc:
             return {"task_id": task.task_id, "stack": task.stack, "compile_pass": True, "exec_pass": False, "error": f"TimeoutExpired: {exc}"[:200]}

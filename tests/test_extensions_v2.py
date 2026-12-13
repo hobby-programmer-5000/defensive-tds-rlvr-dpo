@@ -225,7 +225,7 @@ def test_html_report_embeds_rlaif_and_dashboard_exports_sarif(tmp_path: Path):
     assert "Cumulative RLAIF API Spend" in html_out
     assert "heldout_03_spring_xxe_idor" in html_out
 
-    client = TestClient(dashboard_app)
+    client = TestClient(dashboard_app, base_url="http://127.0.0.1")
     resp = client.get("/api/export/sarif")
     assert resp.status_code == 200
     assert "application/sarif+json" in resp.headers["content-type"]

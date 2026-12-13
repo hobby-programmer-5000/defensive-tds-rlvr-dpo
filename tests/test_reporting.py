@@ -116,7 +116,7 @@ def test_html_report_is_self_contained_and_escapes_html() -> None:
 
 
 def test_dashboard_routes_headers_and_path_traversal_guard() -> None:
-    with TestClient(dashboard_app) as client:
+    with TestClient(dashboard_app, base_url="http://127.0.0.1") as client:
         home = client.get("/")
         assert home.status_code == 200
         assert home.headers.get("x-content-type-options") == "nosniff"
@@ -131,6 +131,12 @@ def test_dashboard_routes_headers_and_path_traversal_guard() -> None:
         # Path traversal attempt outside workspace must be rejected with 400
         bad_resp = client.post("/api/audit", json={"repo_path": "../../Windows", "stack": "auto"})
         assert bad_resp.status_code == 400
+
+        # A foreign Host header (DNS rebinding) and a cross-origin write (CSRF) must be refused
+        assert client.get("/", headers={"host": "evil.example"}).status_code == 400
+        audit_body = {"repo_path": "app", "stack": "fastapi"}
+        assert client.post("/api/audit", json=audit_body, headers={"origin": "http://evil.example"}).status_code == 403
+        assert client.post("/api/audit", json=audit_body, headers={"origin": "http://127.0.0.1"}).status_code == 200
 
         # Standalone HTML export download endpoint
         export_resp = client.get("/api/export/html")

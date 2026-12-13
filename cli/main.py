@@ -332,7 +332,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     # tds dashboard
     p_dash = sub.add_parser("dashboard", help="Launch live loopback-only Defensive TDS dashboard.")
-    p_dash.add_argument("--host", default="127.0.0.1")
+    p_dash.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Bind address. Requests are answered only when their Host header is 127.0.0.1, localhost or this value.",
+    )
     p_dash.add_argument("--port", type=int, default=8765)
     p_dash.set_defaults(func=_cmd_dashboard)
 

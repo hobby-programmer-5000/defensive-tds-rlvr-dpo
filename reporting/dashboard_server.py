@@ -14,10 +14,12 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urlsplit
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Query, Request, Response
-from fastapi.responses import HTMLResponse
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,14 +47,37 @@ _LATEST_STATE: dict[str, Any] = {
     "test_summary": None,
 }
 
+# Host names the dashboard answers to. main() adds the bind host when --host is given.
+_ALLOWED_HOSTS: list[str] = ["127.0.0.1", "localhost"]
+
+
+def _is_foreign_origin_write(method: str, origin: str | None, host: str | None) -> bool:
+    """True for a non-GET request whose Origin header names another origin than the dashboard itself."""
+    if method == "GET" or origin is None:
+        return False
+    try:
+        origin_netloc = urlsplit(origin).netloc
+    except ValueError:
+        return True
+    return origin_netloc.lower() != (host or "").lower()
+
 
 @dashboard_app.middleware("http")
 async def security_headers_middleware(request: Request, call_next) -> Response:
-    response = await call_next(request)
+    if _is_foreign_origin_write(request.method, request.headers.get("origin"), request.headers.get("host")):
+        # A page on another site must not be able to start audits or test runs (CSRF).
+        response: Response = JSONResponse(status_code=403, content={"detail": "Cross-origin request refused."})
+    else:
+        response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Cache-Control"] = "no-store"
     return response
+
+
+# Added last so it runs first: a request whose Host header is not a local name gets 400 (DNS rebinding).
+# The middleware is built on the first request, so a host appended by main() before startup is included.
+dashboard_app.add_middleware(TrustedHostMiddleware, allowed_hosts=_ALLOWED_HOSTS)
 
 
 class AuditRequest(BaseModel):
@@ -255,6 +280,8 @@ def api_export_sarif() -> Response:
 
 
 def main(host: str = "127.0.0.1", port: int = 8765) -> None:
+    if host not in _ALLOWED_HOSTS:
+        _ALLOWED_HOSTS.append(host)
     uvicorn.run(dashboard_app, host=host, port=port, log_level="info")
 
 
